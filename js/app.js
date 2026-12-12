@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.2.0';
+  const VERSION = '0.3.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -14,7 +14,7 @@
   function defaults() {
     return { v: 1, lang: guessLang(), onboarded: false, semesterNo: 1, active: [], plan: {}, extraPlan: [],
       sip: [], custom: {}, customCourses: {}, plannerFilter: 'all', installDismissed: false,
-      slots: [], autoLectures: true, remSeries: '1d', remAdmin: '3d', showAdmin: true, showHolidays: false };
+      slots: [], autoLectures: true, remSeries: '1d', remAdmin: '3d', remExam: '1w', showAdmin: true, showHolidays: false };
   }
   let S;
   try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = defaults(); }
@@ -67,11 +67,19 @@
     const now = startOfDay(new Date()), out = [];
     for (const id of S.active) {
       const c = course(id); if (!c) continue;
-      for (const s of custom(id).series) {
+      const cu = custom(id);
+      for (const s of cu.series) {
         const d = parseD(s.due);
         if (!d || d < now || s.status === 'submitted' || s.status === 'corrected') continue;
         out.push({ type: 'series', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
       }
+      if (bonusRule(id).source === 'quiz') for (const s of cu.quiz) {
+        const d = parseD(s.due);
+        if (!d || d < now || s.status !== 'todo') continue;
+        out.push({ type: 'quiz', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
+      }
+      const ed = cu.exam && parseD(cu.exam.date);
+      if (ed && ed >= now) out.push({ type: 'exam', date: ed, time: true, title: t('ex.event', { c: c.title }), course: id, room: cu.exam.room || '' });
     }
     if (opts.admin !== false) for (const a of H.ADMIN) {
       if (a.kind === 'holiday' && !opts.holidays) continue;
@@ -84,10 +92,11 @@
   function dlRow(x) {
     const when = x.end ? `${fmtDate(x.date)} – ${fmtDate(x.end)}` : fmtDate(x.date, x.time);
     const rel = x.date >= startOfDay(new Date()) ? relDay(x.date) : '';
-    const icon = x.type === 'series' ? '📝' : { exam: '🧑‍🎓', enrol: '🗂️', semester: '🏛️', holiday: '🌴' }[x.a.kind];
+    const icon = { series: '📝', quiz: '🧩', exam: '🎯' }[x.type] || { exam: '🧑‍🎓', enrol: '🗂️', semester: '🏛️', holiday: '🌴' }[x.a.kind];
+    const tag = x.s ? `<span class="tag st-${x.s.status}">${t((x.type === 'quiz' ? 'qst.' : 'st.') + x.s.status)}</span>` : '';
     const inner = `<span class="ico">${icon}</span><span class="grow"><span class="lbl">${esc(x.title)}</span>
-      <span class="sub">${when}${rel ? ' · <b>' + rel + '</b>' : ''}</span></span>${x.type === 'series' ? `<span class="tag st-${x.s.status}">${t('st.' + x.s.status)}</span>` : ''}`;
-    return x.type === 'series' ? `<a class="row" href="#/course/${x.course}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
+      <span class="sub">${when}${x.room ? ' · ' + esc(x.room) : ''}${rel ? ' · <b>' + rel + '</b>' : ''}</span></span>${tag}`;
+    return x.course ? `<a class="row ${x.type === 'exam' ? 'imp' : ''}" href="#/course/${x.course}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
   }
 
   function linkRow(label, url, sub, icon) {
@@ -109,6 +118,8 @@
   function custom(id) {
     if (!S.custom[id]) S.custom[id] = { links: [], series: [], bonus: { info: '', threshold: '', none: false } };
     if (!S.custom[id].series) S.custom[id].series = [];
+    if (!S.custom[id].quiz) S.custom[id].quiz = [];
+    if (!S.custom[id].bonus) S.custom[id].bonus = { info: '', none: false };
     return S.custom[id];
   }
   function vvzUrl(c) {
@@ -122,6 +133,152 @@
     if (!dept) return 'https://video.ethz.ch/lectures.html';
     const x = term();
     return `https://video.ethz.ch/lectures/${dept}/${x.year}/${x.kind === 'HS' ? 'autumn' : 'spring'}/${c.number}.html`;
+  }
+
+
+  /* ---------- Indice dei file dei siti dei corsi (data/index.json, aggiornato da GitHub Actions) ---------- */
+  const IKEY = 'mathehub.index';
+  try { H.INDEX = JSON.parse(localStorage.getItem(IKEY) || 'null'); } catch (e) { H.INDEX = null; }
+  const idx = (id) => (H.INDEX && H.INDEX.semkez === term().semkez && H.INDEX.courses && H.INDEX.courses[id]) || null;
+  function loadIndex() {
+    if (!location.protocol.startsWith('http')) return;
+    fetch('data/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j || !j.courses) return;
+      const changed = !H.INDEX || JSON.stringify(H.INDEX.courses) !== JSON.stringify(j.courses);
+      H.INDEX = j;
+      try { localStorage.setItem(IKEY, JSON.stringify(j)); } catch (e) { /* spazio pieno: pazienza */ }
+      const synced = S.active.map(syncSeries).some(Boolean);
+      if (synced) save();
+      const ae = document.activeElement;
+      if ((changed || synced) && !(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+    }).catch(() => {});
+  }
+  const numIn = (s) => { const m = String(s || '').match(/(\d{1,2})(?!.*\d)/); return m ? +m[1] : null; };
+  // Aggiunge le serie pubblicate sul sito e ne aggiorna la scadenza (se non l'hai cambiata tu).
+  function syncSeries(id) {
+    const ix = idx(id), cu = custom(id);
+    if (!ix || !ix.series || !ix.series.length || cu.autoSeries === false) return false;
+    const p = preset(id) || {};
+    let changed = false;
+    for (const s of ix.series) {
+      const x = cu.series.find((y) => y.src === s.n) || cu.series.find((y) => !y.src && numIn(y.name) === s.n);
+      if (x) {
+        if (x.src !== s.n) { x.src = s.n; changed = true; }
+        if (s.due && x.siteDue !== s.due) { if (!x.due || x.due === x.siteDue) x.due = s.due; x.siteDue = s.due; changed = true; }
+      } else {
+        cu.series.push({ id: uid(), name: t('series.name', { n: s.n }), due: s.due || '', siteDue: s.due || '', status: 'todo',
+          got: '', max: p.seriesMax ? String(p.seriesMax) : '', src: s.n });
+        changed = true;
+      }
+    }
+    const key = (a) => a.src || numIn(a.name) || 999;
+    if (changed) cu.series.sort((a, b) => key(a) - key(b));
+    return changed;
+  }
+  const after = (a, b) => !!(a && b && new Date(a) > new Date(b));
+  function markVisit(id) {
+    if (!course(id)) return;
+    const cu = custom(id), ix = idx(id);
+    cu.prevSeen = cu.lastSeen || '';
+    cu.lastSeen = new Date().toISOString();
+    if (ix) { cu.bonusPrev = cu.bonusSeen || ''; cu.bonusSeen = siteBonusHash(ix); }
+    save();
+  }
+  const newFileCount = (id) => { const ix = idx(id), cu = S.custom[id]; return ix && cu && cu.lastSeen ? ix.files.filter((f) => after(f.firstSeen, cu.lastSeen)).length : 0; };
+  function siteBonusTexts(ix) { return ix ? [...(ix.bonusText || []), ...(ix.exam && ix.exam.extra ? [ix.exam.extra] : [])] : []; }
+  function siteBonusHash(ix) { let h = 0; for (const ch of siteBonusTexts(ix).join('|')) h = (h * 31 + ch.charCodeAt(0)) | 0; return String(h); }
+
+  const FCATS = { series: '📝', solutions: '✅', notes: '📖', exams: '🗂️', ta: '👥', other: '📎' };
+  function fileRow(f, since) {
+    let host = '';
+    try { host = new URL(f.url).host.replace(/^www\./, ''); } catch (e) { return ''; }
+    const ext = ((f.url.match(/\.([a-z0-9]{2,4})(?:[?#&]|$)/i) || [])[1] || '').toLowerCase();
+    const folder = /polybox/.test(f.url) && !/download/.test(f.url);
+    const icon = folder ? '📁' : ext === 'mp4' ? '🎬' : ext === 'pdf' ? '📄' : '📎';
+    return `<a class="row link file" href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener"><span class="ico">${icon}</span>
+      <span class="grow"><span class="lbl">${esc(f.title)}</span><span class="sub">${esc(host)}${f.login ? ' · 🔒 ' + t('f.login') : ''}</span></span>
+      ${after(f.firstSeen, since) ? `<span class="tag new">${t('f.new')}</span>` : ''}<span class="chev">›</span></a>`;
+  }
+  function fileGroup(id, cat, files, since, open) {
+    if (!files.length) return '';
+    let body;
+    if (cat === 'ta') {
+      const groups = new Map();
+      [...files].sort((a, b) => (a.folder || '').localeCompare(b.folder || '') || a.title.localeCompare(b.title, undefined, { numeric: true }))
+        .forEach((f) => { const k = f.folder || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); });
+      body = [...groups].map(([k, fs]) => `${k ? `<p class="fhead">${esc(k)}</p>` : ''}${fs.map((f) => fileRow(f, since)).join('')}`).join('');
+    } else body = files.map((f) => fileRow(f, since)).join('');
+    const nNew = files.filter((f) => after(f.firstSeen, since)).length;
+    return `<details class="fgroup" id="fg-${id}-${cat}" ${open ? 'open' : ''}><summary>${FCATS[cat]} ${t('f.' + cat)} <span class="muted">(${files.length})</span>${nNew ? ` <span class="tag new">🆕 ${nNew}</span>` : ''}</summary>${body}</details>`;
+  }
+  function indexNote(ix) {
+    if (!ix) return '';
+    const d = parseD(ix.checked || (H.INDEX && H.INDEX.generated));
+    return `<p class="muted small">${ix.ok === false ? '⚠️ ' + t('f.error') + '<br>' : ''}${d ? t('f.updated', { when: fmtDate(d, true) }) : ''}</p>`;
+  }
+
+  /* ---------- Bonus: regole diverse per ogni corso ---------- */
+  const preset = (id) => (H.BONUS[term().semkez] || {})[id] || null;
+  const QST = ['todo', 'done', 'passed', 'failed'];
+  const BTYPES = ['linear', 'threshold', 'prop', 'percent', 'unknown'];
+  const BFIELDS = { linear: ['rate', 'cap'], threshold: ['need', 'value'], prop: ['need', 'value'], percent: ['pct', 'value'], unknown: [] };
+  const f4 = (x) => String(+num(x).toFixed(4));
+  function bonusRule(id) {
+    const b = custom(id).bonus;
+    return Object.assign({ source: 'series', type: 'percent', pct: b.threshold || '', value: '', rate: '', cap: '', need: '' }, preset(id) || {}, b.rule || {});
+  }
+  const filled = (x) => String(x.got ?? '').trim() !== '';
+  const itemVal = (x) => (filled(x) ? num(x.got) : x.status === 'passed' ? (num(x.max) || 1) : 0);
+  function bonusCalc(id) {
+    const r = bonusRule(id), cu = custom(id), items = r.source === 'quiz' ? cu.quiz : cu.series;
+    const P = items.reduce((s, x) => s + itemVal(x), 0);
+    const graded = items.filter((x) => filled(x) || x.status === 'passed' || x.status === 'failed');
+    const M = graded.reduce((s, x) => s + (num(x.max) || (r.source === 'quiz' ? 1 : 0)), 0);
+    const o = { r, P, M, bonus: null, max: null, progress: 0, left: 0, pct: null };
+    const need = num(r.need), rate = num(r.rate);
+    if (r.type === 'linear' && rate > 0) {
+      o.max = num(r.cap) || null; o.bonus = Math.min(rate * P, o.max || Infinity);
+      const goal = o.max ? o.max / rate : 0; o.progress = goal ? P / goal : 0; o.left = goal ? Math.max(0, goal - P) : 0;
+    } else if ((r.type === 'threshold' || r.type === 'prop') && need > 0) {
+      o.max = num(r.value) || null; o.progress = P / need; o.left = Math.max(0, need - P);
+      if (o.max) o.bonus = r.type === 'prop' ? o.max * Math.min(1, P / need) : (P >= need ? o.max : 0);
+    } else if (r.type === 'percent' && num(r.pct) > 0) {
+      o.pct = M ? (P / M) * 100 : 0; o.progress = o.pct / num(r.pct); o.left = Math.max(0, (num(r.pct) / 100) * M - P);
+      if (num(r.value)) { o.max = num(r.value); o.bonus = o.progress >= 1 ? o.max : 0; }
+    }
+    return o;
+  }
+  function ruleDesc(r) {
+    if (r.type === 'linear') return t('b.d.linear', { rate: f4(r.rate), cap: f4(r.cap) });
+    if (r.type === 'threshold') return t('b.d.threshold', { need: f4(r.need), value: f4(r.value) });
+    if (r.type === 'prop') return t('b.d.prop', { need: f4(r.need), value: f4(r.value) });
+    if (r.type === 'percent') return t('b.d.percent', { pct: f4(r.pct) }) + (num(r.value) ? ` → +${f4(r.value)}` : '');
+    return t('b.d.unknown');
+  }
+
+  /* Righe della checklist (serie o quiz). */
+  function itemRows(id, list) {
+    const arr = custom(id)[list], pre = list === 'quiz' ? 'qst.' : 'st.', ix = idx(id);
+    return arr.map((x, i) => {
+      const src = list === 'series' && ix && x.src ? (ix.series || []).find((s) => s.n === x.src) : null;
+      const d = `data-id="${id}" data-i="${i}" data-list="${list}"`;
+      return `<div class="srow">
+        <button class="stbtn st-${x.status}" data-action="item-status" ${d}>${t(pre + x.status)}</button>
+        <input class="sname" value="${esc(x.name)}" data-change="sitem" ${d} data-f="name" aria-label="name">
+        <button class="x" data-action="item-del" ${d} aria-label="${t('common.delete')}">×</button>
+        <input type="datetime-local" value="${esc(x.due)}" data-change="sitem" ${d} data-f="due" aria-label="${t('series.due')}">
+        <span class="pts"><input type="number" inputmode="decimal" placeholder="${t('series.points')}" value="${esc(x.got)}" data-change="sitem" ${d} data-f="got" aria-label="${t('c.bonusGot')}">/<input type="number" inputmode="decimal" placeholder="max" value="${esc(x.max)}" data-change="sitem" ${d} data-f="max" aria-label="${t('c.bonusMax')}"></span>
+        ${src && (src.file || src.sol) ? `<span class="sfiles">${src.file ? `<a href="${esc(safeUrl(src.file))}" target="_blank" rel="noopener">📄 ${t('f.text')}</a>` : ''}${src.sol ? `<a href="${esc(safeUrl(src.sol))}" target="_blank" rel="noopener">✅ ${t('f.sol')}</a>` : ''}</span>` : ''}
+      </div>`;
+    }).join('');
+  }
+  function genForm(id, list) {
+    return `<details class="gen" id="gen-${id}-${list}"><summary>⚡ ${t(list === 'quiz' ? 'quiz.gen' : 'series.gen')}</summary>
+      <form id="genform-${list}" class="stack" onsubmit="return false">
+        <label class="field">${t('series.genFirst')}<input type="datetime-local" name="first" required></label>
+        <div class="two2"><label class="field">${t('series.genCount')}<input type="number" name="count" value="${list === 'quiz' ? (preset(id) || {}).quiz || 12 : 12}" min="1" max="20"></label>
+        <label class="field">${t('series.genMax')}<input type="number" name="max" inputmode="decimal" value="${list === 'quiz' ? (preset(id) || {}).quizMax || '' : ''}"></label></div>
+        <button class="btn" data-action="item-gen" data-id="${id}" data-list="${list}">${t('series.genGo')}</button></form></details>`;
   }
 
   /* ---------- Layout ---------- */
@@ -215,7 +372,7 @@
       ${list.length ? `<div class="cards">${list.map((c) => `<a class="card course" href="#/course/${c.id}">
           <span class="ctitle">${esc(c.title)}</span>
           <span class="meta">${c.number ? esc(c.number) + ' · ' : ''}${c.ects ? c.ects + ' ' + t('common.ects') : ''}${c.block ? ' · ' + t('c.block', { n: c.block }) : ''}</span>
-          ${c.lecturers ? `<span class="meta">${esc(c.lecturers)}</span>` : ''}</a>`).join('')}</div>`
+          ${c.lecturers ? `<span class="meta">${esc(c.lecturers)}</span>` : ''}${newFileCount(c.id) ? `<span class="tag new">${t('f.newFiles', { n: newFileCount(c.id) })}</span>` : ''}</a>`).join('')}</div>`
         : `<p class="card muted">${t('courses.empty')}</p>`}
       <a class="btn ghost" href="#/pick">${t('courses.edit')}</a>`, { tab: 'courses' });
   }
@@ -230,41 +387,54 @@
   function viewCourse(id) {
     const c = course(id);
     if (!c) { location.hash = '#/courses'; return; }
-    const cu = custom(id), b = cu.bonus;
+    const cu = custom(id), b = cu.bonus, ix = idx(id), since = cu.prevSeen;
     const mine = (kind) => cu.links.filter((l) => l.kind === kind).map((l) => linkRow(l.label, l.url, '', '★')).join('');
     const days = (c.schedule || []).map(([d, a, z, r]) => `${t('day.' + d)} ${a}–${z} · ${esc(r)}`).join('<br>');
     const isDmath = c.number && c.number.startsWith('401');
+    const files = (cat) => (ix ? ix.files.filter((f) => f.cat === cat) : []);
+    const noSiteFiles = !ix || !ix.files.length;
 
-    // Serie (checklist) e bonus calcolato dai punti delle serie
-    const series = cu.series;
-    const counted = series.filter((x) => String(x.got).trim() !== '' && num(x.max) > 0);
-    const got = counted.reduce((s, x) => s + num(x.got), 0), max = counted.reduce((s, x) => s + num(x.max), 0);
-    const pct = max ? (got / max) * 100 : 0, thr = num(b.threshold);
+    // Serie
     const seriesBody = `
-      ${series.length ? `<p class="muted small">${t('series.hint')}</p>` + series.map((x, i) => `<div class="srow">
-          <button class="stbtn st-${x.status}" data-action="series-status" data-id="${id}" data-i="${i}">${t('st.' + x.status)}</button>
-          <input class="sname" value="${esc(x.name)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="name" aria-label="name">
-          <button class="x" data-action="series-del" data-id="${id}" data-i="${i}" aria-label="${t('common.delete')}">×</button>
-          <input type="datetime-local" value="${esc(x.due)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="due" aria-label="${t('series.due')}">
-          <span class="pts"><input type="number" inputmode="decimal" placeholder="${t('series.points')}" value="${esc(x.got)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="got" aria-label="${t('c.bonusGot')}">/<input type="number" inputmode="decimal" placeholder="max" value="${esc(x.max)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="max" aria-label="${t('c.bonusMax')}"></span>
-        </div>`).join('') : `<p class="muted small">${t('series.empty')}</p>`}
-      <button class="btn small" data-action="series-add" data-id="${id}">+ ${t('series.add')}</button>
-      <details class="gen"><summary>⚡ ${t('series.gen')}</summary>
-        <form id="genform" class="stack" onsubmit="return false">
-          <label class="field">${t('series.genFirst')}<input type="datetime-local" name="first" required></label>
-          <div class="two2"><label class="field">${t('series.genCount')}<input type="number" name="count" value="12" min="1" max="20"></label>
-          <label class="field">${t('series.genMax')}<input type="number" name="max" inputmode="decimal"></label></div>
-          <button class="btn" data-action="series-gen" data-id="${id}">${t('series.genGo')}</button></form></details>
-      ${series.length > 1 ? `<button class="btn ghost danger small" data-action="series-clear" data-id="${id}">${t('series.clear')}</button>` : ''}
+      ${ix && ix.series && ix.series.length ? `<label class="check small"><input type="checkbox" ${cu.autoSeries === false ? '' : 'checked'} data-change="auto-series" data-id="${id}"> ${t('series.auto')}</label>` : ''}
+      ${cu.series.length ? `<p class="muted small">${t('series.hint')}</p>` + itemRows(id, 'series') : `<p class="muted small">${t('series.empty')}</p>`}
+      <button class="btn small" data-action="item-add" data-id="${id}" data-list="series">+ ${t('series.add')}</button>
+      ${genForm(id, 'series')}
+      ${cu.series.length > 1 ? `<button class="btn ghost danger small" data-action="item-clear" data-id="${id}" data-list="series">${t('series.clear')}</button>` : ''}
+      ${fileGroup(id, 'series', files('series'), since)}${fileGroup(id, 'solutions', files('solutions'), since)}
       ${linkRow(t('c.seriesSite'), c.site || c.moodle, '', '🌐')}`;
-    const bonusBody = b.none ? '' : `
-      <label class="field">${t('c.bonusInfo')}<textarea data-change="bonus" data-id="${id}" data-f="info" rows="2" placeholder="${t('c.bonusInfoPh')}">${esc(b.info)}</textarea></label>
-      <label class="field inline">${t('c.bonusThreshold')}<input type="number" inputmode="decimal" min="0" max="100" value="${esc(b.threshold)}" data-change="bonus" data-id="${id}" data-f="threshold"></label>
-      <p class="muted small">${t('c.bonusFromSeries')}</p>
-      ${counted.length ? `<div class="progress"><div style="width:${Math.min(100, pct)}%" class="${thr && pct >= thr ? 'ok' : ''}"></div>${thr ? `<i style="left:${Math.min(100, thr)}%"></i>` : ''}</div>
-        <p><b>${t('c.bonusTotal', { got: fmt(got), max: fmt(max), pct: fmt(pct) })}</b><br>
-        ${thr ? (pct >= thr ? t('c.bonusReached') : t('c.bonusMissing', { n: fmt(Math.max(0, thr / 100 * max - got)) })) : ''}</p>` : ''}`;
 
+    // Bonus
+    const p = preset(id), bc = bonusCalc(id), r = bc.r, siteTexts = siteBonusTexts(ix);
+    const siteNew = cu.bonusPrev && cu.bonusSeen && cu.bonusPrev !== cu.bonusSeen;
+    const quizBody = r.source !== 'quiz' ? `<p class="muted small">${t('c.bonusFromSeries')}</p>` : `
+      <h4>${t('quiz.title')}</h4>
+      ${cu.quiz.length ? `<p class="muted small">${t('quiz.hint')}</p>` + itemRows(id, 'quiz') : `<p class="muted small">${t('quiz.empty')}</p>`}
+      ${!cu.quiz.length && p && p.quiz ? `<button class="btn" data-action="quiz-create" data-id="${id}">${t('quiz.create', { n: p.quiz })}</button>` : ''}
+      <button class="btn small" data-action="item-add" data-id="${id}" data-list="quiz">+ ${t('quiz.add')}</button>
+      ${genForm(id, 'quiz')}
+      ${cu.quiz.length > 1 ? `<button class="btn ghost danger small" data-action="item-clear" data-id="${id}" data-list="quiz">${t('series.clear')}</button>` : ''}`;
+    const result = r.type === 'unknown' ? '' : `
+      <div class="progress"><div style="width:${Math.min(100, bc.progress * 100)}%" class="${bc.progress >= 1 ? 'ok' : ''}"></div></div>
+      <p><b>${t('b.points', { p: fmt(bc.P) })}${bc.pct !== null && bc.M ? ` / ${fmt(bc.M)} (${fmt(bc.pct)}%)` : ''}</b>
+        ${bc.bonus !== null ? `<br>${t('b.now', { b: f4(bc.bonus.toFixed(3)) })}${bc.max ? ` · ${t('b.max', { m: f4(bc.max) })}` : ''}` : ''}
+        <br>${bc.progress >= 1 ? t('b.reached') : bc.left ? t('b.left', { n: fmt(bc.left) }) : ''}</p>`;
+    const field = (f) => `<label class="field">${t('b.' + f)}<input type="number" inputmode="decimal" step="any" value="${esc(r[f])}" data-change="brule" data-id="${id}" data-f="${f}"></label>`;
+    const bonusBody = b.none ? '' : `
+      ${p && p.note ? `<p>${t(p.note)}</p>` : ''}
+      <p class="rule">📐 ${esc(ruleDesc(r))}${b.rule ? ` <span class="tag">${t('b.custom')}</span>` : ''}</p>
+      ${result}${quizBody}
+      ${siteTexts.length ? `<details class="site" id="site-${id}"><summary>📄 ${t('b.site')}${siteNew ? ' <span class="tag new">!</span>' : ''}</summary>
+        ${siteNew ? `<p class="warn small">${t('b.siteNew')}</p>` : ''}${siteTexts.map((x) => `<blockquote>${esc(x)}</blockquote>`).join('')}</details>` : ''}
+      <details id="rule-${id}"><summary>⚙️ ${t('b.ruleEdit')}</summary><div class="stack">
+        <label class="field">${t('b.source')}<select data-change="brule" data-id="${id}" data-f="source">${['series', 'quiz'].map((k) => `<option value="${k}" ${r.source === k ? 'selected' : ''}>${t('b.src.' + k)}</option>`).join('')}</select></label>
+        <label class="field">${t('b.type')}<select data-change="brule" data-id="${id}" data-f="type">${BTYPES.map((k) => `<option value="${k}" ${r.type === k ? 'selected' : ''}>${t('b.t.' + k)}</option>`).join('')}</select></label>
+        ${BFIELDS[r.type].length ? `<div class="two2">${BFIELDS[r.type].map(field).join('')}</div>` : ''}
+        ${b.rule && p ? `<button class="btn ghost small" data-action="brule-reset" data-id="${id}">${t('b.ruleReset')}</button>` : ''}</div></details>
+      <label class="field">${t('b.notes')}<textarea data-change="bonus" data-id="${id}" data-f="info" rows="2" placeholder="${t('c.bonusInfoPh')}">${esc(b.info)}</textarea></label>`;
+
+    // Esame
+    const ex = cu.exam || {}, ixe = ix && ix.exam;
     const kinds = ['polyDoc', 'polyTA', 'exams', 'material', 'submit', 'other'];
     layout(c.title, `
       <section class="card"><h3>${t('c.info')}</h3>
@@ -276,24 +446,33 @@
         ${linkRow(c.vvzId ? t('c.vvz') : t('c.vvzSearch'), vvzUrl(c), 'vvz.ethz.ch', 'ℹ️')}</section>
       <section class="card"><h3>${t('c.material')}</h3>
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
-        ${linkRow(t('c.moodle'), c.moodle, 'moodle', '🎓')}${mine('material')}</section>
+        ${linkRow(t('c.moodle'), c.moodle, 'moodle', '🎓')}${mine('material')}
+        ${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
+        ${noSiteFiles && H.INDEX ? `<p class="muted small">${t(c.moodle ? 'f.moodle' : 'f.none')}</p>${c.moodle ? '' : linkRow('Moodle', 'https://moodle-app2.let.ethz.ch/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
+        ${!H.INDEX && location.protocol.startsWith('http') ? `<p class="muted small">${t('f.loading')}</p>` : ''}${indexNote(ix)}</section>
       <section class="card" id="series"><h3>${t('series.title')}</h3>${seriesBody}</section>
       <section class="card"><h3>${t('c.submit')}</h3>
         ${linkRow(t('c.samup'), c.submit || (isDmath ? 'https://sam-up.math.ethz.ch' : ''), 'sam-up.math.ethz.ch', '📤')}
         ${linkRow(t('c.moodleSubmit'), c.moodle, '', '📤')}${mine('submit')}</section>
-      <section class="card"><h3>${t('c.bonus')}</h3>
+      <section class="card" id="bonus"><h3>${t('c.bonus')}</h3>
         <label class="check"><input type="checkbox" ${b.none ? 'checked' : ''} data-change="bonus" data-id="${id}" data-f="none"> ${t('c.bonusNone')}</label>
         ${bonusBody}</section>
-      <section class="card"><h3>${t('c.polybox')}</h3>${mine('polyDoc')}${mine('polyTA')}
-        ${cu.links.some((l) => l.kind.startsWith('poly')) ? '' : `<p class="muted small">${t('c.polyboxHint')}</p>`}</section>
-      <section class="card"><h3>${t('c.exams')}</h3>${mine('exams')}
+      <section class="card"><h3>${t('c.polybox')}</h3>${fileGroup(id, 'ta', files('ta'), since)}${mine('polyDoc')}${mine('polyTA')}
+        ${files('ta').length || cu.links.some((l) => l.kind.startsWith('poly')) ? '' : `<p class="muted small">${t('c.polyboxHint')}</p>`}</section>
+      <section class="card" id="exam"><h3>🎯 ${t('ex.title')}</h3>
+        ${ixe && ixe.mode ? `<p class="muted small">VVZ: ${esc(ixe.mode)}</p>` : ''}
+        <div class="two2"><label class="field">${t('ex.date')}<input type="datetime-local" value="${esc(ex.date || '')}" data-change="exam" data-id="${id}" data-f="date"></label>
+        <label class="field">${t('ex.room')}<input value="${esc(ex.room || '')}" data-change="exam" data-id="${id}" data-f="room" placeholder="HG …"></label></div>
+        <p class="muted small">${t('ex.hint')}</p>
+        ${linkRow(t('ex.mystudies'), 'https://www.lehrbetrieb.ethz.ch/myStudies/', 'myStudies', '🗓️')}</section>
+      <section class="card"><h3>${t('c.exams')}</h3>${fileGroup(id, 'exams', files('exams'), since, true)}${mine('exams')}
         ${linkRow(t('c.vmpExams'), 'https://vmp.ethz.ch', 'vmp.ethz.ch', '🗂️')}
-        ${cu.links.some((l) => l.kind === 'exams') ? '' : `<p class="muted small">${t('c.examsHint')}</p>`}</section>
+        ${files('exams').length || cu.links.some((l) => l.kind === 'exams') ? '' : `<p class="muted small">${t('c.examsHint')}</p>`}</section>
       <section class="card"><h3>${t('c.video')}</h3>${linkRow(t('c.videoLink'), videoUrl(c) || 'https://video.ethz.ch/lectures.html', 'video.ethz.ch', '🎬')}</section>
       <section class="card"><h3>${t('c.myLinks')}</h3>
         ${cu.links.map((l) => `<div class="row"><span class="tag">${t('kind.' + l.kind)}</span><a class="grow" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>
           <button class="x" data-action="link-del" data-id="${id}" data-l="${l.id}" aria-label="${t('common.delete')}">×</button></div>`).join('')}
-        <details><summary>+ ${t('c.addLink')}</summary>
+        <details id="addlink-${id}"><summary>+ ${t('c.addLink')}</summary>
           <form id="linkform" class="stack" onsubmit="return false">
             <label class="field">${t('c.linkKind')}<select name="kind">${kinds.map((k) => `<option value="${k}">${t('kind.' + k)}</option>`).join('')}</select></label>
             <input name="label" placeholder="${t('c.linkLabel')}" required>
@@ -464,7 +643,7 @@
   }
 
   /* ---------- Scadenze ---------- */
-  const REM_SERIES = ['none', '1h', '3h', '1d', '2d'], REM_ADMIN = ['none', '1d', '3d', '1w'];
+  const REM_SERIES = ['none', '1h', '3h', '1d', '2d'], REM_ADMIN = ['none', '1d', '3d', '1w'], REM_EXAM = ['none', '1d', '3d', '1w', '2w'];
   function viewDeadlines() {
     const list = deadlines({ admin: S.showAdmin, holidays: S.showHolidays });
     const months = [];
@@ -474,7 +653,13 @@
       months[months.length - 1][1].push(x);
     });
     const fresh = icsItems().filter((x) => !(S.calDone || []).includes(x.uid)).length;
+    const exams = S.active.map(course).filter(Boolean).map((c) => {
+      const e = custom(c.id).exam || {}, d = parseD(e.date);
+      return `<a class="row" href="#/course/${c.id}#exam"><span class="ico">🎯</span><span class="grow"><span class="lbl">${esc(c.title)}</span>
+        <span class="sub">${d ? fmtDate(d, true) + (e.room ? ' · ' + esc(e.room) : '') + (d >= startOfDay(new Date()) ? ' · <b>' + relDay(d) + '</b>' : '') : t('ex.missing')}</span></span><span class="chev">›</span></a>`;
+    }).join('');
     layout(t('dl.title'), `
+      ${exams ? `<section class="card"><h3>${t('dl.exams')}</h3>${exams}<p class="muted small">${t('ex.hint')}</p></section>` : ''}
       <div class="card">
         <label class="check"><input type="checkbox" ${S.showAdmin ? 'checked' : ''} data-change="show-admin"> ${t('dl.showAdmin')}</label>
         ${S.showAdmin ? `<label class="check"><input type="checkbox" ${S.showHolidays ? 'checked' : ''} data-change="show-holidays"> ${t('dl.showHolidays')}</label>` : ''}</div>
@@ -482,6 +667,7 @@
       <section class="card"><h3>🔔 ${t('dl.cal')}</h3><p class="muted small">${t('dl.calText')}</p>
         <label class="field">${t('dl.remSeries')}<select data-change="rem-series">${REM_SERIES.map((k) => `<option value="${k}" ${S.remSeries === k ? 'selected' : ''}>${t('rem.' + k)}</option>`).join('')}</select></label>
         <label class="field">${t('dl.remAdmin')}<select data-change="rem-admin">${REM_ADMIN.map((k) => `<option value="${k}" ${S.remAdmin === k ? 'selected' : ''}>${t('rem.' + k)}</option>`).join('')}</select></label>
+        <label class="field">${t('dl.remExam')}<select data-change="rem-exam">${REM_EXAM.map((k) => `<option value="${k}" ${S.remExam === k ? 'selected' : ''}>${k === 'none' || k === '1d' ? t('rem.' + k) : t('rem.exam', { x: t('rem.' + k) })}</option>`).join('')}</select></label>
         <button class="btn primary" data-action="cal-export" ${fresh ? '' : 'disabled'}>📅 ${t('dl.calGo')} (${fresh})</button>
         ${(S.calDone || []).length ? `<button class="btn ghost small" data-action="cal-export-all">${t('dl.calAll')}</button>` : ''}</section>
       ${linkRow(t('dl.source'), H.ADMIN_SOURCE, 'ethz.ch', '🏛️')}`, { tab: 'deadlines' });
@@ -490,7 +676,7 @@
   /* Calendario .ics con promemoria (VALARM). */
   function icsItems() {
     return deadlines({ admin: S.showAdmin, holidays: S.showHolidays }).map((x) => Object.assign(x, {
-      uid: x.type === 'series' ? `mh-${x.course}-${x.s.id}-${x.s.due}@mathehub` : `mh-adm-${x.a.id}@mathehub` }));
+      uid: x.s ? `mh-${x.course}-${x.s.id}-${x.s.due}@mathehub` : x.type === 'exam' ? `mh-exam-${x.course}-${ymd(x.date)}T${pad(x.date.getHours())}${pad(x.date.getMinutes())}@mathehub` : `mh-adm-${x.a.id}@mathehub` }));
   }
   function icsText(items) {
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mathe Hub//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -498,11 +684,17 @@
     const e = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
     const loc = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
     // Per le date ETH (giornata intera) l'avviso arriva alle 9:00 del giorno scelto.
-    const trig = { series: { '1h': '-PT1H', '3h': '-PT3H', '1d': '-P1D', '2d': '-P2D' }, admin: { '1d': '-PT15H', '3d': '-P2DT15H', '1w': '-P6DT15H' } };
+    const trig = { exam: { '1d': '-P1D', '3d': '-P3D', '1w': '-P7D', '2w': '-P14D' }, series: { '1h': '-PT1H', '3h': '-PT3H', '1d': '-P1D', '2d': '-P2D' }, admin: { '1d': '-PT15H', '3d': '-P2DT15H', '1w': '-P6DT15H' } };
     const alarm = (kind, code, title) => trig[kind][code] ? ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e(title), 'TRIGGER:' + trig[kind][code], 'END:VALARM'] : [];
     for (const x of items) {
       L.push('BEGIN:VEVENT', 'UID:' + x.uid, 'DTSTAMP:' + stamp);
-      if (x.type === 'series') {
+      if (x.type === 'exam') {
+        const mode = ((idx(x.course) || {}).exam || {}).mode || '', m = mode.match(/(\d+)\s*min/);
+        const mins = m ? +m[1] : 120;
+        L.push('DTSTART;TZID=Europe/Zurich:' + loc(x.date), 'DTEND;TZID=Europe/Zurich:' + loc(new Date(x.date.getTime() + mins * 60000)),
+          'SUMMARY:' + e('🎯 ' + x.title), ...(x.room ? ['LOCATION:' + e(x.room)] : []), ...alarm('exam', S.remExam, x.title),
+          ...(S.remExam !== 'none' && S.remExam !== '1d' ? alarm('exam', '1d', x.title) : []));
+      } else if (x.s) {
         L.push('DTSTART;TZID=Europe/Zurich:' + loc(x.date), 'DTEND;TZID=Europe/Zurich:' + loc(new Date(x.date.getTime() + 15 * 60000)),
           'SUMMARY:' + e('📝 ' + x.title), ...alarm('series', S.remSeries, x.title));
       } else {
@@ -614,23 +806,28 @@
         custom(id).links.push({ id: uid(), kind: d.kind, label: d.label.trim(), url: d.url.trim() }); save(); render(); break;
       }
       case 'link-del': custom(id).links = custom(id).links.filter((l) => l.id !== el.dataset.l); save(); render(); break;
-      case 'series-add': { const s = custom(id).series, last = s[s.length - 1];
+      case 'item-add': { const L = el.dataset.list, s = custom(id)[L], last = s[s.length - 1];
         let due = ''; const d = last && parseD(last.due);
         if (d) { d.setDate(d.getDate() + 7); due = `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-        s.push({ id: uid(), name: t('series.name', { n: s.length + 1 }), due, status: 'todo', got: '', max: last ? last.max : '' }); save(); render(); break; }
-      case 'series-del': custom(id).series.splice(+el.dataset.i, 1); save(); render(); break;
-      case 'series-status': { const x = custom(id).series[+el.dataset.i]; x.status = ST[(ST.indexOf(x.status) + 1) % ST.length]; save(); render(); break; }
-      case 'series-clear': if (confirm(t('series.clearConfirm'))) { custom(id).series = []; save(); render(); } break;
-      case 'series-gen': {
-        const d = formData('genform'), first = parseD(d.first);
-        if (!first) { document.querySelector('#genform [name=first]').reportValidity(); return; }
-        const s = custom(id).series, n0 = s.length, cnt = Math.min(20, Math.max(1, num(d.count) || 12));
+        s.push({ id: uid(), name: t((L === 'quiz' ? 'quiz' : 'series') + '.name', { n: s.length + 1 }), due, status: 'todo', got: '', max: last ? last.max : '' }); save(); render(); break; }
+      case 'item-del': custom(id)[el.dataset.list].splice(+el.dataset.i, 1); save(); render(); break;
+      case 'item-status': { const L = el.dataset.list, arr = L === 'quiz' ? QST : ST, x = custom(id)[L][+el.dataset.i];
+        x.status = arr[(arr.indexOf(x.status) + 1) % arr.length]; save(); keep(render); break; }
+      case 'item-clear': if (confirm(t('series.clearConfirm'))) { custom(id)[el.dataset.list] = []; save(); render(); } break;
+      case 'item-gen': {
+        const L = el.dataset.list, d = formData('genform-' + L), first = parseD(d.first);
+        if (!first) { document.querySelector(`#genform-${L} [name=first]`).reportValidity(); return; }
+        const s = custom(id)[L], n0 = s.length, cnt = Math.min(20, Math.max(1, num(d.count) || 12));
         for (let k = 0; k < cnt; k++) {
           const x = new Date(first.getTime()); x.setDate(x.getDate() + 7 * k);
-          s.push({ id: uid(), name: t('series.name', { n: n0 + k + 1 }), due: `${ymd(x)}T${pad(x.getHours())}:${pad(x.getMinutes())}`, status: 'todo', got: '', max: d.max || '' });
+          s.push({ id: uid(), name: t((L === 'quiz' ? 'quiz' : 'series') + '.name', { n: n0 + k + 1 }), due: `${ymd(x)}T${pad(x.getHours())}:${pad(x.getMinutes())}`, status: 'todo', got: '', max: d.max || '' });
         }
         save(); render(); break;
       }
+      case 'quiz-create': { const p = preset(id) || {}, q = custom(id).quiz;
+        for (let k = 0; k < (p.quiz || 12); k++) q.push({ id: uid(), name: t('quiz.name', { n: k + 1 }), due: '', status: 'todo', got: '', max: p.quizMax ? String(p.quizMax) : '' });
+        save(); keep(render); break; }
+      case 'brule-reset': delete custom(id).bonus.rule; save(); keep(render); break;
       case 'slot-add': {
         const d = formData('slotform');
         if (!d.start || !d.end || d.end <= d.start) { document.querySelector('#slotform [name=end]').reportValidity(); return; }
@@ -666,7 +863,12 @@
       case 'semester': S.semesterNo = +el.value; break;
       case 'import': importBackup(el); return;
       case 'bonus': custom(id).bonus[f] = el.type === 'checkbox' ? el.checked : el.value; break;
-      case 'sitem': custom(id).series[+el.dataset.i][f] = el.value; break;
+      case 'sitem': custom(id)[el.dataset.list || 'series'][+el.dataset.i][f] = el.value; break;
+      case 'brule': { const r = bonusRule(id), b = custom(id).bonus;
+        b.rule = { source: r.source, type: r.type, rate: r.rate, cap: r.cap, need: r.need, value: r.value, pct: r.pct, [f]: el.value }; break; }
+      case 'exam': { const cu = custom(id); cu.exam = Object.assign(cu.exam || {}, { [f]: el.value }); break; }
+      case 'auto-series': custom(id).autoSeries = el.checked; if (el.checked) syncSeries(id); break;
+      case 'rem-exam': S.remExam = el.value; break;
       case 'auto-lectures': S.autoLectures = el.checked; break;
       case 'show-admin': S.showAdmin = el.checked; break;
       case 'show-holidays': S.showHolidays = el.checked; break;
@@ -691,17 +893,26 @@
       case 'sip-check': { const c = S.sip.find((x) => x.id === id); c[f] = el.checked; if (f === 'done' && el.checked) c.planned = true; break; }
     }
     save();
-    const y = window.scrollY; render(); window.scrollTo(0, y);
+    keep(render);
   });
 
   /* ---------- Router ---------- */
+  // Le sezioni <details> aperte restano aperte quando la pagina si ridisegna.
+  const OPEN = new Set();
+  document.addEventListener('toggle', (e) => { const d = e.target; if (d.id) { if (d.open) OPEN.add(d.id); else OPEN.delete(d.id); } }, true);
+  function keep(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
+  function visitFromHash() { const [, r, a] = (location.hash || '').split('/'); if (r === 'course' && a) markVisit(decodeURIComponent(a.split('#')[0])); }
   function render() {
+    renderView();
+    OPEN.forEach((k) => { const d = document.getElementById(k); if (d) d.open = true; });
+  }
+  function renderView() {
     document.documentElement.lang = H.lang;
     const [, route, arg] = (location.hash || '').split('/');
     if (!S.onboarded && route !== 'welcome' && route !== 'guide') { location.hash = '#/welcome/1'; return; }
     switch (route) {
       case 'welcome': return viewWelcome(arg);
-      case 'course': return viewCourse(decodeURIComponent(arg || ''));
+      case 'course': return viewCourse(decodeURIComponent((arg || '').split('#')[0]));
       case 'pick': return viewPick();
       case 'planner': return viewPlanner();
       case 'timetable': return viewTimetable();
@@ -713,8 +924,10 @@
       default: return viewCourses();
     }
   }
-  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
-  render();
+  window.addEventListener('hashchange', () => { visitFromHash(); render(); const a = location.hash.split('#')[2]; const el = a && document.getElementById(a); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); });
+  if (S.active.map(syncSeries).some(Boolean)) save(); visitFromHash(); render();
+  loadIndex();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadIndex(); });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

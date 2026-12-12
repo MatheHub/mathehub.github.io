@@ -1,7 +1,7 @@
 /* Service worker: l'app funziona anche offline e si aggiorna da sola.
    Ad ogni nuova versione cambia CACHE. */
-const CACHE = 'mathehub-0.2.0';
-const FILES = ['./', 'index.html', 'css/app.css', 'js/i18n.js', 'js/i18n2.js', 'js/data.js', 'js/guide.js', 'js/app.js',
+const CACHE = 'mathehub-0.3.0';
+const FILES = ['./', 'index.html', 'css/app.css', 'js/i18n.js', 'js/i18n2.js', 'js/i18n3.js', 'js/data.js', 'js/guide.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

@@ -380,3 +380,96 @@ HUB.GUIDE = {
     const ni = s.findIndex((q) => q[0] === 'notif'); s[ni] = x.notif;
   }
 })();
+
+/* Versione 0.3: file dei corsi, bonus con regole per corso, date d'esame. */
+(function () {
+  const v3 = {
+    it: {
+      bonus: ['bonus', 'Tieni traccia del bonus', `
+        <p>Ogni corso ha la sua regola: nella sezione <b>Bonus</b> trovi già quella del tuo corso, letta dal sito e dal VVZ (per esempio «+0.25 con 10 quiz superati, in proporzione se sono meno»).</p>
+        <ol class="steps">
+          <li>Se il bonus viene dalle <b>serie</b>, inserisci i punti di ogni serie corretta nella sezione <b>Serie</b>.</li>
+          <li>Se viene da <b>quiz o esercizi bonus</b> (Moodle, Metaphor…), tocca <b>Crea i quiz</b> e segna ogni quiz come <i>Superato</i> o <i>Non superato</i>.</li>
+          <li>L'app calcola i punti e il bonus sul voto che hai già guadagnato.</li>
+          <li>In <b>📄 Dal sito del corso</b> c'è il testo originale, aggiornato da solo: se cambia, compare un avviso. In <b>⚙️ Modifica la regola</b> puoi correggerla.</li>
+        </ol>`],
+      files: ['files', 'File del corso: serie, soluzioni, appunti ed esami', `
+        <p>Ogni poche ore l'app legge i siti pubblici dei corsi e le cartelle Polybox degli assistenti e prepara l'elenco dei file: li apri con un tocco dalla pagina del corso.</p>
+        <ul>
+          <li><b>Materiale</b>: appunti, script e slide.</li>
+          <li><b>Serie</b>: le serie vengono aggiunte da sole con la loro scadenza, con i link 📄 al testo e ✅ alla soluzione.</li>
+          <li><b>Polybox</b>: i file degli assistenti, divisi per persona.</li>
+          <li><b>Vecchi esami</b>: quelli pubblicati sul sito del corso.</li>
+        </ul>
+        <p>I file nuovi hanno l'etichetta <b>nuovo</b>, e nella lista dei corsi vedi quanti ne sono usciti dall'ultima volta.</p>
+        <p class="tip">💡 I file su Moodle richiedono il login, quindi l'app non può elencarli: per quei corsi trovi il link a Moodle.</p>`],
+      exam: ['exam', 'Date degli esami', `
+        <ol class="steps">
+          <li>Quando esce il piano degli esami su <b>myStudies</b>, apri la pagina del corso e inserisci in <b>🎯 Esame</b> data, ora e aula.</li>
+          <li>Gli esami compaiono in <b>Scadenze</b> con il conto alla rovescia.</li>
+          <li>Con <b>📅 Aggiungi al Calendario</b> finiscono nel Calendario con due promemoria (quello che scegli e il giorno prima).</li>
+        </ol>`],
+    },
+    de: {
+      bonus: ['bonus', 'Bonus verfolgen', `
+        <p>Jeder Kurs hat seine eigene Regel: Im Abschnitt <b>Bonus</b> steht schon die Regel deines Kurses, gelesen von der Kurswebseite und aus dem VVZ (zum Beispiel «+0.25 mit 10 bestandenen Quiz, darunter proportional»).</p>
+        <ol class="steps">
+          <li>Kommt der Bonus aus den <b>Serien</b>, trage bei jeder korrigierten Serie die Punkte ein (Abschnitt <b>Serien</b>).</li>
+          <li>Kommt er aus <b>Quiz oder Bonusaufgaben</b> (Moodle, Metaphor…), tippe auf <b>Quiz erstellen</b> und markiere jedes Quiz als <i>Bestanden</i> oder <i>Nicht bestanden</i>.</li>
+          <li>Die App rechnet die Punkte und den bereits erreichten Notenbonus aus.</li>
+          <li>Unter <b>📄 Von der Kurswebseite</b> steht der Originaltext, automatisch aktualisiert: Ändert er sich, erscheint ein Hinweis. Unter <b>⚙️ Regel bearbeiten</b> kannst du sie anpassen.</li>
+        </ol>`],
+      files: ['files', 'Kursdateien: Serien, Lösungen, Skripte und Prüfungen', `
+        <p>Alle paar Stunden liest die App die öffentlichen Kurswebseiten und die Polybox-Ordner der Assistierenden und erstellt die Dateiliste: Du öffnest die Dateien mit einem Tipp auf der Kursseite.</p>
+        <ul>
+          <li><b>Material</b>: Notizen, Skript und Folien.</li>
+          <li><b>Serien</b>: werden mit ihrer Abgabe automatisch hinzugefügt, mit Links 📄 zu den Aufgaben und ✅ zur Lösung.</li>
+          <li><b>Polybox</b>: die Dateien der Assistierenden, nach Person geordnet.</li>
+          <li><b>Alte Prüfungen</b>: die auf der Kurswebseite veröffentlichten.</li>
+        </ul>
+        <p>Neue Dateien sind mit <b>neu</b> markiert, und in der Kursliste siehst du, wie viele seit dem letzten Mal dazugekommen sind.</p>
+        <p class="tip">💡 Dateien auf Moodle brauchen ein Login, deshalb kann die App sie nicht auflisten: Für diese Kurse gibt es den Link zu Moodle.</p>`],
+      exam: ['exam', 'Prüfungsdaten', `
+        <ol class="steps">
+          <li>Sobald der Prüfungsplan auf <b>myStudies</b> erscheint, öffne die Kursseite und trage unter <b>🎯 Prüfung</b> Datum, Zeit und Raum ein.</li>
+          <li>Die Prüfungen erscheinen unter <b>Termine</b> mit Countdown.</li>
+          <li>Mit <b>📅 Zum Kalender hinzufügen</b> landen sie mit zwei Erinnerungen im Kalender (die gewählte und am Vortag).</li>
+        </ol>`],
+    },
+    en: {
+      bonus: ['bonus', 'Track the bonus', `
+        <p>Every course has its own rule: the <b>Bonus</b> section already shows your course's rule, read from the course website and the VVZ (for example «+0.25 with 10 passed quizzes, proportional below»).</p>
+        <ol class="steps">
+          <li>If the bonus comes from the <b>exercise sheets</b>, enter the points of each corrected sheet in <b>Exercise sheets</b>.</li>
+          <li>If it comes from <b>quizzes or bonus exercises</b> (Moodle, Metaphor…), tap <b>Create quizzes</b> and mark each one as <i>Passed</i> or <i>Failed</i>.</li>
+          <li>The app adds up the points and the grade bonus you have already earned.</li>
+          <li><b>📄 From the course website</b> shows the original text, updated automatically: if it changes you get a notice. In <b>⚙️ Edit the rule</b> you can correct it.</li>
+        </ol>`],
+      files: ['files', 'Course files: sheets, solutions, notes and exams', `
+        <p>Every few hours the app reads the public course websites and the teaching assistants' Polybox folders and builds the file list: open any file with one tap from the course page.</p>
+        <ul>
+          <li><b>Material</b>: notes, script and slides.</li>
+          <li><b>Exercise sheets</b>: added automatically with their due date, with links 📄 to the sheet and ✅ to the solution.</li>
+          <li><b>Polybox</b>: the assistants' files, grouped by person.</li>
+          <li><b>Old exams</b>: those published on the course website.</li>
+        </ul>
+        <p>New files are tagged <b>new</b>, and the course list shows how many appeared since your last visit.</p>
+        <p class="tip">💡 Files on Moodle need a login, so the app cannot list them: for those courses you get the Moodle link.</p>`],
+      exam: ['exam', 'Exam dates', `
+        <ol class="steps">
+          <li>When your exam schedule appears on <b>myStudies</b>, open the course page and enter date, time and room under <b>🎯 Exam</b>.</li>
+          <li>Exams show up in <b>Deadlines</b> with a countdown.</li>
+          <li>With <b>📅 Add to Calendar</b> they go into Calendar with two reminders (the one you choose and the day before).</li>
+        </ol>`],
+    },
+  };
+  for (const l in v3) {
+    const s = HUB.GUIDE[l].sections, x = v3[l];
+    const bi = s.findIndex((q) => q[0] === 'bonus'); s[bi] = x.bonus;
+    const ci = s.findIndex((q) => q[0] === 'course'); s.splice(ci + 1, 0, x.files);
+    const di = s.findIndex((q) => q[0] === 'deadlines'); s.splice(di + 1, 0, x.exam);
+    // La checklist ora si riempie da sola: lo diciamo all'inizio della sezione.
+    const si = s.findIndex((q) => q[0] === 'series');
+    if (si >= 0) s[si] = [s[si][0], s[si][1], ({ it: '<p>Per i corsi con un sito pubblico le serie compaiono da sole, con la scadenza. Per gli altri:</p>', de: '<p>Bei Kursen mit öffentlicher Webseite erscheinen die Serien von selbst, mit Abgabetermin. Für die anderen:</p>', en: '<p>For courses with a public website the sheets appear by themselves, with their due date. For the others:</p>' })[l] + s[si][2]];
+  }
+})();

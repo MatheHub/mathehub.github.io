@@ -1,0 +1,3176 @@
+{
+  "generated": "2026-12-12T09:48:14Z",
+  "semkez": "2026W",
+  "courses": {
+    "ana3": {
+      "pages": [
+        "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/"
+      ],
+      "files": [
+        {
+          "title": "Serie 1",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie01.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 1 · Lösung",
+          "url": "https://polybox.ethz.ch/index.php/s/ixDqzqGDR8imYGM",
+          "cat": "solutions",
+          "section": "Exercise Sheets",
+          "login": false,
+          "folder": "Polybox",
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 2",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie02.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 3",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie03.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 4",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie04.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 5",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie05.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 6",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie06.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 7",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie07.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 8",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie08.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 9",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie09.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 10",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie10.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 11",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie11.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 12",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie12.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Serie 13",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie13.pdf",
+          "cat": "series",
+          "section": "Exercise Sheets",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Polybox",
+          "url": "https://www.polybox.ethz.ch/index.php/s/7B2SwLa2nApMRmy",
+          "cat": "series",
+          "section": "Exercise Classes",
+          "login": false,
+          "folder": "Polybox",
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Polybox",
+          "url": "https://www.polybox.ethz.ch/index.php/s/sfTQfLTxKoMQbPS",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "folder": "Polybox",
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "preparation2022",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/preparation2022.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Mock exam (Autumn Semester 2023)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/mock_exam2023.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Summer Session 2023)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2023.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Winter Session 2024)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2024Winter.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Summer Session 2024)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2024.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Winter Session 2025)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2025Winter.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Summer Session 2025)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2025Summer.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Winter Session 2026)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2026Winter.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Written exam (Summer Session 2026)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/exam2026Summer.pdf",
+          "cat": "exams",
+          "section": "Preparation for the Exam",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Analysis III: Mass und Integral",
+          "url": "https://people.math.ethz.ch/~struwe/Skripten/AnalysisIII-FS2013-12-9-13.pdf",
+          "cat": "other",
+          "section": "Further References",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Mass und Integral",
+          "url": "https://people.math.ethz.ch/~lang/mi.pdf",
+          "cat": "other",
+          "section": "Further References",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lecture Notes on Measure Theory and Functional Analysis",
+          "url": "http://www.mat.uniroma2.it/~cannarsa/cam_0607.pdf",
+          "cat": "notes",
+          "section": "Further References",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        }
+      ],
+      "series": [
+        {
+          "n": 1,
+          "label": "Serie 1",
+          "due": "2026-09-28T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie01.pdf"
+        },
+        {
+          "n": 2,
+          "label": "Serie 2",
+          "due": "2026-10-05T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie02.pdf"
+        },
+        {
+          "n": 3,
+          "label": "Serie 3",
+          "due": "2026-10-12T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie03.pdf"
+        },
+        {
+          "n": 4,
+          "label": "Serie 4",
+          "due": "2026-10-19T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie04.pdf"
+        },
+        {
+          "n": 5,
+          "label": "Serie 5",
+          "due": "2026-10-26T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie05.pdf"
+        },
+        {
+          "n": 6,
+          "label": "Serie 6",
+          "due": "2026-11-02T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie06.pdf"
+        },
+        {
+          "n": 7,
+          "label": "Serie 7",
+          "due": "2026-11-09T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie07.pdf"
+        },
+        {
+          "n": 8,
+          "label": "Serie 8",
+          "due": "2026-11-16T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie08.pdf"
+        },
+        {
+          "n": 9,
+          "label": "Serie 9",
+          "due": "2026-11-23T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie09.pdf"
+        },
+        {
+          "n": 10,
+          "label": "Serie 10",
+          "due": "2026-11-30T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie10.pdf"
+        },
+        {
+          "n": 11,
+          "label": "Serie 11",
+          "due": "2026-12-07T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie11.pdf"
+        },
+        {
+          "n": 12,
+          "label": "Serie 12",
+          "due": "2026-12-14T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie12.pdf"
+        },
+        {
+          "n": 13,
+          "label": "Serie 13",
+          "due": "2026-12-21T23:59",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2283-00L/ex/serie13.pdf"
+        }
+      ],
+      "bonusText": [
+        "Each week, a \"bonus\" exercise will be available on the Moodle course page. The total number of bonus exercises for this semester is 13, each worth 1 point. Each point is awarded only for a fully correct solution to the question.",
+        "Based on the number of points P earned during the semester, a grade bonus will be awarded according to the following formula: Bonus = MIN(0.0125 × P, 0.125). The grade bonus will be added to the unrounded final grade of the examination.",
+        "The Analysis III bonus is valid for use during the Summer 2027 and Winter 2028 exam sessions."
+      ],
+      "ok": true,
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=204447&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": null
+      }
+    },
+    "complex": {
+      "pages": [
+        "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/"
+      ],
+      "files": [
+        {
+          "title": "Lect 1",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect1.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 2",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect2.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 1",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp1.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 2",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp2.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 3",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect3.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 4",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect4.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 3",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp3.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 5",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect5.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 6",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect6.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 4",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp4.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 7",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect7.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 8",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect8.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 5",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp5.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 9",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect9.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 10",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect10.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 11",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect11.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 12",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect12.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 6",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp6.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 13",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect13.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 14",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect14.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 7",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp7.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 15",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect15.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 16",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect16.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 17",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect17.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 18",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect18.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 19",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect19.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 8",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp8.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 20",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect20.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 21",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect21.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 22",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect22.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 23",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect23.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 24",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect25.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lect 25",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect24.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Stein 9",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/auth/nethz/chp9.pdf",
+          "cat": "notes",
+          "section": "Summary of the lectures",
+          "login": true,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 1",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/notes_wang.pdf",
+          "cat": "notes",
+          "section": "Lecture Notes from students (2024)",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 2 (updated)",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/Notes-Compagnoni26.pdf",
+          "cat": "notes",
+          "section": "Lecture Notes from students (2024)",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "SAM-up tool",
+          "url": "https://sam-up.math.ethz.ch/?lecture=401-2303-00",
+          "cat": "submit",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 1",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex01-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 1 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol1-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 2",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex02-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 2 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol2-26new.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 3",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex03-26new.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 3 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol3-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 4",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex04-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 4 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol4-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 5",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex05-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 5 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol5-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 6",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex06-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 6 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol6-26new.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 7",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex07-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 7 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol7-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Mock exam",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/MockExam26.pdf",
+          "cat": "exams",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Mock exam solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/MockExamSols-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 8",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex08-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 8 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol08-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 9",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex09-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 9 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol09-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 10",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex10-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 10 solutions",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol10-26.pdf",
+          "cat": "solutions",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 11",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex11-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Dec 11",
+          "url": "https://sam-up.math.ethz.ch/?lecture=401-2303-00&serie=s11",
+          "cat": "submit",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Set 12",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex12-26.pdf",
+          "cat": "series",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Dec 18",
+          "url": "https://sam-up.math.ethz.ch/?lecture=401-2303-00&serie=s12",
+          "cat": "submit",
+          "section": "Exercises",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Complex Analysis - Script",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni&files=Complex+Analysis+-+Script.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni",
+          "modified": "2026-02-18T19:16:36Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Geometry - T. Ilmanen",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni&files=Geometry+-+T.+Ilmanen.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni",
+          "modified": "2023-09-01T10:13:58Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_1",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_1.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-09-22T14:05:02Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-11-24T14:56:10Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_11",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-11-30T15:14:52Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_12",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_12.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-12-08T14:11:13Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_2",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_2.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-10-05T22:41:30Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_3",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_3.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-10-06T16:33:25Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_4",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_4.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-10-13T14:18:15Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_5",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_5.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-10-20T15:08:08Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_6",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_6.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-10-27T15:52:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_7",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_7.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-11-03T16:28:08Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_8",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_8.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-11-10T15:12:23Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_Exercise_class_9",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_Exercise_class_9.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-11-17T14:23:59Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "CA_student_presentations",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FE.+Gerstner&files=CA_student_presentations.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "E. Gerstner",
+          "modified": "2026-10-19T09:33:31Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 06.10.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+06.10.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-10-07T11:49:23Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 13.10.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+13.10.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-10-20T11:15:19Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 17.11.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+17.11.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-11-24T14:29:29Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 20.10.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+20.10.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-10-20T11:14:26Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 22.09.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+22.09.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-09-24T13:44:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 24.11.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+24.11.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-11-24T14:30:15Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 29.09.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+29.09.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-10-02T10:04:44Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Übung 3.11.2026",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+3.11.2026.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "L. Guatibonza Merino",
+          "modified": "2026-11-24T14:31:21Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Woche_2",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FM.+Sigrist&files=Woche_2.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "M. Sigrist",
+          "modified": "2026-09-28T14:46:45Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Woche_3",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FM.+Sigrist&files=Woche_3.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "M. Sigrist",
+          "modified": "2026-10-12T10:07:33Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Woche_4",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FM.+Sigrist&files=Woche_4.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "M. Sigrist",
+          "modified": "2026-10-12T10:08:28Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Woche_5",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FM.+Sigrist&files=Woche_5.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "M. Sigrist",
+          "modified": "2026-11-07T13:48:19Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Woche_6",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FM.+Sigrist&files=Woche_6.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "M. Sigrist",
+          "modified": "2026-11-07T13:48:41Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Residue_Exercise_Wheel (Download File and open in web browser)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FR.+Celori&files=Residue_Exercise_Wheel+%28Download+File+and+open+in+web+browser%29.html",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "R. Celori",
+          "modified": "2026-11-16T12:11:10Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Singularities-Map-Overview (Download File and open in web browser)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FR.+Celori&files=Singularities-Map-Overview+%28Download+File+and+open+in+web+browser%29.html",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "R. Celori",
+          "modified": "2026-11-02T08:51:59Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week1_22-09",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week1_22-09.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-09-22T08:38:45Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week2_29-09",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week2_29-09.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-09-28T20:07:47Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week3_06-10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week3_06-10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-06T10:03:39Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week4_13-10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week4_13-10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-12T17:34:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week5_20-10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week5_20-10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-19T16:08:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week_10_24-11",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week_10_24-11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-11-24T11:13:56Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week_12_08-12",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week_12_08-12.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-12-07T19:43:26Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week_6_27-10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week_6_27-10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-26T17:44:33Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week_7_03-11",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week_7_03-11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-11-02T22:12:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Problem_week_9_17-11",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Problem_week_9_17-11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-11-17T11:10:09Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 1 Note (22_09)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week+1+Note+%2822_09%29.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-09-22T08:51:52Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 2 Note (29-09)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week+2+Note+%2829-09%29.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-09-29T09:55:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 3 Note (06-10)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week+3+Note+%2806-10%29.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-06T10:01:54Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 4 Note (13-10)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week+4+Note+%2813-10%29.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-12T18:33:57Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 6 Note (27-10)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week+6+Note+%2827-10%29.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-27T09:46:04Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 7_MockExam26",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week+7_MockExam26.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-11-10T11:12:19Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week5 Note (20-10)",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week5+Note+%2820-10%29.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-10-20T10:11:41Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week_12_supplement",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FY.+Huang&files=Week_12_supplement.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Y. Huang",
+          "modified": "2026-12-07T20:09:17Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 1",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+1.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:06Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:06Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 11",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:06Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 12",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+12.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:06Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 13",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+13.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:06Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 2",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+2.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-28T23:23:58Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 3",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+3.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 4",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+4.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 5",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+5.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 6",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+6.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 7",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+7.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 8",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FClass+notes&files=Notes+8.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Class notes",
+          "modified": "2026-09-21T09:45:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S1",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S1.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-09-22T00:15:41Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S10",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-11-29T21:23:34Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S11",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-12-09T12:26:02Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S2",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S2.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-09-24T11:34:20Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S3",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S3.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-10-05T09:29:11Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S4",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S4.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-10-19T01:15:37Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S5",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S5.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-10-19T01:40:20Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S6",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S6.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-10-29T15:46:22Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S7",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S7.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-11-09T10:20:35Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S8",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S8.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-11-20T16:18:06Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints S9",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S9.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "A. Compagnoni/Hints",
+          "modified": "2026-11-23T01:58:53Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "1. Einleitung, Holomorphie und Cauchy–Riemann-Gleichungen",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=1.+Einleitung%2C+Holomorphie+und+Cauchy%E2%80%93Riemann-Gleichungen.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-09-23T07:17:15Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "10. Prinzip vom Argument, Rouché, Offenheitssatz, Maximumsprinzip",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=10.+Prinzip+vom+Argument%2C+Rouch%C3%A9%2C+Offenheitssatz%2C+Maximumsprinzip.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-11-25T08:02:48Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "11. Aufgaben zum Offenheitssatz und Maximumsprinzip, Homotopien",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=11.+Aufgaben+zum+Offenheitssatz+und+Maximumsprinzip%2C+Homotopien.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-12-01T15:19:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "12. Der Logarithmus, Integral mit Verzweigungsschnitt, Windungszahlen",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=12.+Der+Logarithmus%2C+Integral+mit+Verzweigungsschnitt%2C+Windungszahlen.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-12-08T16:29:26Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "2. Kurvenintegrale",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=2.+Kurvenintegrale.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-09-29T16:47:35Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "3. Stammfunktionen, Goursat und Cauchy zum Ersten",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=3.+Stammfunktionen%2C+Goursat+und+Cauchy+zum+Ersten.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-10-06T18:44:52Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "4. Die Integralformel von Cauchy und der Satz von Liouville",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=4.+Die+Integralformel+von+Cauchy+und+der+Satz+von+Liouville.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-10-13T14:27:57Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "5. Ordnung von Nullstellen, Identitätssatz",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=5.+Ordnung+von+Nullstellen%2C+Identit%C3%A4tssatz.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-10-20T15:23:41Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "6. Identitätssatz (zum Zweiten), Holomorphe Funktionen durch Folgen und Integrale",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=6.+Identit%C3%A4tssatz+%28zum+Zweiten%29%2C+Holomorphe+Funktionen+durch+Folgen+und+Integrale.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-10-27T15:29:57Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "7. Singularitäten und Residuen",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=7.+Singularit%C3%A4ten+und+Residuen.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-11-03T17:46:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "8. Nachbesprechung Probeprüfung",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=8.+Nachbesprechung+Probepr%C3%BCfung.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-11-10T19:10:47Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "9. Reelle Integrale, Wesentliche Singularitäten, Meromorphe Funktionen",
+          "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=9.+Reelle+Integrale%2C+Wesentliche+Singularit%C3%A4ten%2C+Meromorphe+Funktionen.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "C. Tulej/Notizen",
+          "modified": "2026-11-17T15:24:00Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Complex functions visualization Mathematica",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Complex+functions+visualization+Mathematica.nb",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-09-17T15:41:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 10",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+10.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-11-17T15:21:27Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 11",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+11.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-11-24T16:10:31Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 12",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+12.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-12-01T15:18:05Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 13",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+13.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-12-08T15:23:38Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 2",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+2.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-09-22T14:25:16Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 3",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+3.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-09-29T16:00:56Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 4",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+4.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-10-06T14:21:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 5",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+5.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-10-14T09:00:05Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 6",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+6.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-10-20T15:05:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 7",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+7.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-10-27T15:12:44Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Week 8",
+          "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Week+8.pdf",
+          "cat": "ta",
+          "section": "Exercises",
+          "folder": "Exercises",
+          "modified": "2026-11-03T15:25:28Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        }
+      ],
+      "series": [
+        {
+          "n": 1,
+          "label": "Set 1",
+          "due": "2026-09-25T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex01-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol1-26.pdf"
+        },
+        {
+          "n": 2,
+          "label": "Set 2",
+          "due": "2026-10-02T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex02-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol2-26new.pdf"
+        },
+        {
+          "n": 3,
+          "label": "Set 3",
+          "due": "2026-10-09T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex03-26new.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol3-26.pdf"
+        },
+        {
+          "n": 4,
+          "label": "Set 4",
+          "due": "2026-10-16T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex04-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol4-26.pdf"
+        },
+        {
+          "n": 5,
+          "label": "Set 5",
+          "due": "2026-10-23T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex05-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol5-26.pdf"
+        },
+        {
+          "n": 6,
+          "label": "Set 6",
+          "due": "2026-10-30T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex06-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol6-26new.pdf"
+        },
+        {
+          "n": 7,
+          "label": "Set 7",
+          "due": "2026-11-13T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex07-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol7-26.pdf"
+        },
+        {
+          "n": 8,
+          "label": "Set 8",
+          "due": "2026-11-20T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex08-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol08-26.pdf"
+        },
+        {
+          "n": 9,
+          "label": "Set 9",
+          "due": "2026-11-27T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex09-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol09-26.pdf"
+        },
+        {
+          "n": 10,
+          "label": "Set 10",
+          "due": "2026-12-04T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex10-26.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol10-26.pdf"
+        },
+        {
+          "n": 11,
+          "label": "Set 11",
+          "due": "2026-12-11T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex11-26.pdf"
+        },
+        {
+          "n": 12,
+          "label": "Set 12",
+          "due": "2026-12-18T14:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex12-26.pdf"
+        }
+      ],
+      "bonusText": [
+        "Problem sets will be uploaded on Wednesdays after the week's lectures and will be due the Friday (2.00pm) of the following week. Upload your solutions before the corresponding deadline using the SAM-up tool (please ensure your solutions are uploaded into the correct file). In each problem set there will be two starred exercises, each of which can provide up to 1 point. Points will be awarded by the TAs in case of correct solutions or of significant work. At the end of the semester, students who gained a sufficient amount of points (8+) will be eligible for a bonus on the final grade of the exam, up to 0.25. Please ensure your submitted work is legible!"
+      ],
+      "ok": true,
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=203391&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "Die während des Semesters angebotenen Lernelemente messen die aktive Teilnahme am Übungsbetrieb, was in mehreren Teilschritten mit bis zu 0.25 Notenpunkten benotet wird. Dieser Bonus von 0 bis 0.25 wird ungerundet zu der ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. Im Prüfungsfach Funktionentheorie wird die Mitarbeit durch je 1 Punkt pro gelöste Übungsaufgabe bewertet. Die im Semester erreichten Punkte werden in einen Notenbonus von maximal 0.25 Notenpunkten umgerechnet. 0 bis p Punkte: Notenbonus 0; ab q Punkten: maximaler Notenbonus 0.25; dazwischen: affin linear. Die Punktzahlen p < q werden vom Dozenten festgelegt."
+      }
+    },
+    "alg1": {
+      "pages": [
+        "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/"
+      ],
+      "files": [
+        {
+          "title": "\"Advanced modern algebra, 3rd edition, part 1\"",
+          "url": "http://www.ams.org/books/gsm/165/gsm165.pdf",
+          "cat": "other",
+          "section": "Literature",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Review",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/fields.pdf",
+          "cat": "other",
+          "section": "Literature",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hirzebruch Lecture, 2023",
+          "url": "https://people.math.ethz.ch/~rahul/2023-05-15_Hirzebruch_Lecture-Pandharipande.mp4",
+          "cat": "notes",
+          "section": "Links",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "",
+          "url": "https://sam-up.math.ethz.ch",
+          "cat": "submit",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 04.11",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F04.11&files=Notes+04.11.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 04.11",
+          "modified": "2026-11-09T13:51:55Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 07.10",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F07.10+%26+sheet+3&files=Notes+07.10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 07.10 & sheet 3",
+          "modified": "2026-10-08T12:25:34Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Tips sheet 3",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F07.10+%26+sheet+3&files=Tips+sheet+3.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 07.10 & sheet 3",
+          "modified": "2026-10-05T21:44:13Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 11.11, p.1",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F11.11&files=Notes+11.11%2C+p.1.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 11.11",
+          "modified": "2026-11-15T10:03:02Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 11.11, p.2",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F11.11&files=Notes+11.11%2C+p.2.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 11.11",
+          "modified": "2026-11-15T10:03:11Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 14.10",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F14.10+%26+sheet+4&files=Notes+14.10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 14.10 & sheet 4",
+          "modified": "2026-10-18T11:45:30Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Tips sheet 4 pg. 1 ",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F14.10+%26+sheet+4&files=Tips+sheet+4+pg.+1+.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 14.10 & sheet 4",
+          "modified": "2026-10-11T11:06:53Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Tips sheet 4 pg. 2",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F14.10+%26+sheet+4&files=Tips+sheet+4+pg.+2.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 14.10 & sheet 4",
+          "modified": "2026-10-11T11:07:05Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 18.11, p.1",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F18.11&files=Notes+18.11%2C+p.1.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 18.11",
+          "modified": "2026-11-22T09:10:53Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 18.11, p.2",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F18.11&files=Notes+18.11%2C+p.2.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 18.11",
+          "modified": "2026-11-22T09:11:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 21.10",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F21.10+%26+sheet+5&files=Notes+21.10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 21.10 & sheet 5",
+          "modified": "2026-10-22T12:20:35Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Tips sheet 5",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F21.10+%26+sheet+5&files=Tips+sheet+5.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 21.10 & sheet 5",
+          "modified": "2026-10-18T17:11:37Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Geometric intuition for exercise 3",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F23.09+%26+sheet+1&files=Geometric+intuition+for+exercise+3.md",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 23.09 & sheet 1",
+          "modified": "2026-09-22T08:15:24Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 23.09",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F23.09+%26+sheet+1&files=Notes+23.09.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 23.09 & sheet 1",
+          "modified": "2026-09-24T09:15:21Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Tips sheet 1",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F23.09+%26+sheet+1&files=Tips+sheet+1.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 23.09 & sheet 1",
+          "modified": "2026-09-22T08:29:36Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Bingo board solutions",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F25.11&files=Bingo+board+solutions.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 25.11",
+          "modified": "2026-11-27T15:55:17Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Sylow bingo v3",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F25.11&files=Sylow+bingo+v3.pptx",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 25.11",
+          "modified": "2026-11-25T21:03:36Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes 30.09",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F30.09+%26+sheet+2&files=Notes+30.09.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 30.09 & sheet 2",
+          "modified": "2026-10-05T12:41:54Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Tips sheet 2",
+          "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F30.09+%26+sheet+2&files=Tips+sheet+2.jpeg",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Andres Lopez / 30.09 & sheet 2",
+          "modified": "2026-09-26T21:13:54Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "10: sylow theorems, simplicity, field extensions, algebraicity, transcendentality",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=10%3A+sylow+theorems%2C+simplicity%2C+field+extensions%2C+algebraicity%2C+transcendentality.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-11-25T16:55:28Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "11: degree, splitting fields",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=11%3A+degree%2C+splitting+fields.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-12-02T16:59:43Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "12: finite fields, characteristic, algebraic closure",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=12%3A+finite+fields%2C+characteristic%2C+algebraic+closure.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-12-09T16:48:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "1: ideals, ring homomorphisms",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=1%3A+ideals%2C+ring+homomorphisms.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-09-23T08:41:53Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "2: unit group, subrings, integral domains, field of fraction, category theory",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=2%3A+unit+group%2C+subrings%2C+integral+domains%2C+field+of+fraction%2C+category+theory.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-09-30T19:29:22Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "3: ring of polynomials, quotient rings",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=3%3A+ring+of+polynomials%2C+quotient+rings.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-10-07T13:50:12Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "4: correspondence principle, prime and maximal ideals",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=4%3A+correspondence+principle%2C+prime+and+maximal+ideals.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-10-14T15:48:39Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "5: principal ideals, PID, Noetherianity, irreducibility, UFD",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=5%3A+principal+ideals%2C+PID%2C+Noetherianity%2C+irreducibility%2C+UFD.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-10-21T17:58:25Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "6: group axioms, subgroups, group homomorphisms, order",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=6%3A+group+axioms%2C+subgroups%2C+group+homomorphisms%2C+order.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-10-28T16:48:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "7: cosets, index, normal subgroups, quotient groups",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=7%3A+cosets%2C+index%2C+normal+subgroups%2C+quotient+groups.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-11-11T14:35:02Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "8: O(1,3), conjugation, center, group actions",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=8%3A+O%281%2C3%29%2C+conjugation%2C+center%2C+group+actions.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-11-11T16:52:23Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "9: orbits, stabilizers, transitivity",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=9%3A+orbits%2C+stabilizers%2C+transitivity.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-11-18T17:00:36Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "GCD-algo details (class 1) (Grundstrukturen FS 24)",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=GCD-algo+details+%28class+1%29+%28Grundstrukturen+FS+24%29.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-09-23T15:45:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Lorentz group details (class 8) (Allgemeine Mechanik HS 24)",
+          "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=Lorentz+group+details+%28class+8%29+%28Allgemeine+Mechanik+HS+24%29.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Marvin Ernst",
+          "modified": "2026-11-11T16:59:41Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Geometric-Intuition-Exercise-3",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2F&files=Geometric-Intuition-Exercise-3.md",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez",
+          "modified": "2026-09-22T08:17:12Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-1",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-1.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-09-30T16:35:20Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-10",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-11-25T19:12:19Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-11",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-11.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-12-09T10:21:32Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-12",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-12.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-12-09T18:13:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-2",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-2.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-09-30T16:34:40Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-3",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-3.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-10-07T17:43:59Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-4",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-4.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-10-14T17:04:39Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-5",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-5.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-10-28T18:07:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-6",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-6.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-10-28T18:22:31Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-7",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-7.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-11-04T18:19:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-8",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-8.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-11-11T18:14:18Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "exercises-session-9",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-9.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Exercises",
+          "modified": "2026-11-19T11:44:21Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-1",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-1.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-09-23T08:55:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-10",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-11-25T19:08:47Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-11",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-11.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-12-09T18:08:28Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-12",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-12.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-12-09T18:08:35Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-2",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-2.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-09-30T04:57:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-3",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-3.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-10-07T17:46:04Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-4",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-4.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-10-14T17:05:09Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-5",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-5.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-10-21T17:15:14Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-6",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-6.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-10-28T18:15:30Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-7",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-7.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-11-04T18:20:31Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-8",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-8.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-11-11T18:09:28Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "KN-9",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-9.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Knacknuss",
+          "modified": "2026-11-19T11:44:27Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-10",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-11-23T16:24:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-11",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-11.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-11-27T13:46:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-12",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-12.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-12-04T10:27:16Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-2",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-2.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-09-27T12:18:38Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-3",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-3.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-10-02T12:52:15Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-4",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-4.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-10-13T06:04:29Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-5",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-5.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-10-16T13:43:42Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-6",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-6.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-10-23T11:21:52Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-7",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-7.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-10-30T16:34:02Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-8",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-8.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-11-06T13:38:57Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "tips-assignemnt-9",
+          "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FTips-for-exercises&files=tips-assignemnt-9.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Pacifico Rodriguez / Tips-for-exercises",
+          "modified": "2026-11-14T13:54:37Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Bingo_Solutions",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2F&files=Bingo_Solutions.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin",
+          "modified": "2026-11-26T19:55:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Sylow bingo v3",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2F&files=Sylow+bingo+v3.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin",
+          "modified": "2026-11-26T18:28:52Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Extra Exercises Part 1",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FExtra+Exercises&files=Extra+Exercises+Part+1.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Extra Exercises",
+          "modified": "2026-10-08T12:51:53Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Catalan Numbers and brackets",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Catalan+Numbers+and+brackets.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-11-04T20:35:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints Sheet 4",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Hints+Sheet+4.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-11T15:17:00Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints Sheet 5",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Hints+Sheet+5.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-22T17:44:03Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints Sheet 6",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Hints+Sheet+6.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-24T14:21:28Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints Sheet 7",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Hints+Sheet+7.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-31T14:42:34Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Hints Sheet 8",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Hints+Sheet+8.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-11-09T18:30:24Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 10",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+10.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-11-25T12:14:07Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 11",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+11.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-12-03T13:17:11Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 12",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+12.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-12-03T13:16:58Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 13",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+13.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-12-10T13:39:34Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 2",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+2.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-01T07:43:27Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 3",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+3.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-01T07:44:54Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 4",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+4.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-08T12:51:33Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 5",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+5.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-14T17:37:55Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 6",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+6.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-10-24T14:21:51Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 7",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+7.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-11-25T12:13:35Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 8",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+8.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-11-04T20:33:54Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "Notes Week 9",
+          "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2FNotes+%26+Hints&files=Notes+Week+9.pdf",
+          "cat": "ta",
+          "section": "Weekly material and assignments",
+          "folder": "Kyran Stoecklin / Notes & Hints",
+          "modified": "2026-11-25T12:13:49Z",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A1",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A1.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A1 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Sol1.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A2",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A2.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A2 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S2.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A3",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A3.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A3 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S3.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A4",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A4.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A4 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S4.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A5",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A5.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A5 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S5.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A6",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A6.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A6 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S6.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A7",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A7.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A7 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S7.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A8",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A8.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A8 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S8.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "notes",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/actions.pdf",
+          "cat": "notes",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A9",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A9.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "A9 · Lösung",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S9.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "notes",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/sign.pdf",
+          "cat": "notes",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A10",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A10.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:39:53Z"
+        },
+        {
+          "title": "S10",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S10.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A11",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A11.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "S11",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S11.pdf",
+          "cat": "solutions",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "A12",
+          "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A12.pdf",
+          "cat": "series",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        },
+        {
+          "title": "this",
+          "url": "http://www.math.uconn.edu/~kconrad/blurbs/galoistheory/algclosureshorter.pdf",
+          "cat": "other",
+          "section": "Weekly material and assignments",
+          "login": false,
+          "firstSeen": "2026-12-12T09:38:19Z"
+        }
+      ],
+      "series": [
+        {
+          "n": 1,
+          "label": "A1",
+          "due": "2026-09-25T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A1.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Sol1.pdf"
+        },
+        {
+          "n": 2,
+          "label": "A2",
+          "due": "2026-10-02T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A2.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S2.pdf"
+        },
+        {
+          "n": 3,
+          "label": "A3",
+          "due": "2026-10-09T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A3.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S3.pdf"
+        },
+        {
+          "n": 4,
+          "label": "A4",
+          "due": "2026-10-16T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A4.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S4.pdf"
+        },
+        {
+          "n": 5,
+          "label": "A5",
+          "due": "2026-10-23T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A5.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S5.pdf"
+        },
+        {
+          "n": 6,
+          "label": "A6",
+          "due": "2026-10-30T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A6.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S6.pdf"
+        },
+        {
+          "n": 7,
+          "label": "A7",
+          "due": "2026-11-06T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A7.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S7.pdf"
+        },
+        {
+          "n": 8,
+          "label": "A8",
+          "due": "2026-11-13T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A8.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S8.pdf"
+        },
+        {
+          "n": 9,
+          "label": "A9",
+          "due": "2026-11-20T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A9.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S9.pdf"
+        },
+        {
+          "n": 10,
+          "label": "A10",
+          "due": "2026-11-27T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A10.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S10.pdf"
+        },
+        {
+          "n": 11,
+          "label": "A11",
+          "due": "2026-12-04T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A11.pdf",
+          "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/S11.pdf"
+        },
+        {
+          "n": 12,
+          "label": "A12",
+          "due": "2026-12-11T12:00",
+          "file": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/A12.pdf"
+        }
+      ],
+      "bonusText": [
+        "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
+      ],
+      "ok": true,
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=203291&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "Es gibt jede Woche ein Quiz auf der Moodle Seite der Vorlesung. Für 10 oder mehr bestandene Quizze gibt es einen Notenbonus von 0.25 Notenpunkten. Für weniger bestandene Quizze gibt es den Bonus anteilmässig. Der Bonus wird ungerundet zur ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. --- There is a quiz every week on the Moodle page of the lecture. For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
+      }
+    },
+    "theoinf": {
+      "pages": [
+        "https://courses.csedu.inf.ethz.ch/theoinf-2026/"
+      ],
+      "files": [
+
+      ],
+      "series": [
+
+      ],
+      "bonusText": [
+
+      ],
+      "ok": true,
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=204552&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "Es finden zwei freiwillige Zwischenklausuren statt. Um zu den Zwischenklausuren zugelassen zu werden, werden jeweils 50 Prozent der Punkte aus den Übungen benötigt bis zu dem jeweiligen Klausurtermin. Aus den beiden Zwischenklausuren wird eine Durchschnittsnote ermittelt (ggf. Rundung auf nächstbessere Viertelnote). Am Ende des Semesters wählt jeder Teilnehmer eine von zwei Möglichkeiten aus: Entweder Übernahme der Note aus den Zwischenklausuren oder Teilnahme an der Sessionsprüfung."
+      }
+    },
+    "num1": {
+      "pages": [
+
+      ],
+      "files": [
+
+      ],
+      "series": [
+
+      ],
+      "bonusText": [
+
+      ],
+      "ok": true,
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=204716&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "During the semester, students can earn a bonus of 0.25 grade points by actively participating in the exercises and presenting their solutions for the homework. The bonus is added to the (unrounded) grade for the final examination. Further details regarding the bonus can be found on the course website. The session examination includes theoretical problems (to be completed on paper) and implementation tasks (to be completed in the MATLAB on a computer provided by the ETH)."
+      }
+    }
+  }
+}
