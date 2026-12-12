@@ -96,21 +96,21 @@
   const S = window.HUB.STRINGS;
   Object.assign(S.it, {
     'bn.ana3': 'Un esercizio bonus a settimana su Moodle (13 in tutto), 1 punto solo se completamente corretto. Il bonus vale per le sessioni Estate 2027 e Inverno 2028.',
-    'bn.complex': 'Due esercizi con l\'asterisco per serie, fino a 1 punto ciascuno. Con almeno 8 punti si ha diritto a un bonus fino a 0.25.',
+    'bn.complex': 'Due esercizi con l\'asterisco per serie, fino a 1 punto ciascuno. Con almeno 8 punti si ha diritto al bonus, fino a 0.25. Secondo il VVZ il bonus cresce in modo lineare tra due soglie di punti fissate dalla docente: qui l\'app mostra il bonus pieno da 8 punti.',
     'bn.alg1': 'Un quiz ogni venerdì (6:00–24:00), individuale e senza aiuti. Con 10 quiz superati: +0.25; con meno, in proporzione.',
     'bn.theoinf': 'Nessun bonus sul voto: con il 50% dei punti delle serie (fino alla data della prova) sei ammesso a ciascuna delle due Zwischenklausuren facoltative. A fine semestre scegli tra la media delle Zwischenklausuren e l\'esame di sessione.',
     'bn.num1': 'Bonus di 0.25 per la partecipazione attiva alle esercitazioni e la presentazione delle soluzioni. I dettagli sono su Moodle.',
   });
   Object.assign(S.de, {
     'bn.ana3': 'Jede Woche eine Bonusaufgabe auf Moodle (insgesamt 13), 1 Punkt nur bei vollständig richtiger Lösung. Der Bonus gilt für die Sessionen Sommer 2027 und Winter 2028.',
-    'bn.complex': 'Zwei Sternaufgaben pro Serie, je bis zu 1 Punkt. Ab 8 Punkten gibt es einen Bonus von bis zu 0.25.',
+    'bn.complex': 'Zwei Sternaufgaben pro Serie, je bis zu 1 Punkt. Ab 8 Punkten gibt es einen Bonus von bis zu 0.25. Laut VVZ steigt der Bonus linear zwischen zwei Punktgrenzen, die die Dozentin festlegt: Die App zeigt den vollen Bonus ab 8 Punkten.',
     'bn.alg1': 'Jeden Freitag (6:00–24:00) ein Quiz, einzeln und ohne Hilfsmittel. Mit 10 bestandenen Quiz: +0.25, darunter anteilmässig.',
     'bn.theoinf': 'Kein Notenbonus: Mit 50% der Übungspunkte (bis zum jeweiligen Termin) bist du zu den zwei freiwilligen Zwischenklausuren zugelassen. Am Semesterende wählst du zwischen der Note der Zwischenklausuren und der Sessionsprüfung.',
     'bn.num1': 'Bonus von 0.25 für aktive Teilnahme an den Übungen und das Vorstellen von Lösungen. Details auf Moodle.',
   });
   Object.assign(S.en, {
     'bn.ana3': 'One bonus exercise per week on Moodle (13 in total), 1 point only for a fully correct solution. The bonus is valid for the Summer 2027 and Winter 2028 sessions.',
-    'bn.complex': 'Two starred exercises per sheet, up to 1 point each. With at least 8 points you get a bonus of up to 0.25.',
+    'bn.complex': 'Two starred exercises per sheet, up to 1 point each. With at least 8 points you get a bonus of up to 0.25. According to the VVZ the bonus grows linearly between two point thresholds set by the lecturer: the app shows the full bonus from 8 points.',
     'bn.alg1': 'A quiz every Friday (6:00–24:00), individual and without aids. With 10 passed quizzes: +0.25; fewer give a proportional bonus.',
     'bn.theoinf': 'No grade bonus: with 50% of the exercise points (up to each date) you are admitted to each of the two optional midterms. At the end you choose between the midterm average and the session exam.',
     'bn.num1': 'A 0.25 bonus for actively taking part in the exercise classes and presenting solutions. Details on Moodle.',

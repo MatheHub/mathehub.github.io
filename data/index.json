@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T09:50:01Z",
+  "generated": "2026-12-12T09:48:14Z",
   "semkez": "2026W",
   "courses": {
     "ana3": {
@@ -321,7 +321,13 @@
         "The Analysis III bonus is valid for use during the Summer 2027 and Winter 2028 exam sessions."
       ],
       "ok": true,
-      "checked": "2026-12-12T09:50:01Z"
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=204447&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": null
+      }
     },
     "complex": {
       "pages": [
@@ -1871,7 +1877,13 @@
         "Problem sets will be uploaded on Wednesdays after the week's lectures and will be due the Friday (2.00pm) of the following week. Upload your solutions before the corresponding deadline using the SAM-up tool (please ensure your solutions are uploaded into the correct file). In each problem set there will be two starred exercises, each of which can provide up to 1 point. Points will be awarded by the TAs in case of correct solutions or of significant work. At the end of the semester, students who gained a sufficient amount of points (8+) will be eligible for a bonus on the final grade of the exam, up to 0.25. Please ensure your submitted work is legible!"
       ],
       "ok": true,
-      "checked": "2026-12-12T09:50:01Z"
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=203391&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "Die während des Semesters angebotenen Lernelemente messen die aktive Teilnahme am Übungsbetrieb, was in mehreren Teilschritten mit bis zu 0.25 Notenpunkten benotet wird. Dieser Bonus von 0 bis 0.25 wird ungerundet zu der ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. Im Prüfungsfach Funktionentheorie wird die Mitarbeit durch je 1 Punkt pro gelöste Übungsaufgabe bewertet. Die im Semester erreichten Punkte werden in einen Notenbonus von maximal 0.25 Notenpunkten umgerechnet. 0 bis p Punkte: Notenbonus 0; ab q Punkten: maximaler Notenbonus 0.25; dazwischen: affin linear. Die Punktzahlen p < q werden vom Dozenten festgelegt."
+      }
     },
     "alg1": {
       "pages": [
@@ -3108,7 +3120,13 @@
         "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
       ],
       "ok": true,
-      "checked": "2026-12-12T09:50:01Z"
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=203291&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "Es gibt jede Woche ein Quiz auf der Moodle Seite der Vorlesung. Für 10 oder mehr bestandene Quizze gibt es einen Notenbonus von 0.25 Notenpunkten. Für weniger bestandene Quizze gibt es den Bonus anteilmässig. Der Bonus wird ungerundet zur ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. --- There is a quiz every week on the Moodle page of the lecture. For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
+      }
     },
     "theoinf": {
       "pages": [
@@ -3124,7 +3142,13 @@
 
       ],
       "ok": true,
-      "checked": "2026-12-12T09:50:01Z"
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=204552&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "Es finden zwei freiwillige Zwischenklausuren statt. Um zu den Zwischenklausuren zugelassen zu werden, werden jeweils 50 Prozent der Punkte aus den Übungen benötigt bis zu dem jeweiligen Klausurtermin. Aus den beiden Zwischenklausuren wird eine Durchschnittsnote ermittelt (ggf. Rundung auf nächstbessere Viertelnote). Am Ende des Semesters wählt jeder Teilnehmer eine von zwei Möglichkeiten aus: Entweder Übernahme der Note aus den Zwischenklausuren oder Teilnahme an der Sessionsprüfung."
+      }
     },
     "num1": {
       "pages": [
@@ -3140,7 +3164,13 @@
 
       ],
       "ok": true,
-      "checked": "2026-12-12T09:50:01Z"
+      "checked": "2026-12-12T09:48:14Z",
+      "exam": {
+        "url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=204716&semkez=2026W&ansicht=LEISTUNGSKONTROLLE&lang=en",
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "During the semester, students can earn a bonus of 0.25 grade points by actively participating in the exercises and presenting their solutions for the homework. The bonus is added to the (unrounded) grade for the final examination. Further details regarding the bonus can be found on the course website. The session examination includes theoretical problems (to be completed on paper) and implementation tasks (to be completed in the MATLAB on a computer provided by the ETH)."
+      }
     }
   }
 }

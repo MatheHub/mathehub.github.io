@@ -231,7 +231,10 @@ end
 def vvz_info(id)
   url = "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=#{id}&semkez=#{SRC["semkez"]}&ansicht=LEISTUNGSKONTROLLE&lang=en"
   code, html = http(url)
-  return nil unless code == 200
+  unless code == 200
+    warn "  vvz #{id}: HTTP #{code}"
+    return nil
+  end
   rows = {}
   html.scan(%r{<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>}mi).each do |k, v|
     rows[clean(k.gsub(/<[^>]+>/, " "))] = clean(v.gsub(/<br\s*\/?>/i, "\n").gsub(/<[^>]+>/, " "))
@@ -312,8 +315,9 @@ def index_course(id, cfg, prev)
   end
   out[:bonusText] = bonus.uniq.first(3).map { |b| b[0, 800] }
   out[:files].each { |f| f[:firstSeen] = seen[f[:url]] || NOW }
-  if cfg["vvz"] && (v = vvz_info(cfg["vvz"]))
-    out[:exam] = v
+  if cfg["vvz"]
+    v = vvz_info(cfg["vvz"])
+    out[:exam] = v || prev["exam"]   # se il VVZ non risponde, tiene i dati precedenti
   end
   out
 rescue StandardError => e
