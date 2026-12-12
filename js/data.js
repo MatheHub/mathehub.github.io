@@ -1,0 +1,158 @@
+/* Dati statici: catalogo dei corsi del Bachelor in matematica (regolamento 2024),
+   dettagli dei corsi del semestre attuale e link utili.
+   Questo file è separato dal codice: per un nuovo semestre basta aggiornarlo. */
+window.HUB = window.HUB || {};
+
+HUB.CATEGORIES = [
+  { id: 'basic',   min: 51 },
+  { id: 'comp2',   min: 47 },
+  { id: 'comp3',   min: 4 },
+  { id: 'supp',    min: 11, minCourses: 2 },
+  { id: 'compEl',  min: 11, minCourses: 2 },
+  { id: 'corePure', min: 7 },
+  { id: 'coreApp', min: 7 },
+  { id: 'elective', min: 0 },
+  { id: 'seminar', min: 2 },
+  { id: 'paper',   min: 0 },
+];
+// Righe di riepilogo combinate (come nel foglio "Summary")
+HUB.COMBINED = [
+  { id: 'coreTotal', min: 21, of: ['corePure', 'coreApp'] },
+  { id: 'coreElect', min: 30, of: ['corePure', 'coreApp', 'elective'] },
+  { id: 'semPaper',  min: 4,  of: ['seminar', 'paper'] },
+];
+HUB.SIP_MIN = 6;
+HUB.TOTAL_MIN = 180;
+
+// [id, titolo, ECTS, categoria, semestre consigliato (1–6), nota]
+HUB.PLAN = [
+  ['ana1', 'Analysis I: eine Variable', 10, 'basic', 1, 'Basisprüfung block 1'],
+  ['phys1', 'Physik I', 7, 'basic', 1, 'Basisprüfung block 1'],
+  ['info', 'Informatik', 5, 'basic', 1, 'Basisprüfung block 1'],
+  ['la1', 'Lineare Algebra I', 7, 'basic', 1, 'Basisprüfung block 2'],
+  ['la2', 'Lineare Algebra II', 7, 'basic', 2, 'Basisprüfung block 2'],
+  ['ana2', 'Analysis II: mehrere Variablen', 10, 'basic', 2, 'Basisprüfung block 2'],
+  ['gs', 'Grundstrukturen', 5, 'basic', 2, 'Basisprüfung block 2'],
+  ['phys2', 'Physik II', 7, 'supp', 2, ''],
+  ['dna', 'Datenstrukturen & Algorithmen', 8, 'supp', 2, ''],
+  ['complex', 'Funktionentheorie (Complex Analysis)', 6, 'comp2', 3, 'Exam block 1'],
+  ['alg1', 'Algebra I', 7, 'comp2', 3, 'Exam block 1'],
+  ['num1', 'Numerical Analysis I', 7, 'comp2', 3, 'Exam block 1'],
+  ['ana3', 'Analysis III (Measure Theory)', 6, 'comp2', 3, 'Exam block 2'],
+  ['theoinf', 'Theoretische Informatik', 7, 'supp', 3, ''],
+  ['phys3', 'Physik III', 7, 'supp', 3, ''],
+  ['mech', 'Allgemeine Mechanik', 7, 'supp', 3, ''],
+  ['sst1', 'Signal- und Systemtheorie I', 4, 'supp', 5, ''],
+  ['ana4', 'Analysis IV (Fourier Theory and Hilbert Spaces)', 6, 'comp2', 4, 'Exam block 2'],
+  ['topo', 'Topologie', 7, 'comp2', 4, 'Exam block 2'],
+  ['ws', 'Wahrscheinlichkeit und Statistik', 8, 'comp2', 4, 'Exam block 2'],
+  ['alg2', 'Algebra II', 6, 'compEl', 4, ''],
+  ['num2', 'Numerical Analysis II', 6, 'compEl', 4, ''],
+  ['geo', 'Geometrie', 6, 'compEl', 4, ''],
+  ['igt', 'Introduction to Graph Theory', 5, 'compEl', 4, ''],
+  ['msnl', 'Mathematics of Signals, Networks, and Learning', 6, 'compEl', 4, ''],
+  ['mmp2', 'Mathematische Methoden der Physik II', 6, 'compEl', 4, ''],
+  ['dset', 'Dynamical Systems and Ergodic Theory', 5, 'compEl', 4, ''],
+  ['mwrit', 'Mathematical Writing', 4, 'comp3', 6, ''],
+  ['fa1', 'Functional Analysis I', 9, 'corePure', 5, ''],
+  ['at1', 'Algebraic Topology I', 7, 'corePure', 5, ''],
+  ['comalg', 'Commutative Algebra', 9, 'corePure', 5, ''],
+  ['nt1', 'Number Theory I', 7, 'corePure', 5, ''],
+  ['dg1', 'Differential Geometry I', 9, 'corePure', 5, ''],
+  ['lie', 'Introduction to Lie Groups', 7, 'corePure', 5, ''],
+  ['prob', 'Probability Theory', 9, 'coreApp', 5, ''],
+  ['apc', 'Algorithms, Probability, and Computing', 8, 'coreApp', 5, ''],
+  ['fms', 'Fundamentals of Mathematical Statistics', 9, 'coreApp', 5, ''],
+  ['numpde', 'Numerical Methods for Elliptic and Parabolic PDEs', 9, 'coreApp', 5, ''],
+  ['lco', 'Linear & Combinatorial Optimization', 10, 'coreApp', 5, ''],
+  ['statmod', 'Statistical Modelling', 7, 'coreApp', 5, ''],
+  ['mathfin', 'Mathematical Finance', 10, 'coreApp', 5, ''],
+  ['mds', 'Mathematics of Data Science', 8, 'coreApp', 5, ''],
+  ['mengen', 'Axiomatische Mengenlehre', 7, 'elective', 5, ''],
+  ['rep', 'Representation Theory', 5, 'elective', 5, ''],
+  ['advalg', 'Advanced Algorithms', 9, 'elective', 5, ''],
+  ['bayes', 'Bayesian Statistics', 4, 'elective', 5, ''],
+  ['gr', 'General Relativity', 10, 'elective', 5, ''],
+  ['sgt', 'Structural Graph Theory', 5, 'elective', 5, ''],
+  ['komb2', 'Kombinatorik II', 4, 'elective', 5, ''],
+  ['mff', 'Mathematical Foundations for Finance', 4, 'elective', 5, ''],
+  ['mlfi', 'Machine Learning in Finance and Insurance', 5, 'elective', 5, ''],
+  ['arm', 'Applied Risk Management', 3, 'elective', 5, ''],
+  ['lim', 'Life Insurance Mathematics', 4, 'elective', 5, ''],
+  ['nonlife', 'Non-Life Insurance: Mathematics and Statistics', 8, 'elective', 5, ''],
+  ['mmli', 'Mathematical Modelling in Life Insurance', 4, 'elective', 5, ''],
+  ['rml', 'Responsible Machine Learning with Insurance Applications', 4, 'elective', 5, ''],
+  ['fa2', 'Functional Analysis II', 9, 'corePure', 6, ''],
+  ['at2', 'Algebraic Topology II', 7, 'corePure', 6, ''],
+  ['nt2', 'Number Theory II', 7, 'corePure', 6, ''],
+  ['dg2', 'Differential Geometry II', 9, 'corePure', 6, ''],
+  ['alggeo', 'Algebraic Geometry', 9, 'corePure', 6, ''],
+  ['symsp', 'Symmetric Spaces', 7, 'corePure', 6, ''],
+  ['bm', 'Brownian Motion and Stochastic Calculus', 9, 'coreApp', 6, ''],
+  ['gt', 'Graph Theory', 9, 'coreApp', 6, ''],
+  ['dopt', 'Discrete Optimization', 9, 'coreApp', 6, ''],
+  ['cstat', 'Computational Statistics', 8, 'coreApp', 6, ''],
+  ['numhyp', 'Numerical Methods for Hyperbolic PDEs', 10, 'coreApp', 6, ''],
+  ['asp', 'Applied Stochastic Processes', 7, 'coreApp', 6, ''],
+  ['convex', 'Convex Optimization', 5, 'elective', 6, ''],
+  ['nio', 'Network & Integer Optimization', 5, 'elective', 6, ''],
+  ['crypto', 'Cryptographic Protocols', 6, 'elective', 6, ''],
+  ['qrm', 'Quantitative Risk Management', 4, 'elective', 6, ''],
+  ['fluid', 'Mathematical Theory in Fluid Mechanics', 4, 'elective', 6, ''],
+  ['hdstat', 'High-Dimensional Statistics', 4, 'elective', 6, ''],
+  ['imf', 'Introduction to Mathematical Finance', 9, 'elective', 6, ''],
+  ['addcomb', 'Additive Combinatorics and Applications', 7, 'elective', 6, ''],
+  ['komb1', 'Kombinatorik I', 4, 'elective', 6, ''],
+  ['mntf', 'Mathematics for New Technologies in Finance', 4, 'elective', 6, ''],
+  ['mlfcs', 'Machine Learning for Finance and Complex Systems', 5, 'elective', 6, ''],
+  ['stlim', 'Selected Topics in Life Insurance Mathematics', 4, 'elective', 6, ''],
+  ['slrm', 'Stochastic Loss Reserving Methods', 4, 'elective', 6, ''],
+  ['emcav', 'Economic and Market-Consistent Actuarial Valuation', 5, 'elective', 6, ''],
+  ['reins', 'Reinsurance Analytics', 4, 'elective', 6, ''],
+  ['seminar', 'Seminar', 4, 'seminar', 6, ''],
+  ['sempaper', 'Semester paper (Semesterarbeit)', 4, 'paper', 6, ''],
+].map(([id, title, ects, cat, sem, note]) => ({ id, title, ects, cat, sem, note }));
+
+/* Dettagli verificati sul VVZ per HS26 (semkez 2026W). */
+HUB.DETAILS = {
+  '2026W': {
+    ana3: { number: '401-2283-00L', vvzId: 204447, lecturers: 'F. Da Lio', block: 2,
+      site: 'https://metaphor.ethz.ch/x/2026/hs/401-2283-00L',
+      moodle: 'https://moodle-app2.let.ethz.ch/course/view.php?id=29060',
+      schedule: [['wed', '14:15', '15:00', 'HG E 5'], ['fri', '10:15', '12:00', 'HG G 3']] },
+    complex: { number: '401-2303-00L', vvzId: 203391, lecturers: 'Ö. Imamoglu', block: 1,
+      site: 'https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/', submit: 'https://sam-up.math.ethz.ch',
+      schedule: [['tue', '10:15', '11:00', 'HG F 7'], ['wed', '08:15', '10:00', 'HG E 7']] },
+    alg1: { number: '401-2003-00L', vvzId: 203291, lecturers: 'R. Pandharipande', block: 1,
+      site: 'https://metaphor.ethz.ch/x/2026/hs/401-2003-00L', submit: 'https://sam-up.math.ethz.ch',
+      schedule: [['tue', '12:15', '14:00', 'HG G 5'], ['wed', '15:15', '16:00', 'HG G 5']] },
+    num1: { number: '401-2653-21L', vvzId: 204716, lecturers: 'C. Schwab', block: 1,
+      moodle: 'https://moodle-app2.let.ethz.ch/course/view.php?id=28996',
+      schedule: [['mon', '14:15', '16:00', 'HG E 1.1'], ['wed', '10:15', '11:00', 'HG E 1.1']] },
+    theoinf: { number: '252-0057-00L', vvzId: 204552, lecturers: 'D. Komm, H.-J. Böckenhauer',
+      site: 'https://courses.csedu.inf.ethz.ch/theoinf-2026/' },
+  },
+};
+
+HUB.LINKS = [
+  { id: 'mystudies', url: 'https://www.lehrbetrieb.ethz.ch/myStudies/', group: 'study' },
+  { id: 'moodle', url: 'https://moodle-app2.let.ethz.ch/', group: 'study' },
+  { id: 'vvz', url: 'https://www.vvz.ethz.ch/', group: 'study' },
+  { id: 'samup', url: 'https://sam-up.math.ethz.ch', group: 'study' },
+  { id: 'video', url: 'https://video.ethz.ch/lectures.html', group: 'study' },
+  { id: 'polybox', url: 'https://polybox.ethz.ch', group: 'study' },
+  { id: 'calendar', url: 'https://ethz.ch/staffnet/en/news-and-events/academic-calendar.html', group: 'study' },
+  { id: 'library', url: 'https://library.ethz.ch', group: 'campus' },
+  { id: 'vmp', url: 'https://vmp.ethz.ch', group: 'campus' },
+  { id: 'itshop', url: 'https://itshop.ethz.ch', group: 'campus' },
+  { id: 'eth', url: 'https://ethz.ch', group: 'campus' },
+  { id: 'dmath', url: 'https://math.ethz.ch', group: 'campus' },
+];
+
+/* Semestre attuale in base alla data: da agosto a gennaio è HS, da febbraio a luglio FS. */
+HUB.currentTerm = function (d = new Date()) {
+  const m = d.getMonth() + 1, y = d.getFullYear();
+  if (m >= 8) return { kind: 'HS', year: y, semkez: y + 'W' };
+  if (m === 1) return { kind: 'HS', year: y - 1, semkez: (y - 1) + 'W' };
+  return { kind: 'FS', year: y, semkez: y + 'S' };
+};

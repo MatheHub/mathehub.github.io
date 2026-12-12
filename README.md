@@ -1,0 +1,30 @@
+# Mathe Hub
+
+Web app installabile (PWA) per il Bachelor in matematica all'ETH: corsi del semestre, materiale, serie, bonus,
+vecchi esami, video, pianificatore dei crediti e guida alla configurazione. Italiano, tedesco e inglese.
+
+Nessuna dipendenza e nessun passo di build: sono solo file statici.
+
+## Struttura
+| File | Contenuto |
+|---|---|
+| `index.html` | Pagina principale |
+| `js/data.js` | **Dati**: catalogo dei corsi (regolamento 2024), dettagli dei corsi per semestre, link utili |
+| `js/i18n.js` | Testi dell'interfaccia (it/de/en) |
+| `js/guide.js` | Guida alla configurazione (it/de/en) |
+| `js/app.js` | Logica dell'app |
+| `css/app.css` | Stile (chiaro e scuro) |
+| `sw.js` | Service worker: funzionamento offline e aggiornamenti |
+
+I dati dell'utente restano solo nel browser (`localStorage`); in Impostazioni si esporta e importa un backup JSON.
+
+## Nuovo semestre
+1. In `js/data.js` aggiungi in `HUB.DETAILS` una voce per il nuovo semestre (`'2027S'`, `'2027W'`, …) con numero VVZ,
+   `vvzId`, docenti, sito del corso, Moodle e orario.
+2. Aumenta la versione in `js/app.js` (`VERSION`), in `sw.js` (`CACHE`) e nei `?v=` di `index.html`.
+
+## Provare in locale
+```bash
+ruby -run -e httpd eth-hub -p 8765
+```
+Poi apri http://localhost:8765.
