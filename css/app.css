@@ -122,3 +122,26 @@ summary.h3 { color: var(--text); font-size: 15px; margin: 4px 0 10px; }
 .tip { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
 .kbd { display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; color: var(--eth); }
 .faq dt { font-weight: 600; margin-top: 10px; } .faq dd { margin: 2px 0 0; color: var(--muted); }
+/* Fase 2 */
+.srow { display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "st name name x" "due due pts pts"; gap: 6px 8px;
+  align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.srow .stbtn { grid-area: st; } .srow .sname { grid-area: name; } .srow .x { grid-area: x; }
+.srow input[type=datetime-local] { grid-area: due; min-width: 0; font-size: 14px; padding: 7px 8px; }
+.srow .pts { grid-area: pts; display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.srow .pts input { width: 62px; padding: 7px 6px; font-size: 14px; }
+.srow .sname { padding: 7px 8px; font-weight: 600; }
+.stbtn { border: 0; border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.st-todo { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+.st-done { background: color-mix(in srgb, #b45309 15%, transparent); color: #b45309; }
+.st-submitted { background: color-mix(in srgb, var(--eth) 15%, transparent); color: var(--eth); }
+.st-corrected { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.gen { margin-top: 10px; }
+.two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two2 .field { margin: 0; }
+.card.today { border-left: 4px solid var(--eth); }
+.tag.live { background: var(--ok); color: #fff; }
+.lesson b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row.imp .lbl { font-weight: 600; }
+.cap::first-letter { text-transform: uppercase; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.rowhead h3 { margin-bottom: 6px; }

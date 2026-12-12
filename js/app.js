@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.1.0';
+  const VERSION = '0.2.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -13,10 +13,22 @@
   }
   function defaults() {
     return { v: 1, lang: guessLang(), onboarded: false, semesterNo: 1, active: [], plan: {}, extraPlan: [],
-      sip: [], custom: {}, customCourses: {}, plannerFilter: 'all', installDismissed: false };
+      sip: [], custom: {}, customCourses: {}, plannerFilter: 'all', installDismissed: false,
+      slots: [], autoLectures: true, remSeries: '1d', remAdmin: '3d', showAdmin: true, showHolidays: false };
   }
   let S;
   try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = defaults(); }
+  // Migrazione dalla 0.1: le righe del bonus diventano serie.
+  function migrate() {
+    for (const id in S.custom) {
+      const c = S.custom[id];
+      if (!c.series) c.series = [];
+      if (c.bonus && c.bonus.items && c.bonus.items.length) {
+        c.series = c.series.concat(c.bonus.items.map((x) => ({ id: uid(), name: /^\d+$/.test(x.name) ? H.t('series.name', { n: x.name }) : x.name, due: '', status: 'corrected', got: x.got, max: x.max })));
+      }
+      if (c.bonus) delete c.bonus.items;
+    }
+  }
   function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
   H.lang = S.lang;
 
@@ -33,6 +45,50 @@
   const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const term = () => H.currentTerm();
   const termLabel = () => { const x = term(); return t('term.' + x.kind, { y: x.year }); };
+  migrate();
+
+  /* ---------- Date ---------- */
+  const LOCALE = () => ({ it: 'it-CH', de: 'de-CH', en: 'en-GB' }[H.lang] || 'it-CH');
+  const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseD = (s) => { if (!s) return null; const d = new Date(s.length === 10 ? s + 'T00:00' : s); return isNaN(d) ? null : d; };
+  const fmtDate = (d, withTime) => d.toLocaleDateString(LOCALE(), { weekday: 'short', day: 'numeric', month: 'short' }) +
+    (withTime ? ' · ' + d.toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit' }) : '');
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  function relDay(d) {
+    const n = Math.round((startOfDay(d) - startOfDay(new Date())) / 864e5);
+    return n === 0 ? t('dl.today') : n === 1 ? t('dl.tomorrow') : n > 1 ? t('dl.inDays', { n }) : '';
+  }
+  const ST = ['todo', 'done', 'submitted', 'corrected'];
+
+  /* Tutte le scadenze future: consegne delle serie + date ETH. */
+  function deadlines(opts = {}) {
+    const now = startOfDay(new Date()), out = [];
+    for (const id of S.active) {
+      const c = course(id); if (!c) continue;
+      for (const s of custom(id).series) {
+        const d = parseD(s.due);
+        if (!d || d < now || s.status === 'submitted' || s.status === 'corrected') continue;
+        out.push({ type: 'series', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
+      }
+    }
+    if (opts.admin !== false) for (const a of H.ADMIN) {
+      if (a.kind === 'holiday' && !opts.holidays) continue;
+      const d = parseD(a.date), e = parseD(a.end || a.date);
+      if (e < now) continue;
+      out.push({ type: 'admin', date: d, end: a.end ? e : null, title: t('adm.' + a.id), a });
+    }
+    return out.sort((x, y) => x.date - y.date);
+  }
+  function dlRow(x) {
+    const when = x.end ? `${fmtDate(x.date)} – ${fmtDate(x.end)}` : fmtDate(x.date, x.time);
+    const rel = x.date >= startOfDay(new Date()) ? relDay(x.date) : '';
+    const icon = x.type === 'series' ? '📝' : { exam: '🧑‍🎓', enrol: '🗂️', semester: '🏛️', holiday: '🌴' }[x.a.kind];
+    const inner = `<span class="ico">${icon}</span><span class="grow"><span class="lbl">${esc(x.title)}</span>
+      <span class="sub">${when}${rel ? ' · <b>' + rel + '</b>' : ''}</span></span>${x.type === 'series' ? `<span class="tag st-${x.s.status}">${t('st.' + x.s.status)}</span>` : ''}`;
+    return x.type === 'series' ? `<a class="row" href="#/course/${x.course}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
+  }
 
   function linkRow(label, url, sub, icon) {
     if (!safeUrl(url)) return '';
@@ -51,7 +107,8 @@
       cc.number ? { number: cc.number } : {}, cc.site ? { site: cc.site } : {});
   }
   function custom(id) {
-    if (!S.custom[id]) S.custom[id] = { links: [], bonus: { info: '', threshold: '', none: false, items: [] } };
+    if (!S.custom[id]) S.custom[id] = { links: [], series: [], bonus: { info: '', threshold: '', none: false } };
+    if (!S.custom[id].series) S.custom[id].series = [];
     return S.custom[id];
   }
   function vvzUrl(c) {
@@ -68,7 +125,7 @@
   }
 
   /* ---------- Layout ---------- */
-  const TABS = [['courses', '📚'], ['planner', '🎓'], ['links', '🔗'], ['guide', '❓'], ['settings', '⚙️']];
+  const TABS = [['courses', '📚'], ['timetable', '🗓️'], ['deadlines', '⏰'], ['planner', '🎓'], ['more', '☰']];
   function layout(title, body, opts = {}) {
     document.title = title + ' · ' + t('app.name');
     const tab = opts.tab;
@@ -146,15 +203,15 @@
   function viewCourses() {
     const list = S.active.map(course).filter(Boolean);
     const dayKey = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date().getDay()];
-    const today = [];
-    list.forEach((c) => (c.schedule || []).forEach(([d, a, b, room]) => { if (d === dayKey) today.push({ c, a, b, room }); }));
-    today.sort((x, y) => x.a.localeCompare(y.a));
+    const today = weekSlots().filter((x) => x.day === dayKey);
+    const next = deadlines({ holidays: false }).filter((x) => x.date - new Date() < 8 * 864e5).slice(0, 5);
     const banner = (!isStandalone() && !S.installDismissed && (isIPhone || isIPad || isAndroid)) ?
       `<div class="card banner"><span>📲 ${t('install.banner')}</span><a href="#/guide">${t('install.how')}</a><button class="x" data-action="dismiss-install" aria-label="close">×</button></div>` : '';
     layout(t('courses.title'), `${banner}
       <p class="muted">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</p>
       ${['sat', 'sun'].includes(dayKey) ? '' : `<section class="card"><h3>${t('courses.today')} · ${t('day.' + dayKey)}</h3>
-        ${today.length ? today.map((x) => `<a class="lesson" href="#/course/${x.c.id}"><b>${x.a}–${x.b}</b><span>${esc(x.c.title)}</span><span class="tag">${esc(x.room)}</span></a>`).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
+        ${today.length ? today.map(slotRow).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
+      ${next.length ? `<section class="card"><div class="rowhead"><h3>${t('dl.next')}</h3><a class="small" href="#/deadlines">${t('dl.all')} ›</a></div>${next.map(dlRow).join('')}</section>` : ''}
       ${list.length ? `<div class="cards">${list.map((c) => `<a class="card course" href="#/course/${c.id}">
           <span class="ctitle">${esc(c.title)}</span>
           <span class="meta">${c.number ? esc(c.number) + ' · ' : ''}${c.ects ? c.ects + ' ' + t('common.ects') : ''}${c.block ? ' · ' + t('c.block', { n: c.block }) : ''}</span>
@@ -178,22 +235,35 @@
     const days = (c.schedule || []).map(([d, a, z, r]) => `${t('day.' + d)} ${a}–${z} · ${esc(r)}`).join('<br>');
     const isDmath = c.number && c.number.startsWith('401');
 
-    // Bonus
-    const got = b.items.reduce((s, x) => s + num(x.got), 0), max = b.items.reduce((s, x) => s + num(x.max), 0);
+    // Serie (checklist) e bonus calcolato dai punti delle serie
+    const series = cu.series;
+    const counted = series.filter((x) => String(x.got).trim() !== '' && num(x.max) > 0);
+    const got = counted.reduce((s, x) => s + num(x.got), 0), max = counted.reduce((s, x) => s + num(x.max), 0);
     const pct = max ? (got / max) * 100 : 0, thr = num(b.threshold);
+    const seriesBody = `
+      ${series.length ? `<p class="muted small">${t('series.hint')}</p>` + series.map((x, i) => `<div class="srow">
+          <button class="stbtn st-${x.status}" data-action="series-status" data-id="${id}" data-i="${i}">${t('st.' + x.status)}</button>
+          <input class="sname" value="${esc(x.name)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="name" aria-label="name">
+          <button class="x" data-action="series-del" data-id="${id}" data-i="${i}" aria-label="${t('common.delete')}">×</button>
+          <input type="datetime-local" value="${esc(x.due)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="due" aria-label="${t('series.due')}">
+          <span class="pts"><input type="number" inputmode="decimal" placeholder="${t('series.points')}" value="${esc(x.got)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="got" aria-label="${t('c.bonusGot')}">/<input type="number" inputmode="decimal" placeholder="max" value="${esc(x.max)}" data-change="sitem" data-id="${id}" data-i="${i}" data-f="max" aria-label="${t('c.bonusMax')}"></span>
+        </div>`).join('') : `<p class="muted small">${t('series.empty')}</p>`}
+      <button class="btn small" data-action="series-add" data-id="${id}">+ ${t('series.add')}</button>
+      <details class="gen"><summary>⚡ ${t('series.gen')}</summary>
+        <form id="genform" class="stack" onsubmit="return false">
+          <label class="field">${t('series.genFirst')}<input type="datetime-local" name="first" required></label>
+          <div class="two2"><label class="field">${t('series.genCount')}<input type="number" name="count" value="12" min="1" max="20"></label>
+          <label class="field">${t('series.genMax')}<input type="number" name="max" inputmode="decimal"></label></div>
+          <button class="btn" data-action="series-gen" data-id="${id}">${t('series.genGo')}</button></form></details>
+      ${series.length > 1 ? `<button class="btn ghost danger small" data-action="series-clear" data-id="${id}">${t('series.clear')}</button>` : ''}
+      ${linkRow(t('c.seriesSite'), c.site || c.moodle, '', '🌐')}`;
     const bonusBody = b.none ? '' : `
       <label class="field">${t('c.bonusInfo')}<textarea data-change="bonus" data-id="${id}" data-f="info" rows="2" placeholder="${t('c.bonusInfoPh')}">${esc(b.info)}</textarea></label>
       <label class="field inline">${t('c.bonusThreshold')}<input type="number" inputmode="decimal" min="0" max="100" value="${esc(b.threshold)}" data-change="bonus" data-id="${id}" data-f="threshold"></label>
-      ${b.items.length ? `<table class="tbl"><thead><tr><th>${t('c.bonusSeries')}</th><th>${t('c.bonusGot')}</th><th>${t('c.bonusMax')}</th><th></th></tr></thead><tbody>
-        ${b.items.map((x, i) => `<tr><td><input value="${esc(x.name)}" data-change="bitem" data-id="${id}" data-i="${i}" data-f="name"></td>
-          <td><input type="number" inputmode="decimal" value="${esc(x.got)}" data-change="bitem" data-id="${id}" data-i="${i}" data-f="got"></td>
-          <td><input type="number" inputmode="decimal" value="${esc(x.max)}" data-change="bitem" data-id="${id}" data-i="${i}" data-f="max"></td>
-          <td><button class="x" data-action="bonus-del" data-id="${id}" data-i="${i}" aria-label="${t('common.delete')}">×</button></td></tr>`).join('')}
-        </tbody></table>
-        <div class="progress"><div style="width:${Math.min(100, pct)}%" class="${thr && pct >= thr ? 'ok' : ''}"></div>${thr ? `<i style="left:${Math.min(100, thr)}%"></i>` : ''}</div>
+      <p class="muted small">${t('c.bonusFromSeries')}</p>
+      ${counted.length ? `<div class="progress"><div style="width:${Math.min(100, pct)}%" class="${thr && pct >= thr ? 'ok' : ''}"></div>${thr ? `<i style="left:${Math.min(100, thr)}%"></i>` : ''}</div>
         <p><b>${t('c.bonusTotal', { got: fmt(got), max: fmt(max), pct: fmt(pct) })}</b><br>
-        ${thr ? (pct >= thr ? t('c.bonusReached') : t('c.bonusMissing', { n: fmt(Math.max(0, thr / 100 * max - got)) })) : ''}</p>` : ''}
-      <button class="btn small" data-action="bonus-add" data-id="${id}">+ ${t('c.bonusAdd')}</button>`;
+        ${thr ? (pct >= thr ? t('c.bonusReached') : t('c.bonusMissing', { n: fmt(Math.max(0, thr / 100 * max - got)) })) : ''}</p>` : ''}`;
 
     const kinds = ['polyDoc', 'polyTA', 'exams', 'material', 'submit', 'other'];
     layout(c.title, `
@@ -207,8 +277,7 @@
       <section class="card"><h3>${t('c.material')}</h3>
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
         ${linkRow(t('c.moodle'), c.moodle, 'moodle', '🎓')}${mine('material')}</section>
-      <section class="card"><h3>${t('c.series')}</h3><p class="muted small">${t('c.seriesHint')}</p>
-        ${linkRow(t('c.site'), c.site, '', '📝')}</section>
+      <section class="card" id="series"><h3>${t('series.title')}</h3>${seriesBody}</section>
       <section class="card"><h3>${t('c.submit')}</h3>
         ${linkRow(t('c.samup'), c.submit || (isDmath ? 'https://sam-up.math.ethz.ch' : ''), 'sam-up.math.ethz.ch', '📤')}
         ${linkRow(t('c.moodleSubmit'), c.moodle, '', '📤')}${mine('submit')}</section>
@@ -321,11 +390,156 @@
     { tab: 'planner', wide: true });
   }
 
+  /* ---------- Orario settimanale ---------- */
+  const dayKeyOf = (d) => ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getDay()];
+  function weekSlots() {
+    const out = [];
+    if (S.autoLectures) for (const id of S.active) {
+      const c = course(id); if (!c) continue;
+      (c.schedule || []).forEach(([day, start, end, room]) => out.push({ day, start, end, room, title: c.title, course: id, kind: 'lecture', auto: true }));
+    }
+    S.slots.forEach((s) => { const c = s.course ? course(s.course) : null; out.push(Object.assign({}, s, { title: s.title || (c ? c.title : '') })); });
+    return out.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || a.start.localeCompare(b.start));
+  }
+  function slotRow(x, del) {
+    const now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const live = x.day === dayKeyOf(now) && x.start <= hm && hm < x.end;
+    const inner = `<b>${esc(x.start)}–${esc(x.end)}</b><span class="grow">${esc(x.title)} <span class="muted small">· ${t('tt.kind.' + (x.kind || 'other'))}</span>${live ? ` <span class="tag live">${t('tt.now')}</span>` : ''}</span>
+      ${x.room ? `<span class="tag">${esc(x.room)}</span>` : ''}${del && !x.auto ? `<button class="x" data-action="slot-del" data-sid="${x.id}" aria-label="${t('common.delete')}">×</button>` : ''}`;
+    return x.course ? `<a class="lesson" href="#/course/${x.course}">${inner}</a>` : `<div class="lesson">${inner}</div>`;
+  }
+  function viewTimetable() {
+    const slots = weekSlots(), today = dayKeyOf(new Date());
+    const timeSel = (name, def) => `<input type="time" name="${name}" value="${def}" step="900" required>`;
+    const imported = S.slots.filter((s) => s.imported).length;
+    layout(t('tt.title'), `
+      ${DAYS.map((d) => { const list = slots.filter((s) => s.day === d); return `<section class="card ${d === today ? 'today' : ''}">
+        <h3>${t('day.' + d)}</h3>${list.length ? list.map((x) => slotRow(x, true)).join('') : '<p class="muted small">—</p>'}</section>`; }).join('')}
+      <label class="check card"><input type="checkbox" ${S.autoLectures ? 'checked' : ''} data-change="auto-lectures"> ${t('tt.lectures')}</label>
+      <details class="card"><summary>+ ${t('tt.addSlot')}</summary>
+        <form id="slotform" class="stack" onsubmit="return false">
+          <label class="field">${t('tt.course')}<select name="course"><option value="">${t('tt.noCourse')}</option>${S.active.map((id) => { const c = course(id); return c ? `<option value="${id}">${esc(c.title)}</option>` : ''; }).join('')}</select></label>
+          <input name="title" placeholder="${t('tt.label')}">
+          <div class="two2"><label class="field">${t('tt.kind')}<select name="kind">${['exercise', 'lecture', 'other'].map((k) => `<option value="${k}">${t('tt.kind.' + k)}</option>`).join('')}</select></label>
+          <label class="field">${t('tt.day')}<select name="day">${DAYS.map((d) => `<option value="${d}">${t('day.' + d)}</option>`).join('')}</select></label></div>
+          <div class="two2"><label class="field">${t('tt.start')}${timeSel('start', '10:15')}</label><label class="field">${t('tt.end')}${timeSel('end', '12:00')}</label></div>
+          <input name="room" placeholder="${t('tt.room')} (HG G 3)">
+          <button class="btn" data-action="slot-add">${t('common.add')}</button></form></details>
+      <section class="card"><h3>📥 ${t('tt.import')}</h3><p class="muted small">${t('tt.importHint')}</p>
+        <label class="btn file">${t('tt.import').split('(')[0].trim()}<input type="file" accept=".ics,text/calendar" data-change="ics"></label>
+        ${imported ? `<button class="btn ghost danger small" data-action="slots-clear-import">${t('tt.clearImport')} (${imported})</button>` : ''}</section>`,
+    { tab: 'timetable' });
+  }
+
+  /* Legge un file .ics (per esempio l'orario esportato da myStudies) e ne ricava le ore settimanali. */
+  function parseICS(txt) {
+    const lines = txt.replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+    const evs = []; let cur = null;
+    for (const l of lines) {
+      if (l === 'BEGIN:VEVENT') cur = {};
+      else if (l === 'END:VEVENT') { if (cur) evs.push(cur); cur = null; }
+      else if (cur) { const i = l.indexOf(':'); if (i > 0) cur[l.slice(0, i).split(';')[0].toUpperCase()] = l.slice(i + 1); }
+    }
+    const dt = (v) => {
+      const m = /(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/.exec(v || ''); if (!m) return null;
+      const d = /Z$/.test(v) ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) : new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
+      return { d, hm: pad(d.getHours()) + ':' + pad(d.getMinutes()) };
+    };
+    const un = (s) => String(s || '').replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
+    const match = (title) => S.active.find((id) => {
+      const c = course(id); if (!c) return false;
+      const low = title.toLowerCase();
+      return (c.number && low.includes(c.number.toLowerCase().replace(/l$/, ''))) || low.includes(c.title.replace(/\s*\(.*\)$/, '').toLowerCase());
+    }) || '';
+    const map = new Map();
+    for (const e of evs) {
+      const s = dt(e.DTSTART), en = dt(e.DTEND); if (!s || !en) continue;
+      const day = dayKeyOf(s.d); if (!DAYS.includes(day)) continue;
+      const title = un(e.SUMMARY), room = un(e.LOCATION);
+      const key = [day, s.hm, en.hm, title].join('|');
+      if (!map.has(key)) map.set(key, { id: uid(), day, start: s.hm, end: en.hm, title, room, imported: true,
+        kind: /übung|uebung|exercise|exerc|\bU\b/i.test(title) ? 'exercise' : 'lecture', course: match(title) });
+    }
+    return [...map.values()];
+  }
+
+  /* ---------- Scadenze ---------- */
+  const REM_SERIES = ['none', '1h', '3h', '1d', '2d'], REM_ADMIN = ['none', '1d', '3d', '1w'];
+  function viewDeadlines() {
+    const list = deadlines({ admin: S.showAdmin, holidays: S.showHolidays });
+    const months = [];
+    list.forEach((x) => {
+      const k = x.date.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' });
+      if (!months.length || months[months.length - 1][0] !== k) months.push([k, []]);
+      months[months.length - 1][1].push(x);
+    });
+    const fresh = icsItems().filter((x) => !(S.calDone || []).includes(x.uid)).length;
+    layout(t('dl.title'), `
+      <div class="card">
+        <label class="check"><input type="checkbox" ${S.showAdmin ? 'checked' : ''} data-change="show-admin"> ${t('dl.showAdmin')}</label>
+        ${S.showAdmin ? `<label class="check"><input type="checkbox" ${S.showHolidays ? 'checked' : ''} data-change="show-holidays"> ${t('dl.showHolidays')}</label>` : ''}</div>
+      ${months.length ? months.map(([m, xs]) => `<section class="card"><h3 class="cap">${esc(m)}</h3>${xs.map(dlRow).join('')}</section>`).join('') : `<p class="card muted">${t('dl.empty')}</p>`}
+      <section class="card"><h3>🔔 ${t('dl.cal')}</h3><p class="muted small">${t('dl.calText')}</p>
+        <label class="field">${t('dl.remSeries')}<select data-change="rem-series">${REM_SERIES.map((k) => `<option value="${k}" ${S.remSeries === k ? 'selected' : ''}>${t('rem.' + k)}</option>`).join('')}</select></label>
+        <label class="field">${t('dl.remAdmin')}<select data-change="rem-admin">${REM_ADMIN.map((k) => `<option value="${k}" ${S.remAdmin === k ? 'selected' : ''}>${t('rem.' + k)}</option>`).join('')}</select></label>
+        <button class="btn primary" data-action="cal-export" ${fresh ? '' : 'disabled'}>📅 ${t('dl.calGo')} (${fresh})</button>
+        ${(S.calDone || []).length ? `<button class="btn ghost small" data-action="cal-export-all">${t('dl.calAll')}</button>` : ''}</section>
+      ${linkRow(t('dl.source'), H.ADMIN_SOURCE, 'ethz.ch', '🏛️')}`, { tab: 'deadlines' });
+  }
+
+  /* Calendario .ics con promemoria (VALARM). */
+  function icsItems() {
+    return deadlines({ admin: S.showAdmin, holidays: S.showHolidays }).map((x) => Object.assign(x, {
+      uid: x.type === 'series' ? `mh-${x.course}-${x.s.id}-${x.s.due}@mathehub` : `mh-adm-${x.a.id}@mathehub` }));
+  }
+  function icsText(items) {
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mathe Hub//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const e = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const loc = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    // Per le date ETH (giornata intera) l'avviso arriva alle 9:00 del giorno scelto.
+    const trig = { series: { '1h': '-PT1H', '3h': '-PT3H', '1d': '-P1D', '2d': '-P2D' }, admin: { '1d': '-PT15H', '3d': '-P2DT15H', '1w': '-P6DT15H' } };
+    const alarm = (kind, code, title) => trig[kind][code] ? ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e(title), 'TRIGGER:' + trig[kind][code], 'END:VALARM'] : [];
+    for (const x of items) {
+      L.push('BEGIN:VEVENT', 'UID:' + x.uid, 'DTSTAMP:' + stamp);
+      if (x.type === 'series') {
+        L.push('DTSTART;TZID=Europe/Zurich:' + loc(x.date), 'DTEND;TZID=Europe/Zurich:' + loc(new Date(x.date.getTime() + 15 * 60000)),
+          'SUMMARY:' + e('📝 ' + x.title), ...alarm('series', S.remSeries, x.title));
+      } else {
+        const end = new Date(parseD(x.a.end || x.a.date).getTime() + 864e5);
+        L.push('DTSTART;VALUE=DATE:' + x.a.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + ymd(end).replace(/-/g, ''),
+          'SUMMARY:' + e('ETH · ' + x.title), 'TRANSP:TRANSPARENT', ...alarm('admin', S.remAdmin, x.title));
+      }
+      L.push('END:VEVENT');
+    }
+    L.push('END:VCALENDAR');
+    return L.join('\r\n');
+  }
+  function exportCalendar(all) {
+    const items = icsItems().filter((x) => all || !(S.calDone || []).includes(x.uid));
+    if (!items.length) return;
+    const file = new File([icsText(items)], 'mathehub-scadenze.ics', { type: 'text/calendar' });
+    const url = URL.createObjectURL(file);
+    if (isIPhone || isIPad) { if (!window.open(url, '_blank')) location.href = url; }
+    else { const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    S.calDone = [...new Set((S.calDone || []).concat(items.map((x) => x.uid)))]; save(); render();
+  }
+
+  /* ---------- Altro ---------- */
+  function viewMore() {
+    layout(t('more.title'), `<section class="card">
+      <a class="row" href="#/links"><span class="ico">🔗</span><span class="grow lbl">${t('links.title')}</span><span class="chev">›</span></a>
+      <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
+      <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
+      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more' });
+  }
+
   /* ---------- Link utili ---------- */
   function viewLinks() {
     const group = (g) => H.LINKS.filter((l) => l.group === g).map((l) => linkRow(t('link.' + l.id), l.url, t('link.' + l.id + '.d'))).join('');
     layout(t('links.title'), `<section class="card"><h3>${t('links.study')}</h3>${group('study')}</section>
-      <section class="card"><h3>${t('links.campus')}</h3>${group('campus')}</section>`, { tab: 'links' });
+      <section class="card"><h3>${t('links.campus')}</h3>${group('campus')}</section>`, { tab: 'more', back: '#/more' });
   }
 
   /* ---------- Guida ---------- */
@@ -333,8 +547,8 @@
     const g = H.GUIDE[H.lang] || H.GUIDE.it;
     const open = isIPad ? 'install-ipad' : isAndroid ? 'install-android' : isIPhone ? 'install-ios' : '';
     layout(g.title, `<p class="muted">${g.intro}</p>
-      ${g.sections.map(([id, title, html]) => `<details class="card guide" id="g-${id}" ${id === open && !isStandalone() ? 'open' : ''}>
-        <summary>${title}</summary><div class="gbody">${html}</div></details>`).join('')}`, { tab: 'guide' });
+      ${g.sections.map(([id, title, html], i) => `<details class="card guide" id="g-${id}" ${id === open && !isStandalone() ? 'open' : ''}>
+        <summary>${id === 'faq' ? title : (i + 1) + '. ' + title.replace(/^\d+\.\s*/, '')}</summary><div class="gbody">${html}</div></details>`).join('')}`, { tab: 'more', back: '#/more' });
   }
 
   /* ---------- Impostazioni ---------- */
@@ -351,7 +565,7 @@
         <button class="btn" data-action="export">⬆︎ ${t('set.export')}</button>
         <label class="btn ghost file">⬇︎ ${t('set.import')}<input type="file" accept="application/json,.json" data-change="import"></label></section>
       <button class="btn ghost danger" data-action="reset">${t('set.reset')}</button>
-      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'settings' });
+      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more', back: '#/more' });
   }
 
   async function exportBackup() {
@@ -371,7 +585,7 @@
       const d = JSON.parse(txt);
       if (d.app !== 'mathehub' || typeof d.plan !== 'object') throw new Error('bad');
       delete d.app; delete d.exported;
-      S = Object.assign(defaults(), d, { onboarded: true }); H.lang = S.lang; save();
+      S = Object.assign(defaults(), d, { onboarded: true }); H.lang = S.lang; migrate(); save();
       alert(t('set.importOk')); location.hash = '#/courses'; render();
     }).catch(() => alert(t('set.importErr')));
   }
@@ -382,6 +596,7 @@
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]'); if (!el) return;
     const a = el.dataset.action, id = el.dataset.id;
+    e.preventDefault();
     switch (a) {
       case 'ob-sem': S.semesterNo = +el.dataset.n; pick = null; save(); render(); break;
       case 'pick-toggle': pick.has(id) ? pick.delete(id) : pick.add(id); render(); break;
@@ -399,8 +614,33 @@
         custom(id).links.push({ id: uid(), kind: d.kind, label: d.label.trim(), url: d.url.trim() }); save(); render(); break;
       }
       case 'link-del': custom(id).links = custom(id).links.filter((l) => l.id !== el.dataset.l); save(); render(); break;
-      case 'bonus-add': { const b = custom(id).bonus; b.items.push({ name: String(b.items.length + 1), got: '', max: '' }); save(); render(); break; }
-      case 'bonus-del': custom(id).bonus.items.splice(+el.dataset.i, 1); save(); render(); break;
+      case 'series-add': { const s = custom(id).series, last = s[s.length - 1];
+        let due = ''; const d = last && parseD(last.due);
+        if (d) { d.setDate(d.getDate() + 7); due = `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+        s.push({ id: uid(), name: t('series.name', { n: s.length + 1 }), due, status: 'todo', got: '', max: last ? last.max : '' }); save(); render(); break; }
+      case 'series-del': custom(id).series.splice(+el.dataset.i, 1); save(); render(); break;
+      case 'series-status': { const x = custom(id).series[+el.dataset.i]; x.status = ST[(ST.indexOf(x.status) + 1) % ST.length]; save(); render(); break; }
+      case 'series-clear': if (confirm(t('series.clearConfirm'))) { custom(id).series = []; save(); render(); } break;
+      case 'series-gen': {
+        const d = formData('genform'), first = parseD(d.first);
+        if (!first) { document.querySelector('#genform [name=first]').reportValidity(); return; }
+        const s = custom(id).series, n0 = s.length, cnt = Math.min(20, Math.max(1, num(d.count) || 12));
+        for (let k = 0; k < cnt; k++) {
+          const x = new Date(first.getTime()); x.setDate(x.getDate() + 7 * k);
+          s.push({ id: uid(), name: t('series.name', { n: n0 + k + 1 }), due: `${ymd(x)}T${pad(x.getHours())}:${pad(x.getMinutes())}`, status: 'todo', got: '', max: d.max || '' });
+        }
+        save(); render(); break;
+      }
+      case 'slot-add': {
+        const d = formData('slotform');
+        if (!d.start || !d.end || d.end <= d.start) { document.querySelector('#slotform [name=end]').reportValidity(); return; }
+        S.slots.push({ id: uid(), course: d.course, title: d.title.trim(), kind: d.kind, day: d.day, start: d.start, end: d.end, room: d.room.trim() });
+        save(); render(); break;
+      }
+      case 'slot-del': S.slots = S.slots.filter((s) => s.id !== el.dataset.sid); save(); render(); break;
+      case 'slots-clear-import': S.slots = S.slots.filter((s) => !s.imported); save(); render(); break;
+      case 'cal-export': exportCalendar(false); break;
+      case 'cal-export-all': exportCalendar(true); break;
       case 'pl-add': {
         const d = formData('plform'); if (!d.title.trim() || !num(d.ects)) return;
         const pid = 'x-' + uid();
@@ -426,7 +666,22 @@
       case 'semester': S.semesterNo = +el.value; break;
       case 'import': importBackup(el); return;
       case 'bonus': custom(id).bonus[f] = el.type === 'checkbox' ? el.checked : el.value; break;
-      case 'bitem': custom(id).bonus.items[+el.dataset.i][f] = el.value; break;
+      case 'sitem': custom(id).series[+el.dataset.i][f] = el.value; break;
+      case 'auto-lectures': S.autoLectures = el.checked; break;
+      case 'show-admin': S.showAdmin = el.checked; break;
+      case 'show-holidays': S.showHolidays = el.checked; break;
+      case 'rem-series': S.remSeries = el.value; break;
+      case 'rem-admin': S.remAdmin = el.value; break;
+      case 'ics': {
+        const file = el.files && el.files[0]; if (!file) return;
+        file.text().then((txt) => {
+          const slots = parseICS(txt);
+          if (!slots.length) { alert(t('tt.importErr')); return; }
+          S.slots = S.slots.filter((s) => !s.imported).concat(slots);
+          S.autoLectures = false; save(); render(); alert(t('tt.importOk', { n: slots.length }));
+        });
+        return;
+      }
       case 'pl-check': {
         const p = S.plan[id] || (S.plan[id] = {});
         p[f] = el.checked; if (f === 'done' && el.checked) p.planned = true; break;
@@ -449,6 +704,9 @@
       case 'course': return viewCourse(decodeURIComponent(arg || ''));
       case 'pick': return viewPick();
       case 'planner': return viewPlanner();
+      case 'timetable': return viewTimetable();
+      case 'deadlines': return viewDeadlines();
+      case 'more': return viewMore();
       case 'links': return viewLinks();
       case 'guide': return viewGuide();
       case 'settings': return viewSettings();

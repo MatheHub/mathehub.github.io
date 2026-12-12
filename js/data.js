@@ -156,3 +156,29 @@ HUB.currentTerm = function (d = new Date()) {
   if (m === 1) return { kind: 'HS', year: y - 1, semkez: (y - 1) + 'W' };
   return { kind: 'FS', year: y, semkez: y + 'S' };
 };
+
+/* Date ufficiali ETH (Academic Calendar, «Dates and Deadlines for Students»).
+   kind: semester | exam | enrol | holiday. Titoli tradotti in i18n.js (adm.<id>). */
+HUB.ADMIN_SOURCE = 'https://ethz.ch/staffnet/en/news-and-events/academic-calendar/semesterdaten.html';
+HUB.ADMIN = [
+  { id: 'hsEnd', date: '2026-12-18', kind: 'semester' },
+  { id: 'sessDereg', date: '2027-01-17', kind: 'exam', important: true },
+  { id: 'sessLateReg', date: '2027-01-17', kind: 'exam' },
+  { id: 'eosEnd', date: '2027-01-22', kind: 'exam' },
+  { id: 'session', date: '2027-01-25', end: '2027-02-19', kind: 'exam', important: true },
+  { id: 'retakeReg', date: '2027-02-01', end: '2027-02-14', kind: 'exam' },
+  { id: 'fsStart', date: '2027-02-22', kind: 'semester', important: true },
+  { id: 'semEnrol', date: '2027-03-07', kind: 'enrol', important: true },
+  { id: 'examReg', date: '2027-03-08', end: '2027-03-21', kind: 'exam', important: true },
+  { id: 'courseReg', date: '2027-03-21', kind: 'enrol', important: true },
+  { id: 'enrolChange', date: '2027-03-21', kind: 'enrol' },
+  { id: 'easter', date: '2027-03-26', end: '2027-04-04', kind: 'holiday' },
+  { id: 'sechse', date: '2027-04-19', kind: 'holiday' },
+  { id: 'ascension', date: '2027-05-06', kind: 'holiday' },
+  { id: 'whit', date: '2027-05-17', kind: 'holiday' },
+  { id: 'eosDereg', date: '2027-05-23', kind: 'exam' },
+  { id: 'eosPeriod', date: '2027-05-24', end: '2027-06-18', kind: 'exam' },
+  { id: 'fsEnd', date: '2027-06-04', kind: 'semester' },
+  { id: 'sessDereg2', date: '2027-08-01', kind: 'exam', important: true },
+  { id: 'session2', date: '2027-08-09', end: '2027-09-03', kind: 'exam', important: true },
+];

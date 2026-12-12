@@ -10,7 +10,7 @@ Nessuna dipendenza e nessun passo di build: sono solo file statici.
 |---|---|
 | `index.html` | Pagina principale |
 | `js/data.js` | **Dati**: catalogo dei corsi (regolamento 2024), dettagli dei corsi per semestre, link utili |
-| `js/i18n.js` | Testi dell'interfaccia (it/de/en) |
+| `js/i18n.js`, `js/i18n2.js` | Testi dell'interfaccia (it/de/en) |
 | `js/guide.js` | Guida alla configurazione (it/de/en) |
 | `js/app.js` | Logica dell'app |
 | `css/app.css` | Stile (chiaro e scuro) |
@@ -21,7 +21,8 @@ I dati dell'utente restano solo nel browser (`localStorage`); in Impostazioni si
 ## Nuovo semestre
 1. In `js/data.js` aggiungi in `HUB.DETAILS` una voce per il nuovo semestre (`'2027S'`, `'2027W'`, …) con numero VVZ,
    `vvzId`, docenti, sito del corso, Moodle e orario.
-2. Aumenta la versione in `js/app.js` (`VERSION`), in `sw.js` (`CACHE`) e nei `?v=` di `index.html`.
+2. Aggiorna in `HUB.ADMIN` le date ufficiali ETH (dalla pagina «Dates and Deadlines for Students» del calendario accademico).
+3. Aumenta la versione in `js/app.js` (`VERSION`), in `sw.js` (`CACHE`) e nei `?v=` di `index.html`.
 
 ## Provare in locale
 ```bash

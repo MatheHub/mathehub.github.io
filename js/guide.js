@@ -267,3 +267,116 @@ HUB.GUIDE = {
     ],
   },
 };
+
+/* Sezioni della Fase 2: serie, orario, scadenze e promemoria. */
+(function () {
+  const extra = {
+    it: {
+      bonus: ['bonus', 'Tieni traccia del bonus', `
+        <ol class="steps">
+          <li>Nella pagina del corso apri la sezione <b>Bonus</b>.</li>
+          <li>Scrivi in breve come funziona il bonus (di solito è spiegato sul sito del corso) e la <b>soglia</b> in percentuale.</li>
+          <li>Dopo ogni correzione inserisci i punti nella serie corrispondente (sezione <b>Serie</b>): l'app calcola il totale e ti dice se sei sopra la soglia.</li>
+        </ol>`],
+      add: [
+        ['series', 'Checklist delle serie', `
+          <ol class="steps">
+            <li>Nella pagina del corso, sezione <b>Serie</b>, tocca <b>⚡ Genera le serie settimanali</b>.</li>
+            <li>Inserisci la <b>prima scadenza</b> (giorno e ora di consegna della Serie 1) e quante serie ci sono: l'app crea tutte le serie, una a settimana.</li>
+            <li>Tocca lo <b>stato</b> di una serie per farlo avanzare: <i>Da fare → Svolta → Consegnata → Corretta</i>.</li>
+            <li>Se una scadenza cambia (vacanze, settimana di ripasso), correggila direttamente nella serie.</li>
+          </ol>`],
+        ['timetable', 'Orario settimanale', `
+          <p>La scheda <b>Orario</b> mostra già le lezioni dei tuoi corsi prese dal VVZ.</p>
+          <ol class="steps">
+            <li>Per aggiungere la tua <b>Übungsstunde</b> tocca <b>Aggiungi un'ora</b>, scegli corso, giorno, orario e aula.</li>
+            <li>In alternativa importa l'orario completo da <b>myStudies</b>: esportalo come file <b>.ics</b>, poi in <b>Orario</b> tocca <b>Importa</b> e scegli il file.</li>
+            <li>Nella scheda <b>Corsi</b> trovi ogni giorno le lezioni di oggi.</li>
+          </ol>`],
+        ['deadlines', 'Scadenze e promemoria', `
+          <p>La scheda <b>Scadenze</b> raccoglie le consegne delle serie e le date ufficiali dell'ETH (iscrizione agli esami, ritiro, sessioni, inizio del semestre…).</p>
+          <ol class="steps">
+            <li>Scegli quando vuoi essere avvisato per le serie e per le date ETH.</li>
+            <li>Tocca <b>📅 Aggiungi al Calendario</b> e conferma con <b>Aggiungi tutti</b>: le scadenze finiscono nell'app Calendario con i loro avvisi.</li>
+            <li>Quando aggiungi nuove serie, tocca di nuovo il pulsante: vengono aggiunte solo quelle nuove.</li>
+          </ol>
+          <p class="tip">💡 Su iPhone controlla in <b>Impostazioni → Calendario</b> che le notifiche del Calendario siano attive.</p>`],
+      ],
+      notif: ['notif', 'Notifiche automatiche (in arrivo)', `
+        <p>Per ora i promemoria passano dal <b>Calendario</b> (sezione «Scadenze e promemoria»). In una prossima versione l'app potrà anche avvisarti appena esce una nuova serie. Su iPhone queste notifiche funzioneranno solo con l'app <b>installata sulla schermata Home</b> e con iOS 16.4 o successivo.</p>`],
+    },
+    de: {
+      bonus: ['bonus', 'Bonus verfolgen', `
+        <ol class="steps">
+          <li>Öffne auf der Kursseite den Abschnitt <b>Bonus</b>.</li>
+          <li>Schreib kurz, wie der Bonus funktioniert (steht meist auf der Kurswebseite), und die <b>Schwelle</b> in Prozent.</li>
+          <li>Trage nach jeder Korrektur die Punkte bei der entsprechenden Serie ein (Abschnitt <b>Serien</b>): Die App rechnet das Total aus und zeigt, ob du über der Schwelle bist.</li>
+        </ol>`],
+      add: [
+        ['series', 'Checkliste der Serien', `
+          <ol class="steps">
+            <li>Tippe auf der Kursseite im Abschnitt <b>Serien</b> auf <b>⚡ Wöchentliche Serien erzeugen</b>.</li>
+            <li>Gib die <b>erste Abgabe</b> (Tag und Uhrzeit der Serie 1) und die Anzahl Serien ein: Die App erstellt alle Serien, eine pro Woche.</li>
+            <li>Tippe auf den <b>Status</b> einer Serie, um ihn weiterzuschalten: <i>Offen → Gelöst → Abgegeben → Korrigiert</i>.</li>
+            <li>Ändert sich eine Abgabe (Ferien, Repetitionswoche), korrigiere sie direkt bei der Serie.</li>
+          </ol>`],
+        ['timetable', 'Wochenplan', `
+          <p>Der Tab <b>Stundenplan</b> zeigt schon die Vorlesungen deiner Kurse aus dem VVZ.</p>
+          <ol class="steps">
+            <li>Für deine <b>Übungsstunde</b> tippe auf <b>Lektion hinzufügen</b> und wähle Kurs, Tag, Zeit und Raum.</li>
+            <li>Oder importiere den ganzen Stundenplan aus <b>myStudies</b>: Exportiere ihn als <b>.ics</b>-Datei, tippe im <b>Stundenplan</b> auf <b>Importieren</b> und wähle die Datei.</li>
+            <li>Im Tab <b>Kurse</b> siehst du jeden Tag die heutigen Lektionen.</li>
+          </ol>`],
+        ['deadlines', 'Termine und Erinnerungen', `
+          <p>Der Tab <b>Termine</b> sammelt die Abgaben der Serien und die offiziellen ETH-Termine (Prüfungsanmeldung, Abmeldung, Sessionen, Semesterbeginn…).</p>
+          <ol class="steps">
+            <li>Wähle, wann du für Serien und ETH-Termine erinnert werden willst.</li>
+            <li>Tippe auf <b>📅 Zum Kalender hinzufügen</b> und bestätige mit <b>Alle hinzufügen</b>: Die Termine landen mit Erinnerungen in der Kalender-App.</li>
+            <li>Wenn du neue Serien erfasst, tippe erneut: Es werden nur die neuen hinzugefügt.</li>
+          </ol>
+          <p class="tip">💡 Prüfe auf dem iPhone unter <b>Einstellungen → Kalender</b>, dass Mitteilungen des Kalenders eingeschaltet sind.</p>`],
+      ],
+      notif: ['notif', 'Automatische Benachrichtigungen (folgen bald)', `
+        <p>Vorerst laufen die Erinnerungen über den <b>Kalender</b> (Abschnitt «Termine und Erinnerungen»). In einer nächsten Version kann dich die App auch benachrichtigen, sobald eine neue Serie erscheint. Auf dem iPhone funktioniert das nur, wenn die App <b>auf dem Home-Bildschirm installiert</b> ist, ab iOS 16.4.</p>`],
+    },
+    en: {
+      bonus: ['bonus', 'Track the bonus', `
+        <ol class="steps">
+          <li>On the course page, open the <b>Bonus</b> section.</li>
+          <li>Write briefly how the bonus works (usually explained on the course website) and the <b>threshold</b> as a percentage.</li>
+          <li>After each correction, enter the points in the matching sheet (<b>Exercise sheets</b> section): the app adds them up and tells you whether you are above the threshold.</li>
+        </ol>`],
+      add: [
+        ['series', 'Exercise sheet checklist', `
+          <ol class="steps">
+            <li>On the course page, in <b>Exercise sheets</b>, tap <b>⚡ Generate weekly sheets</b>.</li>
+            <li>Enter the <b>first deadline</b> (day and time Sheet 1 is due) and how many sheets there are: the app creates all of them, one per week.</li>
+            <li>Tap a sheet's <b>status</b> to move it on: <i>To do → Solved → Submitted → Corrected</i>.</li>
+            <li>If a deadline changes (holidays, revision week), edit it directly in the sheet.</li>
+          </ol>`],
+        ['timetable', 'Weekly timetable', `
+          <p>The <b>Timetable</b> tab already shows your courses' lectures from the VVZ.</p>
+          <ol class="steps">
+            <li>To add your <b>exercise class</b>, tap <b>Add a lesson</b> and pick course, day, time and room.</li>
+            <li>Or import your whole timetable from <b>myStudies</b>: export it as an <b>.ics</b> file, then in <b>Timetable</b> tap <b>Import</b> and choose the file.</li>
+            <li>The <b>Courses</b> tab shows today's lessons every day.</li>
+          </ol>`],
+        ['deadlines', 'Deadlines and reminders', `
+          <p>The <b>Deadlines</b> tab collects exercise submissions and official ETH dates (exam registration, deregistration, sessions, semester start…).</p>
+          <ol class="steps">
+            <li>Choose when you want to be reminded about sheets and about ETH dates.</li>
+            <li>Tap <b>📅 Add to Calendar</b> and confirm with <b>Add All</b>: the deadlines go into the Calendar app with their reminders.</li>
+            <li>When you add new sheets, tap the button again: only the new ones are added.</li>
+          </ol>
+          <p class="tip">💡 On iPhone, check in <b>Settings → Calendar</b> that Calendar notifications are on.</p>`],
+      ],
+      notif: ['notif', 'Automatic notifications (coming soon)', `
+        <p>For now, reminders go through your <b>Calendar</b> (section «Deadlines and reminders»). In a later version the app will also be able to notify you as soon as a new sheet comes out. On iPhone this only works with the app <b>installed on the Home Screen</b>, on iOS 16.4 or later.</p>`],
+    },
+  };
+  for (const l in extra) {
+    const s = HUB.GUIDE[l].sections, x = extra[l];
+    const bi = s.findIndex((q) => q[0] === 'bonus'); s[bi] = x.bonus; s.splice(bi + 1, 0, ...x.add);
+    const ni = s.findIndex((q) => q[0] === 'notif'); s[ni] = x.notif;
+  }
+})();
