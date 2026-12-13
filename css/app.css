@@ -163,3 +163,8 @@ blockquote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--eth)
 .card h4 { margin: 14px 0 4px; font-size: 15px; }
 .check.small { font-size: 14px; }
 .tag.guess { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+/* 0.5 Moodle */
+.sheet { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.sheet[hidden] { display: none; }
+.sheet-box { background: var(--card); width: 100%; max-width: 560px; border-radius: var(--radius) var(--radius) 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.sheet-box .btn { text-align: center; }

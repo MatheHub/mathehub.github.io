@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.4.0';
+  const VERSION = '0.5.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -78,6 +78,19 @@
         if (!d || d < now || s.status !== 'todo') continue;
         out.push({ type: 'quiz', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
       }
+      const md = mdata(id);
+      if (md) {
+        for (const a of md.assigns) {
+          const d = a.due ? new Date(a.due * 1000) : null;
+          if (!d || d < now || a.status === 'submitted' || (cu.series.length && seriesFor(cu, a.name))) continue;
+          out.push({ type: 'massign', date: d, time: true, title: `${c.title} – ${a.name}`, course: id, m: a });
+        }
+        if (!(bonusRule(id).source === 'quiz' && cu.autoQuiz !== false)) for (const q of md.quizzes) {
+          const d = q.close ? new Date(q.close * 1000) : null;
+          if (!d || d < now || q.best !== null) continue;
+          out.push({ type: 'mquiz', date: d, time: true, title: `${c.title} – ${q.name}`, course: id, m: q });
+        }
+      }
       const ed = cu.exam && parseD(cu.exam.date);
       if (ed && ed >= now) out.push({ type: 'exam', date: ed, time: true, title: t('ex.event', { c: c.title }), course: id, room: cu.exam.room || '' });
     }
@@ -92,7 +105,7 @@
   function dlRow(x) {
     const when = x.end ? `${fmtDate(x.date)} – ${fmtDate(x.end)}` : fmtDate(x.date, x.time);
     const rel = x.date >= startOfDay(new Date()) ? relDay(x.date) : '';
-    const icon = { series: '📝', quiz: '🧩', exam: '🎯' }[x.type] || { exam: '🧑‍🎓', enrol: '🗂️', semester: '🏛️', holiday: '🌴' }[x.a.kind];
+    const icon = { series: '📝', quiz: '🧩', exam: '🎯', massign: '📤', mquiz: '🧩' }[x.type] || { exam: '🧑‍🎓', enrol: '🗂️', semester: '🏛️', holiday: '🌴' }[x.a.kind];
     const tag = x.s ? `<span class="tag st-${x.s.status}">${t((x.type === 'quiz' ? 'qst.' : 'st.') + x.s.status)}</span>` : '';
     const inner = `<span class="ico">${icon}</span><span class="grow"><span class="lbl">${esc(x.title)}</span>
       <span class="sub">${when}${x.room ? ' · ' + esc(x.room) : ''}${rel ? ' · <b>' + rel + '</b>' : ''}</span></span>${tag}`;
@@ -210,7 +223,8 @@
     if (ix) { cu.bonusPrev = cu.bonusSeen || ''; cu.bonusSeen = siteBonusHash(ix); }
     save();
   }
-  const newFileCount = (id) => { const ix = idx(id), cu = S.custom[id]; return ix && cu && cu.lastSeen ? ix.files.filter((f) => after(f.firstSeen, cu.lastSeen)).length : 0; };
+  const newFileCount = (id) => { const ix = idx(id), cu = S.custom[id], md = mdata(id); if (!cu || !cu.lastSeen) return 0;
+    return [...(ix ? ix.files : []), ...(md ? md.files : [])].filter((f) => after(f.firstSeen, cu.lastSeen)).length; };
   function siteBonusTexts(ix) { return ix ? [...(ix.bonusText || []), ...(ix.exam && ix.exam.extra ? [ix.exam.extra] : [])] : []; }
   function siteBonusHash(ix) { let h = 0; for (const ch of siteBonusTexts(ix).join('|')) h = (h * 31 + ch.charCodeAt(0)) | 0; return String(h); }
 
@@ -295,6 +309,7 @@
         <button class="x" data-action="item-del" ${d} aria-label="${t('common.delete')}">×</button>
         <input type="datetime-local" value="${esc(x.due)}" data-change="sitem" ${d} data-f="due" aria-label="${t('series.due')}">
         <span class="pts"><input type="number" inputmode="decimal" placeholder="${t('series.points')}" value="${esc(x.got)}" data-change="sitem" ${d} data-f="got" aria-label="${t('c.bonusGot')}">/<input type="number" inputmode="decimal" placeholder="max" value="${esc(x.max)}" data-change="sitem" ${d} data-f="max" aria-label="${t('c.bonusMax')}"></span>
+        ${x.mcm ? `<span class="sfiles"><a href="${MOODLE}/mod/quiz/view.php?id=${+x.mcm}" target="_blank" rel="noopener">🎓 Moodle${x.mgrade ? ' · ' + esc(x.mgrade) : ''}</a></span>` : ''}
         ${src && (src.file || src.sol) ? `<span class="sfiles">${src.file ? `<a href="${esc(safeUrl(src.file))}" target="_blank" rel="noopener">📄 ${t('f.text')}</a>` : ''}${src.sol ? `<a href="${esc(safeUrl(src.sol))}" target="_blank" rel="noopener">✅ ${t('f.sol')}</a>` : ''}</span>` : ''}
       </div>`;
     }).join('');
@@ -306,6 +321,204 @@
         <div class="two2"><label class="field">${t('series.genCount')}<input type="number" name="count" value="${list === 'quiz' ? (preset(id) || {}).quiz || 12 : 12}" min="1" max="20"></label>
         <label class="field">${t('series.genMax')}<input type="number" name="max" inputmode="decimal" value="${list === 'quiz' ? (preset(id) || {}).quizMax || '' : ''}"></label></div>
         <button class="btn" data-action="item-gen" data-id="${id}" data-list="${list}">${t('series.genGo')}</button></form></details>`;
+  }
+
+  /* ---------- Moodle: chiave personale, salvata solo su questo dispositivo ---------- */
+  const MOODLE = 'https://moodle-app2.let.ethz.ch', MKEY = 'mathehub.moodle', MDKEY = 'mathehub.moodledata';
+  let MT = null; try { MT = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) { MT = null; }
+  try { H.MD = JSON.parse(localStorage.getItem(MDKEY) || 'null') || {}; } catch (e) { H.MD = {}; }
+  const saveMT = () => { if (MT) localStorage.setItem(MKEY, JSON.stringify(MT)); else localStorage.removeItem(MKEY); };
+  const saveMD = () => { try { localStorage.setItem(MDKEY, JSON.stringify(H.MD)); } catch (e) { /* spazio pieno */ } };
+  const mOn = () => !!(MT && MT.token);
+  const toLocal = (ts) => { const d = new Date(ts * 1000); return `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const firstNum = (s) => { const m = String(s || '').match(/(?:^|\D)(\d{1,2})(?!\d)/); return m ? +m[1] : null; };
+  const clean = (s) => { const d = document.createElement('textarea'); d.innerHTML = String(s || ''); return d.value.replace(/\s+/g, ' ').trim(); };
+  const normT = (s) => String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9äöüéèà]+/g, ' ').trim();
+
+  async function mws(fn, params = {}) {
+    const body = new URLSearchParams({ wstoken: MT.token, wsfunction: fn, moodlewsrestformat: 'json' });
+    for (const [k, v] of Object.entries(params)) {
+      if (Array.isArray(v)) v.forEach((x, i) => body.append(`${k}[${i}]`, x)); else body.append(k, v);
+    }
+    const r = await fetch(MOODLE + '/webservice/rest/server.php', { method: 'POST', body });
+    const j = await r.json();
+    if (j && j.exception) { const e = new Error(j.message || j.errorcode); e.code = j.errorcode; throw e; }
+    return j;
+  }
+  // Quale corso Moodle corrisponde a un corso dell'app: scelto a mano, link del VVZ, oppure numero o titolo.
+  function midOf(id) {
+    const cu = S.custom[id] || {};
+    if (cu.moodleId === 'none') return null;
+    if (cu.moodleId) return +cu.moodleId;
+    const c = course(id), m = c && c.moodle && c.moodle.match(/[?&]id=(\d+)/);
+    return m ? +m[1] : (H.MD.match || {})[id] || null;
+  }
+  function autoMatch(id, list) {
+    const c = course(id); if (!c) return null;
+    const n = (c.number || '').replace(/L$/i, '');
+    const hay = (x) => `${x.short} ${x.name} ${x.idn}`;
+    let cand = n ? list.filter((x) => hay(x).includes(n)) : [];
+    if (!cand.length) { const tt = normT(c.title); if (tt.length > 5) cand = list.filter((x) => normT(x.name).includes(tt) || normT(x.short).includes(tt)); }
+    return cand.length ? Math.max(...cand.map((x) => x.id)) : null;
+  }
+  const mdata = (id) => { const m = midOf(id); return m && H.MD.c ? H.MD.c[m] || null : null; };
+  const seriesFor = (cu, name) => { const n = firstNum(name); return n ? cu.series.find((y) => (y.src || numIn(y.name)) === n) : null; };
+
+  let msyncing = false;
+  async function moodleSync(force) {
+    if (!mOn() || MT.bad || msyncing || !location.protocol.startsWith('http')) return;
+    if (!force && H.MD.synced && Date.now() - new Date(H.MD.synced) < 15 * 60e3) return;
+    msyncing = true; H.MERR = '';
+    if (force) keep(render);
+    try {
+      if (!MT.userid) { const si = await mws('core_webservice_get_site_info'); MT.userid = si.userid; MT.name = si.fullname; saveMT(); }
+      const enrolled = await mws('core_enrol_get_users_courses', { userid: MT.userid });
+      const courses = enrolled.map((x) => ({ id: x.id, name: clean(x.fullname), short: clean(x.shortname), idn: x.idnumber || '' })).sort((a, b) => b.id - a.id);
+      const match = {};
+      S.active.forEach((id) => { const m = autoMatch(id, courses); if (m) match[id] = m; });
+      H.MD.courses = courses; H.MD.match = match;
+      const mine = new Set(courses.map((x) => x.id));
+      const mids = [...new Set(S.active.map(midOf).filter((m) => m && mine.has(m)))];
+      const prev = H.MD.c || {}, now = new Date().toISOString(), out = {};
+      const [contents, ar, qr] = await Promise.all([
+        Promise.all(mids.map((m) => mws('core_course_get_contents', { courseid: m }).catch(() => null))),
+        mids.length ? mws('mod_assign_get_assignments', { courseids: mids }).catch(() => ({ courses: [] })) : { courses: [] },
+        mids.length ? mws('mod_quiz_get_quizzes_by_courses', { courseids: mids }).catch(() => ({ quizzes: [] })) : { quizzes: [] }]);
+      mids.forEach((m, k) => {
+        const old = prev[m], seen = new Map(((old && old.files) || []).map((f) => [f.url, f.firstSeen]));
+        const files = [];
+        for (const sec of contents[k] || []) for (const mod of sec.modules || []) {
+          const cm = `${MOODLE}/mod/${mod.modname}/view.php?id=${mod.id}`;
+          for (const f of (mod.modname === 'resource' || mod.modname === 'folder' || mod.modname === 'url') ? mod.contents || [] : []) {
+            if (f.type !== 'file' && f.type !== 'url') continue;
+            const title = mod.modname === 'folder' ? clean(`${mod.name} / ${(f.filepath || '/').slice(1)}${f.filename}`) : clean(mod.name);
+            const t0 = f.timemodified ? new Date(f.timemodified * 1000).toISOString() : now;
+            files.push({ title, url: f.fileurl, ext: f.type === 'url', cm, section: clean(sec.name) || '—', size: f.filesize || 0, name: f.filename,
+              firstSeen: seen.get(f.fileurl) || (old ? now : t0) });
+            if (files.length >= 400) break;
+          }
+        }
+        out[m] = { files: contents[k] ? files : (old ? old.files : []), assigns: [], quizzes: [], at: now };
+      });
+      for (const c of ar.courses || []) if (out[c.id]) out[c.id].assigns = (c.assignments || []).map((a) => ({ id: a.id, cm: a.cmid, name: clean(a.name), due: a.duedate || 0 }));
+      for (const q of qr.quizzes || []) if (out[q.course]) out[q.course].quizzes.push({ id: q.id, cm: q.coursemodule, name: clean(q.name), close: q.timeclose || 0, max: +q.grade || 0, best: null, pass: 0 });
+      // Stato delle consegne recenti e voti migliori dei quiz.
+      const soon = Date.now() / 1000 - 21 * 864e2;
+      const jobs = [];
+      Object.values(out).forEach((o) => {
+        o.assigns.filter((a) => a.due > soon).slice(0, 25).forEach((a) => jobs.push(mws('mod_assign_get_submission_status', { assignid: a.id })
+          .then((r) => { const s = (r.lastattempt && (r.lastattempt.submission || r.lastattempt.teamsubmission)) || {}; a.status = s.status || ''; }).catch(() => {})));
+        o.quizzes.slice(0, 30).forEach((q) => jobs.push(mws('mod_quiz_get_user_best_grade', { quizid: q.id })
+          .then((r) => { if (r.hasgrade) q.best = +r.grade; if (r.gradetopass) q.pass = +r.gradetopass; }).catch(() => {})));
+      });
+      await Promise.all(jobs);
+      H.MD.c = out; H.MD.synced = now; saveMD();
+      if (S.active.map(applyMoodle).some(Boolean)) save();
+    } catch (e) {
+      if (e.code === 'invalidtoken' || e.code === 'accessexception') { MT.bad = true; saveMT(); }
+      H.MERR = e.code || 'net';
+    }
+    msyncing = false;
+    const ae = document.activeElement;
+    if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) keep(render);
+  }
+  // Porta i dati di Moodle nella checklist: consegne → serie consegnate, quiz → elenco del bonus.
+  function applyMoodle(id) {
+    const m = mdata(id); if (!m) return false;
+    const cu = custom(id); let ch = false;
+    for (const a of m.assigns) {
+      const x = cu.series.length && seriesFor(cu, a.name); if (!x) continue;
+      if (a.status === 'submitted' && (x.status === 'todo' || x.status === 'done')) { x.status = 'submitted'; ch = true; }
+      if (!x.due && a.due) { x.due = toLocal(a.due); ch = true; }
+    }
+    if (bonusRule(id).source === 'quiz' && cu.autoQuiz !== false && m.quizzes.length) {
+      const p = preset(id) || {};
+      for (const q of m.quizzes) {
+        const n = firstNum(q.name);
+        let x = cu.quiz.find((y) => y.mq === q.id) || cu.quiz.find((y) => !y.mq && n && firstNum(y.name) === n);
+        if (!x) { x = { id: uid(), name: q.name, due: '', status: 'todo', got: '', max: p.quizMax ? String(p.quizMax) : '' }; cu.quiz.push(x); ch = true; }
+        if (x.mq !== q.id || x.mcm !== q.cm) { x.mq = q.id; x.mcm = q.cm; ch = true; }
+        const due = q.close ? toLocal(q.close) : '';
+        if (due && x.mDue !== due) { if (!x.due || x.due === x.mDue) x.due = due; x.mDue = due; ch = true; }
+        if (q.best !== null) {
+          const g = `${fmt(q.best)}/${fmt(q.max)}`;
+          if (x.mgrade !== g) { x.mgrade = g; ch = true; }
+          const got = !q.pass && p.quizMax && q.max ? String(+(q.best / q.max * p.quizMax).toFixed(3)) : '';
+          if (got && x.mGot !== got) { if (!filled(x) || x.got === x.mGot) x.got = got; x.mGot = got; ch = true; }
+          const st = q.pass ? (q.best >= q.pass ? 'passed' : 'failed') : 'done';
+          if (x.mSt !== st) { if (x.status === 'todo' || x.status === x.mSt) x.status = st; x.mSt = st; ch = true; }
+        }
+      }
+      if (ch) cu.quiz.sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));
+    }
+    return ch;
+  }
+  // File di Moodle: si scaricano con la chiave (mai messa nell'indirizzo) e si aprono o condividono.
+  function mFileRows(id, since) {
+    const m = mdata(id); if (!m || !m.files.length) return '';
+    const secs = new Map();
+    m.files.forEach((f, k) => { if (!secs.has(f.section)) secs.set(f.section, []); secs.get(f.section).push([f, k]); });
+    const mid = midOf(id);
+    return [...secs].map(([s, fs], i) => {
+      const nNew = fs.filter(([f]) => after(f.firstSeen, since)).length;
+      return `<details class="fgroup" id="mg-${id}-${i}"><summary>🎓 ${esc(s)} <span class="muted">(${fs.length})</span>${nNew ? ` <span class="tag new">🆕 ${nNew}</span>` : ''}</summary>
+        ${fs.map(([f, k]) => f.ext ? fileRow(f, since) : `<a class="row link file" href="${esc(f.cm)}" data-action="mfile" data-id="${id}" data-m="${mid}" data-k="${k}"><span class="ico">${/\.pdf$/i.test(f.name) ? '📄' : /\.mp4$/i.test(f.name) ? '🎬' : '📎'}</span>
+          <span class="grow"><span class="lbl">${esc(f.title)}</span><span class="sub">Moodle${f.size ? ' · ' + (f.size > 1e6 ? fmt(f.size / 1e6) + ' MB' : Math.ceil(f.size / 1e3) + ' kB') : ''}</span></span>
+          ${after(f.firstSeen, since) ? `<span class="tag new">${t('f.new')}</span>` : ''}<span class="chev">›</span></a>`).join('')}</details>`;
+    }).join('');
+  }
+  function sheet(html) {
+    let d = document.getElementById('sheet');
+    if (!d) { d = document.createElement('div'); d.id = 'sheet'; d.className = 'sheet'; document.body.appendChild(d); }
+    d.innerHTML = `<div class="sheet-box">${html}<button class="btn ghost" data-action="sheet-close">${t('m.close')}</button></div>`;
+    d.hidden = false;
+  }
+  async function openMFile(mid, k) {
+    const f = H.MD.c && H.MD.c[mid] && H.MD.c[mid].files[k]; if (!f || !mOn()) return;
+    sheet(`<p><b>${esc(f.title)}</b></p><p class="muted">⏳ ${t('m.loading')}</p>`);
+    try {
+      const r = await fetch(f.url, { method: 'POST', body: new URLSearchParams({ token: MT.token }) });
+      const ct = r.headers.get('content-type') || '';
+      if (!r.ok || ct.includes('application/json')) throw new Error('dl');
+      const blob = await r.blob();
+      if (H.MBLOB) URL.revokeObjectURL(H.MBLOB.url);
+      const file = new File([blob], f.name || 'file', { type: blob.type || ct });
+      H.MBLOB = { file, url: URL.createObjectURL(file) };
+      const share = navigator.canShare && navigator.canShare({ files: [file] });
+      const open = !(isStandalone() && (isIPhone || isIPad)) || !share;
+      sheet(`<p><b>${esc(f.title)}</b></p>
+        ${open ? `<a class="btn primary" href="${H.MBLOB.url}" target="_blank" rel="noopener">📄 ${t('m.open')}</a>` : ''}
+        ${share ? `<button class="btn ${open ? '' : 'primary'}" data-action="mshare">📤 ${t('m.share')}</button>` : ''}
+        <a class="btn ghost" href="${esc(f.cm)}" target="_blank" rel="noopener">🎓 ${t('m.inMoodle')}</a>`);
+    } catch (e) {
+      sheet(`<p><b>${esc(f.title)}</b></p><p class="warn small">${t('m.dlErr')}</p><a class="btn" href="${esc(f.cm)}" target="_blank" rel="noopener">🎓 ${t('m.inMoodle')}</a>`);
+    }
+  }
+  async function moodleConnect(token) {
+    MT = { token: token.trim() };
+    try {
+      const si = await mws('core_webservice_get_site_info');
+      MT.userid = si.userid; MT.name = si.fullname; saveMT(); H.MERR = '';
+      await moodleSync(true);
+    } catch (e) { MT = null; saveMT(); H.MERR = e.code === 'invalidtoken' ? 'invalidtoken' : 'net'; keep(render); }
+  }
+  function moodleCard() {
+    const st = H.MD.synced ? parseD(H.MD.synced) : null;
+    if (!mOn() || MT.bad) return `<section class="card" id="moodle"><h3>🎓 Moodle</h3>
+      ${MT && MT.bad ? `<p class="warn small">${t('m.bad')}</p>` : ''}${H.MERR === 'invalidtoken' ? `<p class="warn small">${t('m.invalid')}</p>` : H.MERR === 'net' ? `<p class="warn small">${t('m.net')}</p>` : ''}
+      <p class="small">${t('m.intro')}</p>
+      <ol class="small"><li>${t('m.s1')}</li><li>${t('m.s2')}</li><li>${t('m.s3')}</li></ol>
+      ${linkRow(t('m.keys'), MOODLE + '/user/managetoken.php', 'moodle-app2.let.ethz.ch', '🔑')}
+      <form id="moodleform" class="stack" onsubmit="return false">
+        <input name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('m.ph')}" required>
+        <button class="btn primary" data-action="moodle-connect">${t('m.connect')}</button></form>
+      <p class="muted small">🔒 ${t('m.safe')}</p></section>`;
+    return `<section class="card" id="moodle"><h3>🎓 Moodle</h3>
+      <p>✅ ${t('m.on', { n: esc(MT.name || '') })}</p>
+      <p class="muted small">${msyncing ? '⏳ ' + t('m.syncing') : st ? t('m.synced', { when: fmtDate(st, true) }) : ''}${H.MERR === 'net' ? '<br>⚠️ ' + t('m.net') : ''}</p>
+      <button class="btn" data-action="moodle-sync" ${msyncing ? 'disabled' : ''}>🔄 ${t('m.sync')}</button>
+      <button class="btn ghost danger small" data-action="moodle-off">${t('m.off')}</button>
+      <p class="muted small">🔒 ${t('m.safe')}</p></section>`;
   }
 
   /* ---------- Layout ---------- */
@@ -421,6 +634,9 @@
     const isDmath = c.number && c.number.startsWith('401');
     const files = (cat) => (ix ? ix.files.filter((f) => f.cat === cat) : []);
     const noSiteFiles = !ix || !ix.files.length;
+    const md = mdata(id), mid = midOf(id), mlink = c.moodle || (mid ? `${MOODLE}/course/view.php?id=${mid}` : '');
+    const mHas = md && md.files.length, nowS = Date.now() / 1000;
+    const massigns = md ? md.assigns.filter((a) => a.due > nowS - 21 * 864e2).sort((a, b) => a.due - b.due) : [];
 
     // Serie
     const seriesBody = `
@@ -430,7 +646,7 @@
       ${genForm(id, 'series')}
       ${cu.series.length > 1 ? `<button class="btn ghost danger small" data-action="item-clear" data-id="${id}" data-list="series">${t('series.clear')}</button>` : ''}
       ${fileGroup(id, 'series', files('series'), since)}${fileGroup(id, 'solutions', files('solutions'), since)}
-      ${linkRow(t('c.seriesSite'), c.site || c.moodle, '', '🌐')}`;
+      ${linkRow(t('c.seriesSite'), c.site || mlink, '', '🌐')}`;
 
     // Bonus
     const p = preset(id), bc = bonusCalc(id), r = bc.r, siteTexts = siteBonusTexts(ix);
@@ -440,6 +656,7 @@
       ${cu.quiz.length ? `<p class="muted small">${t('quiz.hint')}</p>` + itemRows(id, 'quiz') : `<p class="muted small">${t('quiz.empty')}</p>`}
       ${!cu.quiz.length && p && p.quiz ? `<button class="btn" data-action="quiz-create" data-id="${id}">${t('quiz.create', { n: p.quiz })}</button>` : ''}
       <button class="btn small" data-action="item-add" data-id="${id}" data-list="quiz">+ ${t('quiz.add')}</button>
+      ${md && md.quizzes.length ? `<label class="check small"><input type="checkbox" ${cu.autoQuiz === false ? '' : 'checked'} data-change="auto-quiz" data-id="${id}"> ${t('m.autoQuiz')}</label>` : ''}
       ${genForm(id, 'quiz')}
       ${cu.quiz.length > 1 ? `<button class="btn ghost danger small" data-action="item-clear" data-id="${id}" data-list="quiz">${t('series.clear')}</button>` : ''}`;
     const result = r.type === 'unknown' ? '' : `
@@ -475,14 +692,20 @@
         ${linkRow(c.vvzId ? t('c.vvz') : t('c.vvzSearch'), vvzUrl(c), 'vvz.ethz.ch', 'ℹ️')}</section>
       <section class="card"><h3>${t('c.material')}</h3>
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
-        ${linkRow(t('c.moodle'), c.moodle, 'moodle', '🎓')}${mine('material')}
+        ${linkRow(t('c.moodle'), mlink, 'moodle', '🎓')}${mine('material')}
         ${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
-        ${noSiteFiles && H.LOADED ? `<p class="muted small">${t(c.moodle ? 'f.moodle' : 'f.none')}</p>${c.moodle ? '' : linkRow('Moodle', 'https://moodle-app2.let.ethz.ch/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
+        ${mOn() ? mFileRows(id, since) : ''}
+        ${noSiteFiles && H.LOADED && !mHas ? `<p class="muted small">${t(mOn() ? (md ? 'm.noFiles' : 'm.notFound') : mlink ? 'f.moodle' : 'f.none')}</p>${!mOn() && mlink ? `<a class="small" href="#/settings#moodle">🔑 ${t('m.hint')}</a>` : ''}${mlink ? '' : linkRow('Moodle', MOODLE + '/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
+        ${mOn() && H.MD.courses ? `<details id="msel-${id}"><summary class="small">🎓 ${t('m.which')}</summary><select data-change="moodle-course" data-id="${id}">
+          <option value="">${t('m.auto')}${(H.MD.match || {})[id] ? ': ' + esc((H.MD.courses.find((x) => x.id === H.MD.match[id]) || {}).name || '') : ''}</option><option value="none" ${cu.moodleId === 'none' ? 'selected' : ''}>${t('m.none')}</option>
+          ${H.MD.courses.map((x) => `<option value="${x.id}" ${String(cu.moodleId) === String(x.id) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></details>` : ''}
         ${!H.LOADED && location.protocol.startsWith('http') ? `<p class="muted small">${t('f.loading')}</p>` : ''}${indexNote(ix)}</section>
       <section class="card" id="series"><h3>${t('series.title')}</h3>${seriesBody}</section>
       <section class="card"><h3>${t('c.submit')}</h3>
         ${linkRow(t('c.samup'), c.submit || (isDmath ? 'https://sam-up.math.ethz.ch' : ''), 'sam-up.math.ethz.ch', '📤')}
-        ${linkRow(t('c.moodleSubmit'), c.moodle, '', '📤')}${mine('submit')}</section>
+        ${linkRow(t('c.moodleSubmit'), mlink, '', '📤')}${mine('submit')}
+        ${massigns.map((a) => { const d = new Date(a.due * 1000); return `<a class="row" href="${MOODLE}/mod/assign/view.php?id=${+a.cm}" target="_blank" rel="noopener"><span class="ico">📤</span><span class="grow"><span class="lbl">${esc(a.name)}</span>
+          <span class="sub">${fmtDate(d, true)}${d >= new Date() ? ' · <b>' + relDay(d) + '</b>' : ''}</span></span>${a.status === 'submitted' ? `<span class="tag st-submitted">${t('m.submitted')}</span>` : d < new Date() ? '' : `<span class="tag st-todo">${t('m.todo')}</span>`}</a>`; }).join('')}</section>
       <section class="card" id="bonus"><h3>${t('c.bonus')}</h3>
         <label class="check"><input type="checkbox" ${b.none ? 'checked' : ''} data-change="bonus" data-id="${id}" data-f="none"> ${t('c.bonusNone')}</label>
         ${bonusBody}</section>
@@ -705,7 +928,7 @@
   /* Calendario .ics con promemoria (VALARM). */
   function icsItems() {
     return deadlines({ admin: S.showAdmin, holidays: S.showHolidays }).map((x) => Object.assign(x, {
-      uid: x.s ? `mh-${x.course}-${x.s.id}-${x.s.due}@mathehub` : x.type === 'exam' ? `mh-exam-${x.course}-${ymd(x.date)}T${pad(x.date.getHours())}${pad(x.date.getMinutes())}@mathehub` : `mh-adm-${x.a.id}@mathehub` }));
+      uid: x.s ? `mh-${x.course}-${x.s.id}-${x.s.due}@mathehub` : x.m ? `mh-m-${x.m.cm}-${x.date.getTime()}@mathehub` : x.type === 'exam' ? `mh-exam-${x.course}-${ymd(x.date)}T${pad(x.date.getHours())}${pad(x.date.getMinutes())}@mathehub` : `mh-adm-${x.a.id}@mathehub` }));
   }
   function icsText(items) {
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mathe Hub//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -723,9 +946,9 @@
         L.push('DTSTART;TZID=Europe/Zurich:' + loc(x.date), 'DTEND;TZID=Europe/Zurich:' + loc(new Date(x.date.getTime() + mins * 60000)),
           'SUMMARY:' + e('🎯 ' + x.title), ...(x.room ? ['LOCATION:' + e(x.room)] : []), ...alarm('exam', S.remExam, x.title),
           ...(S.remExam !== 'none' && S.remExam !== '1d' ? alarm('exam', '1d', x.title) : []));
-      } else if (x.s) {
+      } else if (x.s || x.m) {
         L.push('DTSTART;TZID=Europe/Zurich:' + loc(x.date), 'DTEND;TZID=Europe/Zurich:' + loc(new Date(x.date.getTime() + 15 * 60000)),
-          'SUMMARY:' + e('📝 ' + x.title), ...alarm('series', S.remSeries, x.title));
+          'SUMMARY:' + e(({ quiz: '🧩 ', mquiz: '🧩 ', massign: '📤 ' }[x.type] || '📝 ') + x.title), ...alarm('series', S.remSeries, x.title));
       } else {
         const end = new Date(parseD(x.a.end || x.a.date).getTime() + 864e5);
         L.push('DTSTART;VALUE=DATE:' + x.a.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + ymd(end).replace(/-/g, ''),
@@ -785,6 +1008,7 @@
       <section class="card"><h3>${t('set.backup')}</h3><p class="muted small">${t('set.backupText')}</p>
         <button class="btn" data-action="export">⬆︎ ${t('set.export')}</button>
         <label class="btn ghost file">⬇︎ ${t('set.import')}<input type="file" accept="application/json,.json" data-change="import"></label></section>
+      ${moodleCard()}
       <button class="btn ghost danger" data-action="reset">${t('set.reset')}</button>
       <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more', back: '#/more' });
   }
@@ -828,7 +1052,7 @@
         S.customCourses[cid] = { id: cid, title: d.title.trim(), number: d.number.trim() || (k ? k.number : ''), site: safeUrl(d.site.trim()), ects: k && k.ects ? k.ects : undefined };
         pick.add(cid); save(); render(); break;
       }
-      case 'pick-finish': finishPick(); location.hash = el.dataset.next; loadIndex(); break;
+      case 'pick-finish': finishPick(); location.hash = el.dataset.next; loadIndex(); moodleSync(true); break;
       case 'course-remove': S.active = S.active.filter((x) => x !== id); save(); location.hash = '#/courses'; break;
       case 'link-add': {
         const d = formData('linkform');
@@ -880,7 +1104,13 @@
       case 'sip-del': S.sip = S.sip.filter((c) => c.id !== id); save(); render(); break;
       case 'new-sem': S.active = []; pick = null; save(); location.hash = '#/pick'; break;
       case 'export': exportBackup(); break;
-      case 'reset': if (confirm(t('set.resetConfirm'))) { localStorage.removeItem(KEY); S = defaults(); H.lang = S.lang; location.hash = '#/welcome/1'; render(); } break;
+      case 'reset': if (confirm(t('set.resetConfirm'))) { localStorage.removeItem(KEY); MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); S = defaults(); H.lang = S.lang; location.hash = '#/welcome/1'; render(); } break;
+      case 'mfile': openMFile(el.dataset.m, +el.dataset.k); break;
+      case 'mshare': if (H.MBLOB) navigator.share({ files: [H.MBLOB.file] }).catch(() => {}); break;
+      case 'sheet-close': { const d = document.getElementById('sheet'); if (d) d.hidden = true; break; }
+      case 'moodle-connect': { const d = formData('moodleform'); if (!(d.token || '').trim()) return; el.disabled = true; el.textContent = '⏳'; moodleConnect(d.token); break; }
+      case 'moodle-sync': moodleSync(true); break;
+      case 'moodle-off': if (confirm(t('m.offConfirm'))) { MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); H.MERR = ''; render(); } break;
       case 'dismiss-install': S.installDismissed = true; save(); render(); break;
     }
   });
@@ -897,6 +1127,8 @@
       case 'brule': { const r = bonusRule(id), b = custom(id).bonus;
         b.rule = { source: r.source, type: r.type, rate: r.rate, cap: r.cap, need: r.need, value: r.value, pct: r.pct, [f]: el.value }; break; }
       case 'exam': { const cu = custom(id); cu.exam = Object.assign(cu.exam || {}, { [f]: el.value }); break; }
+      case 'moodle-course': custom(id).moodleId = el.value; save(); moodleSync(true); return;
+      case 'auto-quiz': custom(id).autoQuiz = el.checked; if (el.checked) applyMoodle(id); break;
       case 'auto-series': custom(id).autoSeries = el.checked; if (el.checked) syncSeries(id); break;
       case 'rem-exam': S.remExam = el.value; break;
       case 'auto-lectures': S.autoLectures = el.checked; break;
@@ -956,8 +1188,8 @@
   }
   window.addEventListener('hashchange', () => { visitFromHash(); render(); const a = location.hash.split('#')[2]; const el = a && document.getElementById(a); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); });
   if (S.active.map(syncSeries).some(Boolean)) save(); visitFromHash(); render();
-  loadIndex();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadIndex(); });
+  loadIndex(); moodleSync();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadIndex(); moodleSync(); } });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
