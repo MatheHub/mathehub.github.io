@@ -9,6 +9,7 @@
 # Usa solo la libreria standard di Ruby. Gira ogni poche ore con GitHub Actions.
 
 require_relative 'common'
+require_relative 'groups'
 
 NOW = Time.now.utc.iso8601
 FILE_EXT = /\.(pdf|zip|ipynb|py|m|jl|r|tex|txt|djvu|ps|mp4|csv)(\?|#|\z)/i
@@ -254,6 +255,12 @@ cfg['pages'].each do |page|
       code, html, final = c2, h2, f2 if c2 == 200 # se la cartella chiede il login, resta la pagina d'ingresso
     end
     links, blocks, rows, submits = parse_page(html, final || page)
+    # Gruppi di esercitazione: dalla pagina stessa o dalla sua pagina «Übungsgruppen» / «Exercise classes».
+    gs = groups_from(html, final || page)
+    if gs.empty? && (out[:groups] || []).empty?
+      group_pages(html, final || page).each { |u| cd, h2, f2 = http(u); gs += groups_from(h2, f2 || u) if cd == 200 }
+    end
+    (out[:groups] ||= []).concat(gs)
     bonus.concat(blocks.select { |b| b =~ /bonus/i && b.length.between?(40, 1500) })
 
     rows.each do |r|
@@ -316,6 +323,7 @@ cfg['pages'].each do |page|
   out[:bonusText] = bonus.uniq.first(3).map { |b| b[0, 800] }
   out[:files].each { |f| f[:firstSeen] = seen[f[:url]] || NOW }
   out[:exam] = cfg['exam']
+  out[:groups] = (out[:groups] || []).uniq { |g| [g[:day], g[:from], g[:room], g[:ta]] }.first(60)
   out[:bonusGuess] = bonus_guess(out[:bonusText] + [cfg.dig('exam', 'extra')].compact)
   out
 rescue StandardError => e

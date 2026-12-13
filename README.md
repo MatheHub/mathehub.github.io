@@ -64,3 +64,10 @@ Le chiavi si creano una sola volta con `node keys.mjs | npx wrangler secret put 
   Chi è gestore lo decide la variabile `ADMIN_UIDS` in `server/wrangler.toml` (uid dell'account, separati da virgola):
   dopo averla cambiata, `npx wrangler deploy`. Con «Notificami i nuovi messaggi» arriva una notifica per ogni messaggio.
 - Il piano gratuito di Cloudflare KV ha 1000 scritture al giorno: basta per qualche decina di utenti.
+
+## Übungsstunde, filtri, tour guidato (0.9)
+
+- **La mia Übungsstunde**: nella Panoramica di ogni corso si sceglie il gruppo di esercitazione. L'indicizzatore (`indexer/groups.rb`) legge le tabelle dei gruppi dai siti dei corsi (giorno, ora, aula, TA); se il sito non le pubblica si inserisce tutto a mano. Il gruppo compare nell'orario e, con il link del TA, i suoi file vanno in cima a «Materiale».
+- **Pagina del corso a schede**: Panoramica, Serie, Materiale, Link. Ogni corso ha un colore (scelta nella Panoramica) e una sigla.
+- **Filtro delle serie e dei quiz** per stato (tutte, da consegnare, da fare, svolte, consegnate, corrette).
+- **Tour guidato** (`js/tour.js`): proposto una volta dopo il primo avvio e avviabile dalla Guida. La Guida ha quattro mini-video fatti di schermate vere dell'app (`media/tour/`, con dati di esempio).

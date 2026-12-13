@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.8.2';
+  const VERSION = '0.9.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -109,7 +109,7 @@
     const tag = x.s ? `<span class="tag st-${x.s.status}">${t((x.type === 'quiz' ? 'qst.' : 'st.') + x.s.status)}</span>` : '';
     const inner = `<span class="ico">${icon}</span><span class="grow"><span class="lbl">${esc(x.title)}</span>
       <span class="sub">${when}${x.room ? ' · ' + esc(x.room) : ''}${rel ? ' · <b>' + rel + '</b>' : ''}</span></span>${tag}`;
-    return x.course ? `<a class="row ${x.type === 'exam' ? 'imp' : ''}" href="#/course/${x.course}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
+    return x.course ? `<a class="row cc ${x.type === 'exam' ? 'imp' : ''}" style="--cc:${ccol(x.course)}" href="#/course/${x.course}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
   }
 
   function linkRow(label, url, sub, icon) {
@@ -304,13 +304,73 @@
     return t('b.d.unknown');
   }
 
+  /* ---------- Colore e sigla di ogni corso ---------- */
+  const CCOL = ['#215caf', '#c0392b', '#1f7a4d', '#7d4fb8', '#c26a00', '#00838f', '#b03a76', '#5d6d1e'];
+  const ccol = (id) => (S.ccol && S.ccol[id]) || CCOL[Math.max(0, S.active.indexOf(id)) % CCOL.length];
+  // Sigla: iniziali delle parole, i numeri romani diventano cifre (Algebra I → A1, Analysis III → A3, Theoretische Informatik → TI).
+  const ROMAN = { I: '1', II: '2', III: '3', IV: '4', V: '5' };
+  const mono = (title) => {
+    const w = String(title).replace(/\(.*?\)/g, '').split(/[\s:–-]+/).filter(Boolean);
+    const words = w.filter((x) => !ROMAN[x] && /[A-Za-zÄÖÜäöü]/.test(x) && !/^(and|und|of|the|for|für|in|der|die|des|of)$/i.test(x));
+    const num = (w.find((x) => ROMAN[x]) && ROMAN[w.find((x) => ROMAN[x])]) || '';
+    if (!words.length) return '?';
+    if (words.length === 1) return (words[0][0].toUpperCase() + (num || words[0][1] || '')).slice(0, 2);
+    return (words[0][0] + words[1][0]).toUpperCase() + (num && words.length === 2 ? '' : '');
+  };
+  const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return ''; } };
+
+  /* ---------- Übungsstunde: il gruppo di esercitazione scelto ---------- */
+  const gLabel = (g) => `${t('day.' + g.day)} ${g.from}–${g.to}${g.room ? ' · ' + g.room : ''}${g.ta ? ' · ' + g.ta : ''}`;
+  // File del proprio TA: quelli che stanno nella stessa cartella Polybox o pagina del link del gruppo.
+  function taFiles(id, list) {
+    const g = custom(id).group; if (!g || !g.link) return [];
+    const tok = (g.link.match(/polybox\.ethz\.ch\/index\.php\/s\/([A-Za-z0-9]+)/) || [])[1];
+    const dir = g.link.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+    return list.filter((f) => f.url && (tok ? f.url.includes('/s/' + tok) : f.url.startsWith(dir) && f.url !== g.link));
+  }
+  function groupCard(id) {
+    const cu = custom(id), g = cu.group, ix = idx(id), list = (ix && ix.groups) || [];
+    if (g && !(H.GEDIT && H.GEDIT[id])) {
+      return `<section class="card" id="group"><h3>${t('g.title')}</h3>
+        <p class="gnow"><b>${t('day.' + g.day)} ${esc(g.from)}–${esc(g.to)}</b>${g.room ? ` · ${esc(g.room)}` : ''}</p>
+        ${g.ta ? `<p class="muted small">${t('g.ta')}: ${esc(g.ta)}</p>` : ''}
+        ${g.link ? linkRow(t('g.taPage'), g.link, hostOf(g.link), '👥') : ''}
+        <button class="btn small" data-action="group-edit" data-id="${id}">${t('g.change')}</button></section>`;
+    }
+    const v = g || {};
+    return `<section class="card" id="group"><h3>${t('g.title')}</h3><p class="muted small">${t('g.intro')}</p>
+      ${list.length ? `<label class="field">${t('g.pick')}<select data-change="group-pick" data-id="${id}"><option value="">${t('g.choose')}</option>
+        ${list.map((x, i) => `<option value="${i}">${esc(gLabel(x))}</option>`).join('')}</select></label>` : `<p class="muted small">${t('g.noList')}</p>`}
+      <details id="gman-${id}" ${list.length ? '' : 'open'}><summary>${t('g.manual')}</summary>
+        <form id="groupform" class="stack" onsubmit="return false">
+          <div class="two2"><label class="field">${t('tt.day')}<select name="day">${DAYS.map((d) => `<option value="${d}" ${v.day === d ? 'selected' : ''}>${t('day.' + d)}</option>`).join('')}</select></label>
+            <label class="field">${t('tt.room')}<input name="room" placeholder="HG G 3" value="${esc(v.room || '')}"></label></div>
+          <div class="two2"><label class="field">${t('tt.start')}<input type="time" name="from" step="900" value="${esc(v.from || '16:15')}" required></label>
+            <label class="field">${t('tt.end')}<input type="time" name="to" step="900" value="${esc(v.to || '18:00')}" required></label></div>
+          <label class="field">${t('g.ta')}<input name="ta" value="${esc(v.ta || '')}" placeholder="${t('g.taPh')}"></label>
+          <label class="field">${t('g.link')}<input name="link" type="url" inputmode="url" value="${esc(v.link || '')}" placeholder="https://polybox.ethz.ch/…"></label>
+          <button class="btn" data-action="group-save" data-id="${id}">${t('common.save')}</button></form></details>
+      ${g ? `<div class="btnrow"><button class="btn small" data-action="group-cancel" data-id="${id}">${t('common.cancel')}</button>
+        <button class="btn small danger" data-action="group-del" data-id="${id}">${t('g.remove')}</button></div>` : ''}</section>`;
+  }
+
+  /* ---------- Filtro delle serie e dei quiz ---------- */
+  function filterBar(id, list) {
+    const arr = custom(id)[list]; if (arr.length < 3) return '';
+    const sts = list === 'quiz' ? QST : ST, cur = (S.sf || {})[id + '/' + list] || 'all', pre = list === 'quiz' ? 'qst.' : 'st.';
+    const n = (k) => k === 'all' ? arr.length : k === 'open' ? arr.filter((x) => x.status === 'todo' || x.status === 'done').length : arr.filter((x) => x.status === k).length;
+    return `<div class="chips" role="group" aria-label="${t('sf.label')}">${['all', 'open', ...sts].map((k) => `<button class="fchip ${cur === k ? 'on' : ''}" data-action="sfilter" data-id="${id}" data-list="${list}" data-s="${k}">${k === 'all' ? t('sf.all') : k === 'open' ? t('sf.open') : t(pre + k)}<span>${n(k)}</span></button>`).join('')}</div>`;
+  }
+  const fOk = (id, list, x) => { const k = (S.sf || {})[id + '/' + list] || 'all'; return k === 'all' || (k === 'open' ? x.status === 'todo' || x.status === 'done' : x.status === k); };
+
   /* Righe della checklist (serie o quiz). */
   const slink = (f, label) => !f ? '' : typeof f === 'object'
     ? `<a href="${esc(f.cm)}" data-action="mfile" data-m="${f.mid}" data-k="${f.k}">${label}</a>`
     : `<a href="${esc(safeUrl(f))}" target="_blank" rel="noopener">${label}</a>`;
   function itemRows(id, list) {
     const arr = custom(id)[list], pre = list === 'quiz' ? 'qst.' : 'st.', ix = idx(id);
-    return arr.map((x, i) => {
+    const rows = arr.map((x, i) => {
+      if (!fOk(id, list, x)) return '';
       const src = list === 'series' && x.src ? seriesList(id).find((s) => s.n === x.src) : null;
       const d = `data-id="${id}" data-i="${i}" data-list="${list}"`;
       return `<div class="srow">
@@ -323,6 +383,7 @@
         ${src && (src.file || src.sol) ? `<span class="sfiles">${slink(src.file, '📄 ' + t('f.text'))}${slink(src.sol, '✅ ' + t('f.sol'))}</span>` : ''}
       </div>`;
     }).join('');
+    return filterBar(id, list) + (rows || `<p class="muted small">${t('sf.none')}</p>`);
   }
   function genForm(id, list) {
     return `<details class="gen" id="gen-${id}-${list}"><summary>⚡ ${t(list === 'quiz' ? 'quiz.gen' : 'series.gen')}</summary>
@@ -1002,16 +1063,16 @@
     if (st === 200) { H.ME = d; AC.admin = d.admin; AC.name = d.name; saveAC(); if (location.hash.startsWith('#/settings')) keep(render); }
   }
   function accountCard() {
-    if (!canPasskey()) return `<section class="card"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.unsupported')}</p></section>`;
+    if (!canPasskey()) return `<section class="card" id="account"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.unsupported')}</p></section>`;
     if (!AC) prefetchLogin();
-    if (!AC) return `<section class="card"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.text')}</p>
+    if (!AC) return `<section class="card" id="account"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.text')}</p>
       <label class="field">${t('acc.name')}<input id="accname" maxlength="40" autocomplete="nickname" placeholder="${t('acc.namePh')}"></label>
       <button class="btn primary" data-action="acc-create">${t('acc.create')}</button>
       <button class="btn" data-action="acc-login">${t('acc.login')}</button>
       <p class="muted small">${t('acc.privacy')}</p></section>`;
     if (!H.ME) loadMe();
     const creds = (H.ME && H.ME.creds) || [];
-    return `<section class="card"><h3>${t('acc.title')}</h3>
+    return `<section class="card" id="account"><h3>${t('acc.title')}</h3>
       <p>${t('acc.as', { n: esc(AC.name) })}</p>
       <p class="muted small">${H.syncing ? t('acc.syncing') : AC.dirty ? t('acc.pending') : AC.last ? t('acc.synced', { when: fmtDate(new Date(AC.last), true) }) : ''}</p>
       <button class="btn small" data-action="acc-sync">${t('acc.syncNow')}</button>
@@ -1108,9 +1169,9 @@
     document.title = title + ' · ' + t('app.name');
     const tab = opts.tab;
     document.getElementById('app').innerHTML = `
-      <header class="top">${opts.back ? `<a class="back" href="${opts.back}">‹ ${t('common.back')}</a>` : '<span></span>'}
-        <h1>${esc(title)}</h1><span></span></header>
-      <main id="main" class="${opts.wide ? 'wide' : ''}">${body}</main>
+      <header class="top" ${opts.cc ? `style="--cc:${opts.cc}"` : ''}>${opts.back ? `<a class="back" href="${opts.back}">‹ ${t('common.back')}</a>` : '<span></span>'}
+        <h1>${opts.mono ? `<span class="mono">${esc(opts.mono)}</span>` : ''}${esc(title)}</h1><span></span></header>
+      <main id="main" class="${opts.wide ? 'wide' : ''}" ${opts.cc ? `style="--cc:${opts.cc}"` : ''}>${body}</main>
       ${opts.noTabs ? '' : `<nav class="tabs">${TABS.map(([id, ic]) =>
         `<a href="#/${id}" class="${tab === id ? 'on' : ''}"><span>${ic}</span>${t('nav.' + id)}</a>`).join('')}</nav>`}`;
   }
@@ -1188,11 +1249,12 @@
     const banner = (!isStandalone() && !S.installDismissed && (isIPhone || isIPad || isAndroid)) ?
       `<div class="card banner"><span>📲 ${t('install.banner')}</span><a href="#/guide">${t('install.how')}</a><button class="x" data-action="dismiss-install" aria-label="close">×</button></div>` : '';
     layout(t('courses.title'), `${banner}
-      <p class="muted">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</p>
+      <div class="hello"><b class="cap">${new Date().toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="muted small">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</span></div>
       ${['sat', 'sun'].includes(dayKey) ? '' : `<section class="card"><h3>${t('courses.today')} · ${t('day.' + dayKey)}</h3>
         ${today.length ? today.map(slotRow).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
       ${next.length ? `<section class="card"><div class="rowhead"><h3>${t('dl.next')}</h3><a class="small" href="#/deadlines">${t('dl.all')} ›</a></div>${next.map(dlRow).join('')}</section>` : ''}
-      ${list.length ? `<div class="cards">${list.map((c) => `<a class="card course" href="#/course/${c.id}">
+      ${list.length ? `<div class="cards">${list.map((c) => `<a class="card course" style="--cc:${ccol(c.id)}" href="#/course/${c.id}">
+          <span class="mono">${esc(mono(c.title))}</span>
           <span class="ctitle">${esc(c.title)}</span>
           <span class="meta">${c.number ? esc(c.number) + ' · ' : ''}${c.ects ? c.ects + ' ' + t('common.ects') : ''}${c.block ? ' · ' + t('c.block', { n: c.block }) : ''}</span>
           ${c.lecturers ? `<span class="meta">${esc(c.lecturers)}</span>` : ''}${newFileCount(c.id) ? `<span class="tag new">${t('f.newFiles', { n: newFileCount(c.id) })}</span>` : ''}</a>`).join('')}</div>`
@@ -1266,17 +1328,29 @@
     const ex = cu.exam || {}, ixe = ix && ix.exam;
     const kinds = ['polyDoc', 'polyTA', 'exams', 'material', 'submit', 'other'];
     // Prossima scadenza del corso (serie non ancora consegnate)
+    // Schede: Panoramica, Serie, Materiale, Link. Un link con #series, #bonus o #exam apre la scheda giusta.
+    const anchor = location.hash.split('#')[2] || '';
+    const tab = { series: 'ser', bonus: 'ser', exam: 'ov', group: 'ov' }[anchor] || (H.CTAB && H.CTAB[id]) || 'ov';
+    const openN = cu.series.filter((x) => (x.status === 'todo' || x.status === 'done') && parseD(x.due) > new Date()).length, newN = newFileCount(id);
+    const tabs = `<div class="seg" role="tablist">${[['ov', 'c.tab.ov', 0], ['ser', 'c.tab.ser', openN], ['mat', 'c.tab.mat', newN], ['lnk', 'c.tab.lnk', 0]].map(([k, l, n]) =>
+      `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-action="ctab" data-id="${id}" data-tab="${k}">${t(l)}${n ? `<span class="badge">${n}</span>` : ''}</button>`).join('')}</div>`;
+    const mineTA = taFiles(id, files('ta').concat(files('notes'), files('other'), files('series'), files('solutions')));
+    const mineSet = new Set(mineTA.map((f) => f.url));
+    const g = cu.group;
     const nx = cu.series.map((x) => ({ x, d: parseD(x.due) })).filter((o) => o.d && o.d > new Date() && (o.x.status === 'todo' || o.x.status === 'done')).sort((p, q) => p.d - q.d)[0];
-    layout(c.title, `
-      ${nx ? `<div class="nextdue"><span>${t('c.nextDue')}</span><b>${esc(nx.x.name)} · ${fmtDate(nx.d, true)}</b></div>` : ''}
-      <section class="card"><h3>${t('c.info')}</h3>
+    const page = `
+      ${nx ? `<div class="nextdue" data-pane="ov"><span>${t('c.nextDue')}</span><b>${esc(nx.x.name)} · ${fmtDate(nx.d, true)}</b></div>` : ''}
+      ${groupCard(id).replace('<section class="card"', '<section data-pane="ov" class="card"')}
+      <section class="card" data-pane="ov"><h3>${t('c.info')}</h3>
         <dl class="kv">${c.number ? `<dt>${t('c.number')}</dt><dd>${esc(c.number)}</dd>` : ''}
           ${c.ects ? `<dt>${t('common.ects')}</dt><dd>${c.ects}</dd>` : ''}
           ${c.lecturers ? `<dt>${t('c.lecturers')}</dt><dd>${esc(c.lecturers)}</dd>` : ''}
           ${c.block ? `<dt></dt><dd>${t('c.block', { n: c.block })}</dd>` : ''}
           ${days ? `<dt>${t('c.schedule')}</dt><dd>${days}</dd>` : ''}</dl>
-        ${linkRow(c.vvzId ? t('c.vvz') : t('c.vvzSearch'), vvzUrl(c), 'vvz.ethz.ch', 'ℹ️')}</section>
-      <section class="card"><h3>${t('c.material')}</h3>
+        ${linkRow(c.vvzId ? t('c.vvz') : t('c.vvzSearch'), vvzUrl(c), 'vvz.ethz.ch', 'ℹ️')}
+        <div class="swatches" aria-label="${t('c.color')}"><span class="muted small">${t('c.color')}</span>${CCOL.map((x) => `<button class="sw ${ccol(id) === x ? 'on' : ''}" style="background:${x}" data-action="ccol" data-id="${id}" data-c="${x}" aria-label="${x}"></button>`).join('')}</div></section>
+      ${mineTA.length ? `<section class="card" data-pane="mat"><h3>${t('g.taFiles', { n: esc(g.ta || 'TA') })}</h3>${mineTA.map((f) => fileRow(f, since)).join('')}</section>` : ''}
+      <section class="card" data-pane="mat"><h3>${t('c.material')}</h3>
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
         ${linkRow(t('c.moodle'), mlink, 'moodle', '🎓')}${mine('material')}
         ${bulkBox(id)}${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
@@ -1285,28 +1359,28 @@
           <option value="">${t('m.auto')}${(H.MD.match || {})[id] ? ': ' + esc((H.MD.courses.find((x) => x.id === H.MD.match[id]) || {}).name || '') : ''}</option><option value="none" ${cu.moodleId === 'none' ? 'selected' : ''}>${t('m.none')}</option>
           ${H.MD.courses.map((x) => `<option value="${x.id}" ${String(cu.moodleId) === String(x.id) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></details>` : ''}
         ${!H.LOADED && location.protocol.startsWith('http') ? `<p class="muted small">${t('f.loading')}</p>` : ''}${indexNote(ix)}</section>
-      <section class="card" id="series"><h3>${t('series.title')}</h3>${seriesBody}</section>
-      <section class="card"><h3>${t('c.submit')}</h3>
+      <section class="card" data-pane="ser" id="series"><h3>${t('series.title')}</h3>${seriesBody}</section>
+      <section class="card" data-pane="ser"><h3>${t('c.submit')}</h3>
         ${linkRow(t('c.samup'), c.submit || (isDmath ? 'https://sam-up.math.ethz.ch' : ''), 'sam-up.math.ethz.ch', '📤')}
         ${linkRow(t('c.moodleSubmit'), mlink, '', '📤')}${mine('submit')}
         ${massigns.map((a) => { const d = new Date(a.due * 1000); return `<a class="row" href="${MOODLE}/mod/assign/view.php?id=${+a.cm}" target="_blank" rel="noopener"><span class="ico">📤</span><span class="grow"><span class="lbl">${esc(a.name)}</span>
           <span class="sub">${fmtDate(d, true)}${d >= new Date() ? ' · <b>' + relDay(d) + '</b>' : ''}</span></span>${a.status === 'submitted' ? `<span class="tag st-submitted">${t('m.submitted')}</span>` : d < new Date() ? '' : `<span class="tag st-todo">${t('m.todo')}</span>`}</a>`; }).join('')}</section>
-      <section class="card" id="bonus"><h3>${t('c.bonus')}</h3>
+      <section class="card" data-pane="ser" id="bonus"><h3>${t('c.bonus')}</h3>
         <label class="check"><input type="checkbox" ${b.none ? 'checked' : ''} data-change="bonus" data-id="${id}" data-f="none"> ${t('c.bonusNone')}</label>
         ${bonusBody}</section>
-      <section class="card"><h3>${t('c.polybox')}</h3>${fileGroup(id, 'ta', files('ta'), since)}${mine('polyDoc')}${mine('polyTA')}
+      <section class="card" data-pane="mat"><h3>${t('c.polybox')}</h3>${fileGroup(id, 'ta', files('ta').filter((f) => !mineSet.has(f.url)), since)}${mine('polyDoc')}${mine('polyTA')}
         ${files('ta').length || cu.links.some((l) => l.kind.startsWith('poly')) ? '' : `<p class="muted small">${t('c.polyboxHint')}</p>`}</section>
-      <section class="card" id="exam"><h3>🎯 ${t('ex.title')}</h3>
+      <section class="card" data-pane="ov" id="exam"><h3>🎯 ${t('ex.title')}</h3>
         ${ixe && ixe.mode ? `<p class="muted small">VVZ: ${esc(ixe.mode)}</p>` : ''}
         <div class="two2"><label class="field">${t('ex.date')}<input type="datetime-local" value="${esc(ex.date || '')}" data-change="exam" data-id="${id}" data-f="date"></label>
         <label class="field">${t('ex.room')}<input value="${esc(ex.room || '')}" data-change="exam" data-id="${id}" data-f="room" placeholder="HG …"></label></div>
         <p class="muted small">${t('ex.hint')}</p>
         ${linkRow(t('ex.mystudies'), 'https://www.lehrbetrieb.ethz.ch/myStudies/', 'myStudies', '🗓️')}</section>
-      <section class="card"><h3>${t('c.exams')}</h3>${fileGroup(id, 'exams', files('exams'), since, true)}${mine('exams')}
+      <section class="card" data-pane="mat"><h3>${t('c.exams')}</h3>${fileGroup(id, 'exams', files('exams'), since, true)}${mine('exams')}
         ${linkRow(t('c.vmpExams'), 'https://vmp.ethz.ch', 'vmp.ethz.ch', '🗂️')}
         ${files('exams').length || cu.links.some((l) => l.kind === 'exams') ? '' : `<p class="muted small">${t('c.examsHint')}</p>`}</section>
-      <section class="card"><h3>${t('c.video')}</h3>${linkRow(t('c.videoLink'), videoUrl(c) || 'https://video.ethz.ch/lectures.html', 'video.ethz.ch', '🎬')}</section>
-      <section class="card"><h3>${t('c.myLinks')}</h3>
+      <section class="card" data-pane="lnk"><h3>${t('c.video')}</h3>${linkRow(t('c.videoLink'), videoUrl(c) || 'https://video.ethz.ch/lectures.html', 'video.ethz.ch', '🎬')}</section>
+      <section class="card" data-pane="lnk"><h3>${t('c.myLinks')}</h3>
         ${cu.links.map((l) => `<div class="row"><span class="tag">${t('kind.' + l.kind)}</span><a class="grow" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>
           <button class="x" data-action="link-del" data-id="${id}" data-l="${l.id}" aria-label="${t('common.delete')}">×</button></div>`).join('')}
         <details id="addlink-${id}"><summary>+ ${t('c.addLink')}</summary>
@@ -1315,9 +1389,11 @@
             <input name="label" placeholder="${t('c.linkLabel')}" required>
             <input name="url" type="url" inputmode="url" placeholder="${t('c.linkUrl')}" required>
             <button class="btn" data-action="link-add" data-id="${id}">${t('common.save')}</button></form></details></section>
-      <a class="btn ghost" href="#/contact/${encodeURIComponent(id)}">${t('msg.reportCourse')}</a>
-      <button class="btn ghost danger" data-action="course-remove" data-id="${id}">${t('c.removeCourse')}</button>`,
-    { back: '#/courses', tab: 'courses' });
+      <div data-pane="ov"><a class="btn ghost" href="#/contact/${encodeURIComponent(id)}">${t('msg.reportCourse')}</a>
+      <button class="btn ghost danger" data-action="course-remove" data-id="${id}">${t('c.removeCourse')}</button></div>`;
+    layout(c.title, tabs + `<div class="panes" data-tab="${tab}">${page}</div>`, { back: '#/courses', tab: 'courses', cc: ccol(id), mono: mono(c.title) });
+    document.querySelectorAll('.panes > [data-pane]').forEach((el) => { if (el.dataset.pane !== tab) el.remove(); });
+    if (!document.querySelector('.panes > *')) $main().insertAdjacentHTML('beforeend', `<p class="card muted">${t('c.tabEmpty')}</p>`);
   }
 
   /* ---------- Pianificatore crediti ---------- */
@@ -1415,15 +1491,20 @@
       const c = course(id); if (!c) continue;
       (c.schedule || []).forEach(([day, start, end, room]) => out.push({ day, start, end, room, title: c.title, course: id, kind: 'lecture', auto: true }));
     }
+    for (const id of S.active) {
+      const g = custom(id).group, c = course(id);
+      if (!g || !c || S.slots.some((x) => x.course === id && x.day === g.day && x.start === g.from)) continue;
+      out.push({ day: g.day, start: g.from, end: g.to, room: g.room, title: c.title, course: id, kind: 'exercise', auto: true, ta: g.ta });
+    }
     S.slots.forEach((s) => { const c = s.course ? course(s.course) : null; out.push(Object.assign({}, s, { title: s.title || (c ? c.title : '') })); });
     return out.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || a.start.localeCompare(b.start));
   }
   function slotRow(x, del) {
     const now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
     const live = x.day === dayKeyOf(now) && x.start <= hm && hm < x.end;
-    const inner = `<b>${esc(x.start)}–${esc(x.end)}</b><span class="grow">${esc(x.title)} <span class="muted small">· ${t('tt.kind.' + (x.kind || 'other'))}</span>${live ? ` <span class="tag live">${t('tt.now')}</span>` : ''}</span>
+    const inner = `<b>${esc(x.start)}–${esc(x.end)}</b><span class="grow">${esc(x.title)} <span class="muted small">· ${t('tt.kind.' + (x.kind || 'other'))}${x.ta ? ' · ' + esc(x.ta) : ''}</span>${live ? ` <span class="tag live">${t('tt.now')}</span>` : ''}</span>
       ${x.room ? `<span class="tag">${esc(x.room)}</span>` : ''}${del && !x.auto ? `<button class="x" data-action="slot-del" data-sid="${x.id}" aria-label="${t('common.delete')}">×</button>` : ''}`;
-    return x.course ? `<a class="lesson" href="#/course/${x.course}">${inner}</a>` : `<div class="lesson">${inner}</div>`;
+    return x.course ? `<a class="lesson cc" style="--cc:${ccol(x.course)}" href="#/course/${x.course}">${inner}</a>` : `<div class="lesson">${inner}</div>`;
   }
   function viewTimetable() {
     const slots = weekSlots(), today = dayKeyOf(new Date());
@@ -1708,6 +1789,18 @@
       case 'odel-course': if (confirm(t('o.delCourseQ'))) delFiles(Object.keys(H.OFF).filter((k) => H.OFF[k].c === id)).then(() => render()); break;
       case 'odel-all': if (confirm(t('o.delAllQ'))) delFiles(Object.keys(H.OFF)).then(() => render()); break;
       case 'sopen': if (!openHit(el.dataset.key, +el.dataset.page || 0)) window.open(el.href, '_blank', 'noopener'); break;
+      case 'ctab': (H.CTAB = H.CTAB || {})[id] = el.dataset.tab; history.replaceState(null, '', '#/course/' + encodeURIComponent(id)); render(); window.scrollTo(0, 0); return;
+      case 'sfilter': (S.sf = S.sf || {})[id + '/' + el.dataset.list] = el.dataset.s; save(); keep(render); break;
+      case 'ccol': (S.ccol = S.ccol || {})[id] = el.dataset.c; save(); keep(render); break;
+      case 'group-edit': (H.GEDIT = H.GEDIT || {})[id] = true; render(); return;
+      case 'group-cancel': if (H.GEDIT) delete H.GEDIT[id]; render(); return;
+      case 'group-del': delete custom(id).group; if (H.GEDIT) delete H.GEDIT[id]; save(); keep(render); break;
+      case 'group-save': {
+        const d = formData('groupform');
+        if (!d.from || !d.to || d.to <= d.from) { document.querySelector('#groupform [name=to]').reportValidity(); return; }
+        custom(id).group = { day: d.day, from: d.from, to: d.to, room: d.room.trim(), ta: d.ta.trim(), link: safeUrl(d.link.trim()), manual: true };
+        if (H.GEDIT) delete H.GEDIT[id]; save(); keep(render); break;
+      }
       case 'acc-create': accCreate(); break;
       case 'acc-login': accLogin(false); break;
       case 'acc-login-welcome': accLogin(true); break;
@@ -1733,6 +1826,7 @@
     switch (a) {
       case 'lang': S.lang = H.lang = el.value; document.documentElement.lang = el.value; break;
       case 'semester': S.semesterNo = +el.value; break;
+      case 'group-pick': { const g = ((idx(id) || {}).groups || [])[+el.value]; if (!g) return; custom(id).group = Object.assign({}, g); if (H.GEDIT) delete H.GEDIT[id]; break; }
       case 'import': importBackup(el); return;
       case 'bonus': custom(id).bonus[f] = el.type === 'checkbox' ? el.checked : el.value; break;
       case 'sitem': custom(id)[el.dataset.list || 'series'][+el.dataset.i][f] = el.value; break;

@@ -3,7 +3,7 @@
   const S = window.HUB.STRINGS;
   Object.assign(S.it, {
     'acc.title': 'Account', 'acc.text': 'Con un account semestre, corsi, serie e piano sono uguali su tutti i tuoi dispositivi, senza esportare e importare.',
-    'acc.name': 'Nome (lo vedi solo tu e chi legge i tuoi messaggi)', 'acc.namePh': 'Federico', 'acc.create': 'Crea account con passkey', 'acc.login': 'Accedi con passkey',
+    'acc.name': 'Nome (lo vedi solo tu e chi legge i tuoi messaggi)', 'acc.namePh': 'Es. Giulia', 'acc.create': 'Crea account con passkey', 'acc.login': 'Accedi con passkey',
     'acc.haveAccount': 'Ho già un account: accedi', 'acc.privacy': 'Niente password né email: entri con Face ID, Touch ID o l\'impronta. La chiave Moodle resta solo su questo dispositivo.',
     'acc.unsupported': 'Questo browser non supporta le passkey: per avere i dati su più dispositivi usa il backup.',
     'acc.as': 'Connesso come <b>{n}</b>', 'acc.synced': 'Sincronizzato {when}', 'acc.pending': 'Modifiche da sincronizzare…', 'acc.syncing': 'Sincronizzo…', 'acc.syncNow': 'Sincronizza ora',
@@ -27,7 +27,7 @@
   });
   Object.assign(S.de, {
     'acc.title': 'Konto', 'acc.text': 'Mit einem Konto sind Semester, Kurse, Serien und Plan auf allen deinen Geräten gleich, ohne Export und Import.',
-    'acc.name': 'Name (siehst nur du und wer deine Nachrichten liest)', 'acc.namePh': 'Federico', 'acc.create': 'Konto mit Passkey erstellen', 'acc.login': 'Mit Passkey anmelden',
+    'acc.name': 'Name (siehst nur du und wer deine Nachrichten liest)', 'acc.namePh': 'z. B. Lena', 'acc.create': 'Konto mit Passkey erstellen', 'acc.login': 'Mit Passkey anmelden',
     'acc.haveAccount': 'Ich habe schon ein Konto: anmelden', 'acc.privacy': 'Kein Passwort, keine E-Mail: Du meldest dich mit Face ID, Touch ID oder Fingerabdruck an. Der Moodle-Schlüssel bleibt nur auf diesem Gerät.',
     'acc.unsupported': 'Dieser Browser unterstützt keine Passkeys: Für mehrere Geräte nutze das Backup.',
     'acc.as': 'Angemeldet als <b>{n}</b>', 'acc.synced': 'Synchronisiert {when}', 'acc.pending': 'Änderungen werden synchronisiert…', 'acc.syncing': 'Synchronisiere…', 'acc.syncNow': 'Jetzt synchronisieren',
@@ -51,7 +51,7 @@
   });
   Object.assign(S.en, {
     'acc.title': 'Account', 'acc.text': 'With an account your semester, courses, series and plan are the same on all your devices, without export and import.',
-    'acc.name': 'Name (only you and whoever reads your messages see it)', 'acc.namePh': 'Federico', 'acc.create': 'Create account with passkey', 'acc.login': 'Sign in with passkey',
+    'acc.name': 'Name (only you and whoever reads your messages see it)', 'acc.namePh': 'e.g. Sam', 'acc.create': 'Create account with passkey', 'acc.login': 'Sign in with passkey',
     'acc.haveAccount': 'I already have an account: sign in', 'acc.privacy': 'No password, no email: you sign in with Face ID, Touch ID or fingerprint. The Moodle key stays on this device only.',
     'acc.unsupported': 'This browser does not support passkeys: to use several devices, use the backup.',
     'acc.as': 'Signed in as <b>{n}</b>', 'acc.synced': 'Synced {when}', 'acc.pending': 'Changes waiting to sync…', 'acc.syncing': 'Syncing…', 'acc.syncNow': 'Sync now',

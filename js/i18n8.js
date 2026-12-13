@@ -1,0 +1,87 @@
+/* Testi v0.9: schede del corso, Übungsstunde, filtro delle serie, colori. */
+(function () {
+  const S = window.HUB.STRINGS;
+  Object.assign(S.it, {
+    'c.tab.ov': 'Panoramica', 'c.tab.ser': 'Serie', 'c.tab.mat': 'Materiale', 'c.tab.lnk': 'Link', 'c.tabEmpty': 'Niente qui per ora.', 'c.color': 'Colore',
+    'g.title': 'La mia Übungsstunde', 'g.intro': 'Scegli il tuo gruppo di esercitazione: compare nell\'orario con aula e ora, e il materiale del tuo TA viene messo in primo piano.',
+    'g.pick': 'Gruppi pubblicati sul sito del corso', 'g.choose': 'Scegli il tuo gruppo…', 'g.noList': 'Il sito del corso non pubblica i gruppi in modo leggibile: inserisci il tuo qui sotto.',
+    'g.manual': 'Inserisci a mano', 'g.ta': 'Assistente (TA)', 'g.taPh': 'Nome del TA', 'g.link': 'Link al materiale del TA (facoltativo)', 'g.taPage': 'Materiale del mio TA',
+    'g.change': 'Cambia gruppo', 'g.remove': 'Togli gruppo', 'g.taFiles': 'Dal tuo TA · {n}',
+    'sf.label': 'Mostra', 'sf.all': 'Tutte', 'sf.open': 'Da consegnare', 'sf.none': 'Nessuna serie con questo stato.',
+  });
+  Object.assign(S.de, {
+    'c.tab.ov': 'Übersicht', 'c.tab.ser': 'Serien', 'c.tab.mat': 'Material', 'c.tab.lnk': 'Links', 'c.tabEmpty': 'Hier ist noch nichts.', 'c.color': 'Farbe',
+    'g.title': 'Meine Übungsstunde', 'g.intro': 'Wähle deine Übungsgruppe: Sie erscheint im Stundenplan mit Raum und Zeit, und das Material deiner TA kommt nach vorne.',
+    'g.pick': 'Gruppen von der Kurswebseite', 'g.choose': 'Gruppe wählen…', 'g.noList': 'Die Kurswebseite veröffentlicht die Gruppen nicht lesbar: Trage deine unten ein.',
+    'g.manual': 'Von Hand eintragen', 'g.ta': 'Assistent:in (TA)', 'g.taPh': 'Name der TA', 'g.link': 'Link zum Material der TA (freiwillig)', 'g.taPage': 'Material meiner TA',
+    'g.change': 'Gruppe ändern', 'g.remove': 'Gruppe entfernen', 'g.taFiles': 'Von deiner TA · {n}',
+    'sf.label': 'Zeigen', 'sf.all': 'Alle', 'sf.open': 'Noch abzugeben', 'sf.none': 'Keine Serie mit diesem Status.',
+  });
+  Object.assign(S.en, {
+    'c.tab.ov': 'Overview', 'c.tab.ser': 'Series', 'c.tab.mat': 'Material', 'c.tab.lnk': 'Links', 'c.tabEmpty': 'Nothing here yet.', 'c.color': 'Colour',
+    'g.title': 'My exercise class', 'g.intro': 'Pick your exercise group: it shows in the timetable with room and time, and your TA\'s material comes first.',
+    'g.pick': 'Groups published on the course site', 'g.choose': 'Pick your group…', 'g.noList': 'The course site does not publish groups in a readable way: enter yours below.',
+    'g.manual': 'Enter by hand', 'g.ta': 'Teaching assistant (TA)', 'g.taPh': 'TA\'s name', 'g.link': 'Link to the TA\'s material (optional)', 'g.taPage': 'My TA\'s material',
+    'g.change': 'Change group', 'g.remove': 'Remove group', 'g.taFiles': 'From your TA · {n}',
+    'sf.label': 'Show', 'sf.all': 'All', 'sf.open': 'To hand in', 'sf.none': 'No series with this status.',
+  });
+})();
+
+/* Mini-video della Guida: schermate vere dell'app (dati di esempio), con il punto da toccare. */
+(function () {
+  const c = (it, de, en) => ({ it, de, en });
+  window.HUB.MV = {
+    first: { frames: [
+      { img: 'first-1.jpg', tap: [26, 35], cap: c('Scegli il tuo semestre.', 'Wähle dein Semester.', 'Pick your semester.') },
+      { img: 'first-2.jpg', tap: [50, 42], cap: c('I corsi obbligatori sono già spuntati: aggiungi le materie a scelta.', 'Die Pflichtfächer sind schon angehakt: Füge deine Wahlfächer hinzu.', 'Compulsory courses are already ticked: add your electives.') },
+      { img: 'first-3.jpg', tap: [50, 23], cap: c('Ecco i tuoi corsi, ognuno con il suo colore. Toccane uno per aprirlo.', 'Hier sind deine Kurse, jeder mit seiner Farbe. Tippe einen an, um ihn zu öffnen.', 'Here are your courses, each with its colour. Tap one to open it.') }] },
+    group: { frames: [
+      { img: 'group-1.jpg', tap: [50, 55], cap: c('Nella Panoramica del corso: scegli il gruppo dalla lista o tocca «Inserisci a mano».', 'In der Kursübersicht: Wähle die Gruppe aus der Liste oder tippe auf «Von Hand eintragen».', 'In the course overview: pick the group from the list or tap «Enter by hand».') },
+      { img: 'group-2.jpg', tap: [50, 90], cap: c('Giorno, ora, aula e TA (il link al materiale del TA è facoltativo). Poi «Salva».', 'Tag, Zeit, Raum und TA (der Link zum TA-Material ist freiwillig). Dann «Speichern».', 'Day, time, room and TA (the link to the TA\'s material is optional). Then «Save».') },
+      { img: 'group-3.jpg', cap: c('Fatto: la tua Übungsstunde è in cima alla pagina del corso.', 'Fertig: Deine Übungsstunde steht oben auf der Kursseite.', 'Done: your exercise class is at the top of the course page.') },
+      { img: 'group-4.jpg', tap: [50, 58], cap: c('E compare nell\'orario, con aula e TA.', 'Und sie erscheint im Stundenplan, mit Raum und TA.', 'And it shows in the timetable, with room and TA.') }] },
+    series: { frames: [
+      { img: 'series-1.jpg', tap: [41, 14], cap: c('Apri la scheda «Serie» del corso (il numero indica le serie aperte).', 'Öffne den Reiter «Serien» (die Zahl zeigt die offenen Serien).', 'Open the course\'s «Series» tab (the number shows open series).') },
+      { img: 'series-2.jpg', tap: [47, 36], cap: c('I filtri mostrano solo le serie che ti interessano, per esempio quelle da consegnare.', 'Die Filter zeigen nur die gewünschten Serien, zum Beispiel die noch abzugebenden.', 'The filters show only the series you want, for example those still to hand in.') },
+      { img: 'series-3.jpg', tap: [17, 63], cap: c('Tocca lo stato di una serie per farlo avanzare.', 'Tippe auf den Status einer Serie, um ihn weiterzuschalten.', 'Tap a series\' status to move it on.') },
+      { img: 'series-4.jpg', cap: c('Serie 4 è ora «Svolta». I contatori si aggiornano da soli.', 'Serie 4 ist jetzt «Gelöst». Die Zähler passen sich an.', 'Series 4 is now «Done». The counters update by themselves.') }] },
+    setup: { frames: [
+      { img: 'setup-1.jpg', tap: [50, 39], cap: c('Altro › Impostazioni: crea l\'account con una passkey, per avere tutto su ogni dispositivo.', 'Mehr › Einstellungen: Erstelle das Konto mit einem Passkey, damit alles auf jedem Gerät ist.', 'More › Settings: create the account with a passkey, to have everything on every device.') },
+      { img: 'setup-2.jpg', tap: [50, 54], cap: c('Collega Moodle: segui i quattro passi e incolla il link copiato.', 'Moodle verbinden: Folge den vier Schritten und füge den kopierten Link ein.', 'Connect Moodle: follow the four steps and paste the copied link.') },
+      { img: 'setup-3.jpg', tap: [50, 62], cap: c('Scegli quali notifiche vuoi e tocca «Attiva le notifiche».', 'Wähle die gewünschten Mitteilungen und tippe auf «Mitteilungen aktivieren».', 'Choose which notifications you want and tap «Turn on notifications».') }] },
+  };
+
+  const V = (id, title) => `<p><b>${title}</b></p><div class="mv" data-mv="${id}"></div>`;
+  const G = {
+    it: [['tour', 'Giro guidato e mini-video', `<p>Il giro guidato ti porta tra le pagine vere dell'app ed evidenzia, uno per uno, i pulsanti per configurare tutto. Dura un minuto.</p>
+      <p><button class="btn primary" data-tour-start="0">Inizia il giro guidato</button></p>
+      <p class="muted small">I mini-video qui sotto scorrono da soli; tocca un video per passare al fotogramma successivo.</p>
+      ${V('first', 'Primo avvio: semestre e corsi')}${V('group', 'La tua Übungsstunde')}${V('series', 'Serie e filtri')}${V('setup', 'Account, Moodle e notifiche')}`],
+      ['group', 'La tua Übungsstunde', `<ol><li>Apri un corso: nella scheda <b>Panoramica</b> c'è «La mia Übungsstunde».</li>
+      <li>Se il sito del corso pubblica i gruppi, scegli il tuo dalla lista. Altrimenti tocca <b>Inserisci a mano</b> e scrivi giorno, ora, aula e TA.</li>
+      <li>Facoltativo: incolla il link alla cartella Polybox o alla pagina del tuo TA. I file che stanno lì compaiono per primi nella scheda <b>Materiale</b>, sotto «Dal tuo TA».</li></ol>
+      <p>L'Übungsstunde compare nell'orario come «Esercitazione», con aula e TA. Per cambiarla tocca <b>Cambia gruppo</b>.</p>`]],
+    de: [['tour', 'Geführte Tour und Kurzvideos', `<p>Die Tour führt dich durch die echten Seiten der App und hebt nacheinander die Knöpfe hervor, mit denen du alles einrichtest. Sie dauert eine Minute.</p>
+      <p><button class="btn primary" data-tour-start="0">Tour starten</button></p>
+      <p class="muted small">Die Kurzvideos laufen von selbst; tippe auf ein Video, um zum nächsten Bild zu springen.</p>
+      ${V('first', 'Erster Start: Semester und Kurse')}${V('group', 'Deine Übungsstunde')}${V('series', 'Serien und Filter')}${V('setup', 'Konto, Moodle und Mitteilungen')}`],
+      ['group', 'Deine Übungsstunde', `<ol><li>Öffne einen Kurs: Im Reiter <b>Übersicht</b> steht «Meine Übungsstunde».</li>
+      <li>Wenn die Kurswebseite die Gruppen veröffentlicht, wähle deine aus der Liste. Sonst tippe auf <b>Von Hand eintragen</b> und gib Tag, Zeit, Raum und TA ein.</li>
+      <li>Freiwillig: Füge den Link zum Polybox-Ordner oder zur Seite deiner TA ein. Die Dateien dort erscheinen im Reiter <b>Material</b> zuerst, unter «Von deiner TA».</li></ol>
+      <p>Die Übungsstunde erscheint im Stundenplan als «Übung», mit Raum und TA. Zum Ändern tippe auf <b>Gruppe ändern</b>.</p>`]],
+    en: [['tour', 'Guided tour and short videos', `<p>The tour takes you through the app's real pages and highlights, one by one, the buttons for setting everything up. It takes a minute.</p>
+      <p><button class="btn primary" data-tour-start="0">Start the guided tour</button></p>
+      <p class="muted small">The short videos play by themselves; tap a video to jump to the next frame.</p>
+      ${V('first', 'First start: semester and courses')}${V('group', 'Your exercise class')}${V('series', 'Series and filters')}${V('setup', 'Account, Moodle and notifications')}`],
+      ['group', 'Your exercise class', `<ol><li>Open a course: the <b>Overview</b> tab has «My exercise class».</li>
+      <li>If the course site publishes the groups, pick yours from the list. Otherwise tap <b>Enter by hand</b> and type day, time, room and TA.</li>
+      <li>Optional: paste the link to your TA's Polybox folder or page. The files there come first in the <b>Material</b> tab, under «From your TA».</li></ol>
+      <p>The exercise class shows in the timetable as «Exercise class», with room and TA. To change it tap <b>Change group</b>.</p>`]],
+  };
+  for (const l in G) {
+    const s = window.HUB.GUIDE[l].sections;
+    s.splice(0, 0, G[l][0]);
+    const i = s.findIndex((q) => q[0] === 'bonus');
+    s.splice(i < 0 ? s.length - 1 : i, 0, G[l][1]);
+  }
+})();
