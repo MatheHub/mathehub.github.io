@@ -244,9 +244,9 @@ cfg['pages'].each do |page|
     end
     next
   end
-  code, html = http(page)
+  code, html, final = http(page)
     raise "HTTP #{code}" unless code == 200
-    links, blocks, rows, submits = parse_page(html, page)
+    links, blocks, rows, submits = parse_page(html, final || page)
     bonus.concat(blocks.select { |b| b =~ /bonus/i && b.length.between?(40, 1500) })
 
     rows.each do |r|

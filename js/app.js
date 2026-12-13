@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.5.1';
+  const VERSION = '0.5.2';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -195,11 +195,11 @@
   const numIn = (s) => { const m = String(s || '').match(/(\d{1,2})(?!.*\d)/); return m ? +m[1] : null; };
   // Aggiunge le serie pubblicate sul sito e ne aggiorna la scadenza (se non l'hai cambiata tu).
   function syncSeries(id) {
-    const ix = idx(id), cu = custom(id);
-    if (!ix || !ix.series || !ix.series.length || cu.autoSeries === false) return false;
+    const cu = custom(id), list = seriesList(id);
+    if (!list.length || cu.autoSeries === false) return false;
     const p = preset(id) || {};
     let changed = false;
-    for (const s of ix.series) {
+    for (const s of list) {
       const x = cu.series.find((y) => y.src === s.n) || cu.series.find((y) => !y.src && numIn(y.name) === s.n);
       if (x) {
         if (x.src !== s.n) { x.src = s.n; changed = true; }
@@ -230,6 +230,11 @@
 
   const FCATS = { series: '📝', solutions: '✅', notes: '📖', exams: '🗂️', ta: '👥', other: '📎' };
   function fileRow(f, since) {
+    if (f.moodle) {
+      return `<a class="row link file" href="${esc(f.cm)}" data-action="mfile" data-m="${f.mid}" data-k="${f.k}"><span class="ico">${/\.pdf$/i.test(f.name) ? '📄' : /\.mp4$/i.test(f.name) ? '🎬' : '📎'}</span>
+        <span class="grow"><span class="lbl">${esc(f.title)}</span><span class="sub">🎓 Moodle · ${esc(f.section)}${f.size ? ' · ' + (f.size > 1e6 ? fmt(f.size / 1e6) + ' MB' : Math.ceil(f.size / 1e3) + ' kB') : ''}</span></span>
+        ${after(f.firstSeen, since) ? `<span class="tag new">${t('f.new')}</span>` : ''}<span class="chev">›</span></a>`;
+    }
     let host = '';
     try { host = new URL(f.url).host.replace(/^www\./, ''); } catch (e) { return ''; }
     const ext = ((f.url.match(/\.([a-z0-9]{2,4})(?:[?#&]|$)/i) || [])[1] || '').toLowerCase();
@@ -298,10 +303,13 @@
   }
 
   /* Righe della checklist (serie o quiz). */
+  const slink = (f, label) => !f ? '' : typeof f === 'object'
+    ? `<a href="${esc(f.cm)}" data-action="mfile" data-m="${f.mid}" data-k="${f.k}">${label}</a>`
+    : `<a href="${esc(safeUrl(f))}" target="_blank" rel="noopener">${label}</a>`;
   function itemRows(id, list) {
     const arr = custom(id)[list], pre = list === 'quiz' ? 'qst.' : 'st.', ix = idx(id);
     return arr.map((x, i) => {
-      const src = list === 'series' && ix && x.src ? (ix.series || []).find((s) => s.n === x.src) : null;
+      const src = list === 'series' && x.src ? seriesList(id).find((s) => s.n === x.src) : null;
       const d = `data-id="${id}" data-i="${i}" data-list="${list}"`;
       return `<div class="srow">
         <button class="stbtn st-${x.status}" data-action="item-status" ${d}>${t(pre + x.status)}</button>
@@ -310,7 +318,7 @@
         <input type="datetime-local" value="${esc(x.due)}" data-change="sitem" ${d} data-f="due" aria-label="${t('series.due')}">
         <span class="pts"><input type="number" inputmode="decimal" placeholder="${t('series.points')}" value="${esc(x.got)}" data-change="sitem" ${d} data-f="got" aria-label="${t('c.bonusGot')}">/<input type="number" inputmode="decimal" placeholder="max" value="${esc(x.max)}" data-change="sitem" ${d} data-f="max" aria-label="${t('c.bonusMax')}"></span>
         ${x.mcm ? `<span class="sfiles"><a href="${MOODLE}/mod/quiz/view.php?id=${+x.mcm}" target="_blank" rel="noopener">🎓 Moodle${x.mgrade ? ' · ' + esc(x.mgrade) : ''}</a></span>` : ''}
-        ${src && (src.file || src.sol) ? `<span class="sfiles">${src.file ? `<a href="${esc(safeUrl(src.file))}" target="_blank" rel="noopener">📄 ${t('f.text')}</a>` : ''}${src.sol ? `<a href="${esc(safeUrl(src.sol))}" target="_blank" rel="noopener">✅ ${t('f.sol')}</a>` : ''}</span>` : ''}
+        ${src && (src.file || src.sol) ? `<span class="sfiles">${slink(src.file, '📄 ' + t('f.text'))}${slink(src.sol, '✅ ' + t('f.sol'))}</span>` : ''}
       </div>`;
     }).join('');
   }
@@ -361,6 +369,37 @@
     if (!cand.length) { const tt = normT(c.title); if (tt.length > 5) cand = list.filter((x) => normT(x.name).includes(tt) || normT(x.short).includes(tt)); }
     return cand.length ? Math.max(...cand.map((x) => x.id)) : null;
   }
+  const MSER = /(?:serie|series|sheet|blatt|set|übung|uebung|exercise|assignment|aufgabe|lösung|loesung|solution|sol|musterl\w*)[\s_\-.]*(?:nr\.?\s*)?0?(\d{1,2})(?!\d)/i;
+  function mcat(f) {
+    const s = `${f.title} ${f.name || ''}`.toLowerCase(), sec = String(f.section || '').toLowerCase(), ctx = `${s} ${sec}`;
+    if (/solution|lösung|loesung|musterl|\bsol\d*\b/.test(s)) return 'solutions';
+    if (/exam|prüfung|pruefung|klausur|mock/.test(ctx)) return 'exams';
+    if (/serie|sheet|problem set|\bset \d|assignment|aufgabe|blatt|exercise|übung|uebung/.test(s)) return 'series';
+    if (/lect|notes|skript|script|vorlesung|chapter|kapitel|slides|folien|summary|zusammenfassung/.test(ctx)) return 'notes';
+    if (/exercise|serie|übung|uebung|tutorial|aufgaben/.test(sec)) return 'series';
+    return 'other';
+  }
+  const mnum = (f) => { const m = `${f.title} ${f.name || ''}`.match(MSER); return m ? +m[1] : firstNum(f.title); };
+  // Tutti i file Moodle di un corso, con categoria e riferimento per scaricarli.
+  function mfiles(id) {
+    const md = mdata(id), mid = midOf(id);
+    return md ? md.files.map((f, k) => Object.assign({}, f, { cat: mcat(f), moodle: !f.ext, mid, k })) : [];
+  }
+  // Serie da Moodle: testo e soluzione con lo stesso numero, scadenza dalla consegna con quel numero.
+  function mseries(id) {
+    const md = mdata(id); if (!md) return [];
+    const by = new Map();
+    for (const f of mfiles(id)) {
+      if (f.cat !== 'series' && f.cat !== 'solutions') continue;
+      const n = mnum(f); if (!n) continue;
+      const x = by.get(n) || { n }; const key = f.cat === 'series' ? 'file' : 'sol';
+      if (!x[key]) x[key] = f;
+      by.set(n, x);
+    }
+    for (const a of md.assigns) { const n = mnum({ title: a.name }); const x = n && by.get(n); if (x && a.due) x.due = toLocal(a.due); }
+    return [...by.values()].filter((x) => x.file).sort((a, b) => a.n - b.n);
+  }
+  const seriesList = (id) => { const ix = idx(id); return ix && ix.series && ix.series.length ? ix.series : mseries(id); };
   const mdata = (id) => { const m = midOf(id); return m && H.MD.c ? H.MD.c[m] || null : null; };
   const seriesFor = (cu, name) => { const n = firstNum(name); return n ? cu.series.find((y) => (y.src || numIn(y.name)) === n) : null; };
 
@@ -413,7 +452,8 @@
       });
       await Promise.all(jobs);
       H.MD.c = out; H.MD.synced = now; saveMD();
-      if (S.active.map(applyMoodle).some(Boolean)) save();
+      const a1 = S.active.map(syncSeries).some(Boolean), a2 = S.active.map(applyMoodle).some(Boolean);
+      if (a1 || a2) save();
     } catch (e) {
       if (e.code === 'invalidtoken' || e.code === 'accessexception') { MT.bad = true; saveMT(); }
       H.MERR = e.code || 'net';
@@ -454,19 +494,6 @@
     return ch;
   }
   // File di Moodle: si scaricano con la chiave (mai messa nell'indirizzo) e si aprono o condividono.
-  function mFileRows(id, since) {
-    const m = mdata(id); if (!m || !m.files.length) return '';
-    const secs = new Map();
-    m.files.forEach((f, k) => { if (!secs.has(f.section)) secs.set(f.section, []); secs.get(f.section).push([f, k]); });
-    const mid = midOf(id);
-    return [...secs].map(([s, fs], i) => {
-      const nNew = fs.filter(([f]) => after(f.firstSeen, since)).length;
-      return `<details class="fgroup" id="mg-${id}-${i}"><summary>🎓 ${esc(s)} <span class="muted">(${fs.length})</span>${nNew ? ` <span class="tag new">🆕 ${nNew}</span>` : ''}</summary>
-        ${fs.map(([f, k]) => f.ext ? fileRow(f, since) : `<a class="row link file" href="${esc(f.cm)}" data-action="mfile" data-id="${id}" data-m="${mid}" data-k="${k}"><span class="ico">${/\.pdf$/i.test(f.name) ? '📄' : /\.mp4$/i.test(f.name) ? '🎬' : '📎'}</span>
-          <span class="grow"><span class="lbl">${esc(f.title)}</span><span class="sub">Moodle${f.size ? ' · ' + (f.size > 1e6 ? fmt(f.size / 1e6) + ' MB' : Math.ceil(f.size / 1e3) + ' kB') : ''}</span></span>
-          ${after(f.firstSeen, since) ? `<span class="tag new">${t('f.new')}</span>` : ''}<span class="chev">›</span></a>`).join('')}</details>`;
-    }).join('');
-  }
   function sheet(html) {
     let d = document.getElementById('sheet');
     if (!d) { d = document.createElement('div'); d.id = 'sheet'; d.className = 'sheet'; document.body.appendChild(d); }
@@ -639,7 +666,8 @@
     const mine = (kind) => cu.links.filter((l) => l.kind === kind).map((l) => linkRow(l.label, l.url, '', '★')).join('');
     const days = (c.schedule || []).map(([d, a, z, r]) => `${t('day.' + d)} ${a}–${z} · ${esc(r)}`).join('<br>');
     const isDmath = c.number && c.number.startsWith('401');
-    const files = (cat) => (ix ? ix.files.filter((f) => f.cat === cat) : []);
+    const mf = mOn() ? mfiles(id) : [];
+    const files = (cat) => [...(ix ? ix.files.filter((f) => f.cat === cat) : []), ...mf.filter((f) => f.cat === cat)];
     const noSiteFiles = !ix || !ix.files.length;
     const md = mdata(id), mid = midOf(id), mlink = c.moodle || (mid ? `${MOODLE}/course/view.php?id=${mid}` : '');
     const mHas = md && md.files.length, nowS = Date.now() / 1000;
@@ -647,7 +675,7 @@
 
     // Serie
     const seriesBody = `
-      ${ix && ix.series && ix.series.length ? `<label class="check small"><input type="checkbox" ${cu.autoSeries === false ? '' : 'checked'} data-change="auto-series" data-id="${id}"> ${t('series.auto')}</label>` : ''}
+      ${seriesList(id).length ? `<label class="check small"><input type="checkbox" ${cu.autoSeries === false ? '' : 'checked'} data-change="auto-series" data-id="${id}"> ${t('series.auto')}</label>` : ''}
       ${cu.series.length ? `<p class="muted small">${t('series.hint')}</p>` + itemRows(id, 'series') : `<p class="muted small">${t('series.empty')}</p>`}
       <button class="btn small" data-action="item-add" data-id="${id}" data-list="series">+ ${t('series.add')}</button>
       ${genForm(id, 'series')}
@@ -701,7 +729,6 @@
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
         ${linkRow(t('c.moodle'), mlink, 'moodle', '🎓')}${mine('material')}
         ${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
-        ${mOn() ? mFileRows(id, since) : ''}
         ${noSiteFiles && H.LOADED && !mHas ? `<p class="muted small">${t(mOn() ? (md ? 'm.noFiles' : 'm.notFound') : mlink ? 'f.moodle' : 'f.none')}</p>${!mOn() && mlink ? `<a class="small" href="#/settings#moodle">🔑 ${t('m.hint')}</a>` : ''}${mlink ? '' : linkRow('Moodle', MOODLE + '/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
         ${mOn() && H.MD.courses ? `<details id="msel-${id}"><summary class="small">🎓 ${t('m.which')}</summary><select data-change="moodle-course" data-id="${id}">
           <option value="">${t('m.auto')}${(H.MD.match || {})[id] ? ': ' + esc((H.MD.courses.find((x) => x.id === H.MD.match[id]) || {}).name || '') : ''}</option><option value="none" ${cu.moodleId === 'none' ? 'selected' : ''}>${t('m.none')}</option>

@@ -21,91 +21,91 @@
     },
     {
       "title": "Exercise sheet 1",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-1.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-1.pdf",
       "cat": "series",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Solutions 1",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-1.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-1.pdf",
       "cat": "solutions",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Exercise sheet 2",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-2.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-2.pdf",
       "cat": "series",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Solutions 2",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-2.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-2.pdf",
       "cat": "solutions",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Exercise sheet 3",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-3.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-3.pdf",
       "cat": "series",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Solutions 3",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-3.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-3.pdf",
       "cat": "solutions",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Exercise sheet 4",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-4.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-4.pdf",
       "cat": "series",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Solutions 4",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-4.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-4.pdf",
       "cat": "solutions",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Exercise sheet 5",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-5-corrected.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-5-corrected.pdf",
       "cat": "series",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Solutions 5",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-5-updated.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-5-updated.pdf",
       "cat": "solutions",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Exercise sheet 6",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-6.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-6.pdf",
       "cat": "series",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     }
   ],
   "series": [
@@ -113,49 +113,49 @@
       "n": 1,
       "label": "Exercise sheet 1",
       "due": "2026-10-05T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-1.pdf",
-      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-1.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-1.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-1.pdf"
     },
     {
       "n": 2,
       "label": "Exercise sheet 2",
       "due": "2026-10-12T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-2.pdf",
-      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-2.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-2.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-2.pdf"
     },
     {
       "n": 3,
       "label": "Exercise sheet 3",
       "due": "2026-10-26T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-3.pdf",
-      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-3.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-3.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-3.pdf"
     },
     {
       "n": 4,
       "label": "Exercise sheet 4",
       "due": "2026-11-11T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-4.pdf",
-      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-4.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-4.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-4.pdf"
     },
     {
       "n": 5,
       "label": "Exercise sheet 5",
       "due": "2026-11-25T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-5-corrected.pdf",
-      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/solutions-5-updated.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-5-corrected.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/solutions-5-updated.pdf"
     },
     {
       "n": 6,
       "label": "Exercise sheet 6",
       "due": "2026-12-09T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/exercise-6.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3111-72L/ex/exercise-6.pdf"
     }
   ],
   "bonusText": [
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T14:15:01Z",
   "exam": {
     "mode": "written 150 minutes",
     "type": "session examination",

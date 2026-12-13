@@ -5,19 +5,19 @@
   "files": [
     {
       "title": "preliminary exercise set (PDF)",
-      "url": "https://people.inf.ethz.ch/teaching/E00.pdf",
+      "url": "https://raghuramanravi.github.io/teaching/E00.pdf",
       "cat": "series",
       "section": "Prerequisites",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "AAscript_old",
-      "url": "https://people.inf.ethz.ch/teaching/AAscript_old.pdf",
+      "url": "https://raghuramanravi.github.io/teaching/AAscript_old.pdf",
       "cat": "notes",
       "section": "Lecture Notes",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "Approximation Algorithms",
@@ -75,7 +75,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T14:15:01Z",
   "exam": {
     "mode": "oral 25 minutes",
     "type": "session examination",

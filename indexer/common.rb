@@ -22,7 +22,7 @@ def http(url, method: 'GET', headers: {}, auth: nil, limit: 5)
     if res.is_a?(Net::HTTPRedirection) && limit.positive?
       return http(URI.join(url, res['location']).to_s, method: method, headers: headers, auth: auth, limit: limit - 1)
     end
-    [res.code.to_i, (res.body || '').dup.force_encoding('UTF-8').scrub('?')]
+    [res.code.to_i, (res.body || '').dup.force_encoding('UTF-8').scrub('?'), url]
   end
 end
 
