@@ -52,3 +52,15 @@ cd server && npm install && npx wrangler login && npx wrangler deploy
 ```
 Le chiavi si creano una sola volta con `node keys.mjs | npx wrangler secret put VAPID_PRIVATE`
 (poi la chiave pubblica di `vapid-public.txt` va in `wrangler.toml` e in `js/data.js`): cambiarle obbliga tutti a riattivare le notifiche.
+
+## Account, sincronizzazione e messaggi (0.8)
+- **Account con passkey** (`server/account.js`): nessuna password né email. Il server verifica le passkey
+  (WebAuthn, ES256/RS256) da solo; le sfide sono firmate con il segreto `AUTH_SECRET` (`wrangler secret put AUTH_SECRET`).
+  Nel KV: `user:`, `cred:`, `ses:` (sessioni, scadono da sole), `data:` (copia dei dati dell'app con numero di revisione).
+  La chiave Moodle non viene mai sincronizzata.
+- **Sincronizzazione**: l'app invia le modifiche 6 s dopo l'ultima (subito se va in secondo piano) dicendo su quale
+  revisione si basano; se un altro dispositivo ha scritto nel frattempo vince la modifica più recente.
+- **Messaggi**: «Scrivi a Mathe Hub» (anche senza account) → `msg:` nel KV. Il gestore li legge in «Messaggi ricevuti».
+  Chi è gestore lo decide la variabile `ADMIN_UIDS` in `server/wrangler.toml` (uid dell'account, separati da virgola):
+  dopo averla cambiata, `npx wrangler deploy`. Con «Notificami i nuovi messaggi» arriva una notifica per ogni messaggio.
+- Il piano gratuito di Cloudflare KV ha 1000 scritture al giorno: basta per qualche decina di utenti.

@@ -4,18 +4,19 @@
      leggendo i file pubblici che GitHub Actions aggiorna in data/courses/.
    Non riceve né salva chiavi Moodle, voti o il backup: solo ciò che serve per le notifiche. */
 import { sendPush } from './webpush.js';
+import { handleAccount } from './account.js';
 
 const PUSH_HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 const TXT = {
-  it: { files: (n) => (n === 1 ? '1 file nuovo' : `${n} file nuovi`), test: 'Notifiche attive ✅', testBody: 'Da ora Mathe Hub ti avvisa qui.' },
-  de: { files: (n) => (n === 1 ? '1 neue Datei' : `${n} neue Dateien`), test: 'Mitteilungen aktiv ✅', testBody: 'Ab jetzt meldet sich Mathe Hub hier.' },
-  en: { files: (n) => (n === 1 ? '1 new file' : `${n} new files`), test: 'Notifications on ✅', testBody: 'From now on Mathe Hub will notify you here.' },
+  it: { files: (n) => (n === 1 ? '1 file nuovo' : `${n} file nuovi`), test: 'Notifiche attive', testBody: 'Da ora Mathe Hub ti avvisa qui.' },
+  de: { files: (n) => (n === 1 ? '1 neue Datei' : `${n} neue Dateien`), test: 'Mitteilungen aktiv', testBody: 'Ab jetzt meldet sich Mathe Hub hier.' },
+  en: { files: (n) => (n === 1 ? '1 new file' : `${n} new files`), test: 'Notifications on', testBody: 'From now on Mathe Hub will notify you here.' },
 };
 
 const cors = (env) => ({
   'Access-Control-Allow-Origin': env.APP_ORIGIN,
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Max-Age': '86400',
 });
 const json = (env, data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...cors(env) } });
@@ -78,6 +79,10 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
     if (req.method === 'GET' && url.pathname === '/') return json(env, { app: 'mathe-hub-push', key: env.VAPID_PUBLIC });
     if (req.method === 'GET' && url.pathname === '/f') return proxyFile(req, env, url);
+    if (/^\/(auth|me|sync|msg|admin)(\/|$)/.test(url.pathname)) {
+      if (req.headers.get('Origin') !== env.APP_ORIGIN) return json(env, { error: 'origin' }, 403);
+      return handleAccount(req, env, url, (d, st) => json(env, d, st));
+    }
     if (req.method !== 'POST') return json(env, { error: 'method' }, 405);
     if (req.headers.get('Origin') !== env.APP_ORIGIN) return json(env, { error: 'origin' }, 403);
     let b;
@@ -89,6 +94,7 @@ export default {
       const key = await subKey(rec.sub.endpoint);
       const old = await env.SUBS.get(key, 'json');
       if (old && old.lastTest) rec.lastTest = old.lastTest;
+      if (old && old.admin) rec.admin = old.admin;
       await env.SUBS.put(key, JSON.stringify(rec));
       return json(env, { ok: true, reminders: rec.rem.length });
     }
@@ -155,7 +161,7 @@ async function tick(env) {
       const fresh = newBy[`${r.semkez}/${c.n}`];
       if (!fresh) continue;
       const names = fresh.slice(0, 3).map((f) => f.title).join(' · ') + (fresh.length > 3 ? ' …' : '');
-      msgs.push({ m: { title: `📚 ${c.t}: ${TXT[r.lang].files(fresh.length)}`, body: names, url: `#/course/${c.id}`, tag: `files-${c.n}` }, u: 'normal' });
+      msgs.push({ m: { title: `${c.t}: ${TXT[r.lang].files(fresh.length)}`, body: names, url: `#/course/${c.id}`, tag: `files-${c.n}` }, u: 'normal' });
     }
     for (const { m, u } of msgs) {
       const status = await sendPush(r.sub, m, env, u).catch(() => 0);

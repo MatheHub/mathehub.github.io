@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.7.0';
+  const VERSION = '0.8.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -29,7 +29,7 @@
       if (c.bonus) delete c.bonus.items;
     }
   }
-  function save() { localStorage.setItem(KEY, JSON.stringify(S)); if (H.pushLater) H.pushLater(); }
+  function save() { localStorage.setItem(KEY, JSON.stringify(S)); if (H.pushLater) H.pushLater(); if (H.syncLater) H.syncLater(); }
   H.lang = S.lang;
 
   /* ---------- Utilità ---------- */
@@ -873,6 +873,223 @@
   }
 
 
+  /* ---------- Account con passkey e sincronizzazione ---------- */
+  const AKEY = 'mathehub.account';
+  let AC; try { AC = JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) { AC = null; }
+  const saveAC = () => (AC ? localStorage.setItem(AKEY, JSON.stringify(AC)) : localStorage.removeItem(AKEY));
+  const canPasskey = () => !!(window.PublicKeyCredential && navigator.credentials && H.PUSH_URL);
+  const B64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const UB64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+  async function api(path, body, opts = {}) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (AC && AC.token) headers.Authorization = 'Bearer ' + AC.token;
+    const r = await fetch(H.PUSH_URL + path, { method: body ? 'POST' : 'GET', headers, body: body ? JSON.stringify(body) : undefined, keepalive: !!opts.keep });
+    let d = {}; try { d = await r.json(); } catch (e) { /* risposta vuota */ }
+    if (r.status === 401 && AC && !path.startsWith('/msg')) { AC = null; saveAC(); } // sessione scaduta o account eliminato
+    return [r.status, d];
+  }
+  const deviceLabel = () => (isIPhone ? 'iPhone' : isIPad ? 'iPad' : isAndroid ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Browser');
+  // I dati che seguono l'account: tutto lo stato dell'app tranne ciò che vale solo per questo dispositivo.
+  const syncData = () => { const d = Object.assign({}, S); delete d.installDismissed; return d; };
+  function applyRemote(d) {
+    S = Object.assign(defaults(), d.data, { installDismissed: S.installDismissed });
+    migrate(); localStorage.setItem(KEY, JSON.stringify(S)); H.lang = S.lang;
+    Object.assign(AC, { rev: d.rev, dirty: false, last: Date.now() }); saveAC();
+    if (!document.activeElement || !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) keep(render);
+    loadIndex();
+  }
+  function syncLater() {
+    if (!AC) return;
+    AC.dirty = true; AC.mt = Date.now(); saveAC();
+    clearTimeout(H.syncT); H.syncT = setTimeout(syncNow, 6000);
+  }
+  H.syncLater = syncLater;
+  // Prima scrive le modifiche di qui (dicendo su quale versione si basano), altrimenti legge quelle nuove.
+  // Se due dispositivi hanno cambiato qualcosa, vince la modifica più recente.
+  async function syncNow(opts = {}) {
+    if (!AC || !AC.token || H.syncing) return;
+    H.syncing = true;
+    try {
+      for (let i = 0; i < 3; i++) {
+        if (AC.dirty) {
+          const [st, d] = await api('/sync', { data: syncData(), base: AC.rev || 0 }, opts);
+          if (st === 200) { Object.assign(AC, { rev: d.rev, dirty: false, last: Date.now() }); saveAC(); break; }
+          if (st !== 409) break;
+          if ((d.at || 0) > (AC.mt || 0)) { applyRemote(d); break; }
+          AC.rev = d.rev; saveAC();
+        } else {
+          const [st, d] = await api('/sync');
+          if (st !== 200) break;
+          if (!d.data) { AC.dirty = true; AC.mt = Date.now(); continue; } // account nuovo: carica i dati di questo dispositivo
+          if (d.rev > (AC.rev || 0)) applyRemote(d); else { AC.last = Date.now(); saveAC(); }
+          break;
+        }
+      }
+    } catch (e) { /* senza rete: riprova al prossimo avvio */ }
+    H.syncing = false;
+    if (location.hash.startsWith('#/settings')) keep(render);
+  }
+  function startSession(r) {
+    AC = { token: r.token, uid: r.uid, name: r.name, admin: !!r.admin, rev: 0, dirty: false };
+    saveAC();
+  }
+  async function passkeyCreate(name) {
+    const [st, o] = await api('/auth/reg/start', { name });
+    if (st !== 200) throw new Error(st === 429 ? 'wait' : 'net');
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge: UB64(o.challenge), rp: o.rp, user: { id: UB64(o.user.id), name: o.user.name, displayName: o.user.displayName },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'preferred' },
+      attestation: 'none', timeout: 120000, excludeCredentials: (o.exclude || []).map((id) => ({ type: 'public-key', id: UB64(id) })) } });
+    const [st2, r] = await api('/auth/reg/finish', { id: cred.id, clientDataJSON: B64(cred.response.clientDataJSON), attestationObject: B64(cred.response.attestationObject), label: deviceLabel() });
+    if (st2 !== 200) throw new Error('server');
+    return r;
+  }
+  async function passkeyLogin() {
+    const [st, o] = await api('/auth/login/start', {});
+    if (st !== 200) throw new Error(st === 429 ? 'wait' : 'net');
+    const a = await navigator.credentials.get({ publicKey: { challenge: UB64(o.challenge), rpId: o.rpId, userVerification: 'preferred', timeout: 120000 } });
+    const [st2, r] = await api('/auth/login/finish', { id: a.id, clientDataJSON: B64(a.response.clientDataJSON), authenticatorData: B64(a.response.authenticatorData), signature: B64(a.response.signature) });
+    if (st2 !== 200) throw new Error(st2 === 404 ? 'unknown' : 'server');
+    return r;
+  }
+  const passErr = (e) => alert(t(e && e.name === 'NotAllowedError' ? 'acc.cancelled' : e && e.message === 'unknown' ? 'acc.unknown' : e && e.message === 'wait' ? 'acc.wait' : 'acc.err'));
+  async function accCreate() {
+    const name = (document.getElementById('accname') || {}).value || '';
+    if (!name.trim()) { document.getElementById('accname').focus(); return; }
+    try { startSession(await passkeyCreate(name.trim())); AC.dirty = true; AC.mt = Date.now(); saveAC(); await syncNow(); alert(t('acc.created')); }
+    catch (e) { passErr(e); }
+    keep(render);
+  }
+  // Accesso: se l'account ha già dei dati e anche questo dispositivo, si sceglie quali tenere.
+  async function accLogin(fromWelcome) {
+    try {
+      startSession(await passkeyLogin());
+      const [st, d] = await api('/sync');
+      if (st === 200 && d.data) {
+        const local = S.onboarded && S.active.length && !fromWelcome;
+        if (!local || confirm(t('acc.useRemote'))) applyRemote(d);
+        else { AC.rev = d.rev; AC.dirty = true; AC.mt = Date.now(); saveAC(); await syncNow(); }
+      } else { AC.dirty = true; AC.mt = Date.now(); saveAC(); await syncNow(); }
+      if (fromWelcome) location.hash = S.onboarded ? '#/courses' : '#/welcome/2';
+    } catch (e) { passErr(e); }
+    keep(render);
+  }
+  async function accAddPasskey() { try { await passkeyCreate(''); alert(t('acc.added')); H.ME = null; } catch (e) { passErr(e); } keep(render); }
+  async function accLogout() { if (!confirm(t('acc.logoutQ'))) return; await syncNow(); await api('/me/logout', {}).catch(() => {}); AC = null; saveAC(); keep(render); }
+  async function accDelete() {
+    if (!confirm(t('acc.deleteQ'))) return;
+    const [st] = await api('/me/delete', {}).catch(() => [0]);
+    if (st !== 200) { alert(t('acc.err')); return; }
+    AC = null; saveAC(); alert(t('acc.deleted')); keep(render);
+  }
+  async function loadMe() {
+    if (!AC || H.MELOAD) return;
+    H.MELOAD = true;
+    const [st, d] = await api('/me').catch(() => [0, {}]);
+    H.MELOAD = false;
+    if (st === 200) { H.ME = d; AC.admin = d.admin; AC.name = d.name; saveAC(); if (location.hash.startsWith('#/settings')) keep(render); }
+  }
+  function accountCard() {
+    if (!canPasskey()) return `<section class="card"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.unsupported')}</p></section>`;
+    if (!AC) return `<section class="card"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.text')}</p>
+      <label class="field">${t('acc.name')}<input id="accname" maxlength="40" autocomplete="nickname" placeholder="${t('acc.namePh')}"></label>
+      <button class="btn primary" data-action="acc-create">${t('acc.create')}</button>
+      <button class="btn" data-action="acc-login">${t('acc.login')}</button>
+      <p class="muted small">${t('acc.privacy')}</p></section>`;
+    if (!H.ME) loadMe();
+    const creds = (H.ME && H.ME.creds) || [];
+    return `<section class="card"><h3>${t('acc.title')}</h3>
+      <p>${t('acc.as', { n: esc(AC.name) })}</p>
+      <p class="muted small">${H.syncing ? t('acc.syncing') : AC.dirty ? t('acc.pending') : AC.last ? t('acc.synced', { when: fmtDate(new Date(AC.last), true) }) : ''}</p>
+      <button class="btn small" data-action="acc-sync">${t('acc.syncNow')}</button>
+      ${creds.length ? `<h4>${t('acc.passkeys')}</h4>${creds.map((c) => `<div class="row"><span class="ico">🔑</span><span class="grow"><span class="lbl">${esc(c.label || t('acc.passkey'))}</span>
+        <span class="sub">${fmtDate(new Date(c.created))}</span></span>${creds.length > 1 ? `<button class="x" data-action="acc-pkdel" data-id="${esc(c.id)}" aria-label="${t('common.delete')}">×</button>` : ''}</div>`).join('')}` : ''}
+      <button class="btn" data-action="acc-addkey">${t('acc.addKey')}</button>
+      <p class="muted small">${t('acc.addKeyHint')}</p>
+      ${AC.admin ? `<a class="btn" href="#/inbox">${t('msg.inbox')}</a>` : ''}
+      <button class="btn ghost" data-action="acc-logout">${t('acc.logout')}</button>
+      <button class="btn ghost danger" data-action="acc-delete">${t('acc.delete')}</button></section>`;
+  }
+
+  /* ---------- Messaggi al gestore dell'app ---------- */
+  const thread = () => { if (!S.msgThread) { S.msgThread = B64(crypto.getRandomValues(new Uint8Array(16))); save(); } return S.msgThread; };
+  async function loadMsgs(force) {
+    if (!S.msgThread || !H.PUSH_URL) return;
+    if (!force && H.MSGS && Date.now() - H.MSGAT < 30 * 60e3) return;
+    const [st, d] = await api('/msg?thread=' + encodeURIComponent(S.msgThread)).catch(() => [0, {}]);
+    if (st === 200) { H.MSGS = d.msgs; H.MSGAT = Date.now(); if (/^#\/(contact|more)/.test(location.hash)) keep(render); }
+  }
+  const unreadReplies = () => (H.MSGS || []).reduce((n, m) => n + m.replies.filter((r) => r.at > (S.msgSeen || 0)).length, 0);
+  const KINDS = ['bug', 'course', 'question', 'idea'];
+  function viewContact(cid) {
+    if (!H.MSGS && S.msgThread) loadMsgs(true);
+    const mine = H.MSGS || [];
+    const last = mine.reduce((m, x) => Math.max(m, ...x.replies.map((r) => r.at)), 0);
+    if (last > (S.msgSeen || 0)) { S.msgSeen = last; localStorage.setItem(KEY, JSON.stringify(S)); }
+    const courses = S.active.map(course).filter(Boolean);
+    layout(t('msg.title'), `<section class="card"><p class="muted small">${t('msg.intro')}</p>
+      <form id="msgform" class="stack" onsubmit="return false">
+        <label class="field">${t('msg.kind')}<select name="kind">${KINDS.map((k) => `<option value="${k}" ${(cid ? 'course' : 'question') === k ? 'selected' : ''}>${t('msg.k.' + k)}</option>`).join('')}</select></label>
+        <label class="field">${t('msg.course')}<select name="courseId"><option value="">${t('msg.noCourse')}</option>${courses.map((c) => `<option value="${esc(c.id)}" ${c.id === cid ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select></label>
+        <label class="field">${t('msg.text')}<textarea name="text" rows="5" maxlength="4000" placeholder="${t('msg.textPh')}" required></textarea></label>
+        <label class="field">${t('msg.contact')}<input name="contact" maxlength="120" placeholder="${t('msg.contactPh')}"></label>
+        <button class="btn primary" data-action="msg-send">${t('msg.send')}</button></form></section>
+      ${mine.length ? `<section class="card"><h3>${t('msg.mine')}</h3>${mine.slice().reverse().map((m) => `<div class="msg">
+        <p class="muted small">${fmtDate(new Date(m.at), true)} · ${t('msg.k.' + m.kind)}${m.course ? ' · ' + esc(m.course) : ''}</p>
+        <p class="pre">${esc(m.text)}</p>
+        ${m.replies.map((r) => `<blockquote><span class="muted small">${t('msg.reply')} · ${fmtDate(new Date(r.at), true)}</span><br>${esc(r.text)}</blockquote>`).join('')
+          || `<p class="muted small">${t(m.done ? 'msg.doneNoReply' : 'msg.waiting')}</p>`}</div>`).join('')}</section>` : ''}`,
+      { tab: 'more', back: cid ? '#/course/' + encodeURIComponent(cid) : '#/more' });
+  }
+  async function sendMsg(btn) {
+    const d = formData('msgform');
+    if (!(d.text || '').trim()) { document.querySelector('#msgform textarea').reportValidity(); return; }
+    const c = d.courseId && course(d.courseId);
+    const sub = await pushSub().catch(() => null);
+    btn.disabled = true;
+    const [st] = await api('/msg', { thread: thread(), kind: d.kind, courseId: d.courseId || '', course: c ? c.title + (c.number ? ' (' + c.number + ')' : '') : '',
+      text: d.text, contact: d.contact, lang: H.lang, ver: VERSION, endpoint: sub ? sub.endpoint : '' }).catch(() => [0]);
+    btn.disabled = false;
+    if (st !== 200) { alert(t(st === 429 ? 'msg.wait' : 'msg.err')); return; }
+    alert(t('msg.sent')); await loadMsgs(true); keep(render);
+  }
+
+  /* Posta in arrivo: solo per il gestore dell'app. */
+  async function viewInbox() {
+    layout(t('msg.inbox'), `<p class="muted">${t('m.loading')}</p>`, { tab: 'more', back: '#/more' });
+    const [st, d] = await api('/admin/msgs', {}).catch(() => [0, {}]);
+    if (location.hash !== '#/inbox') return;
+    if (st !== 200) { $main().innerHTML = `<p class="card muted">${t(st === 403 || st === 401 ? 'msg.notAdmin' : 'msg.err')}</p>`; return; }
+    const open = d.msgs.filter((m) => !m.done).length;
+    $main().innerHTML = `<section class="card"><p>${t('msg.open', { n: open, all: d.msgs.length })}</p>
+        <button class="btn small" data-action="msg-pushme">${t('msg.pushMe')}</button></section>
+      ${d.msgs.map((m) => `<section class="card ${m.done ? 'is-done' : ''}">
+        <p class="muted small">${fmtDate(new Date(m.at), true)} · ${t('msg.k.' + m.kind)}${m.course ? ' · <b>' + esc(m.course) + '</b>' : ''}</p>
+        <p class="pre">${esc(m.text)}</p>
+        <p class="muted small">${[m.name && esc(m.name), m.contact && esc(m.contact), m.lang, m.ver && 'v' + esc(m.ver), m.sub ? t('msg.hasPush') : ''].filter(Boolean).join(' · ')}</p>
+        ${m.replies.map((r) => `<blockquote>${esc(r.text)}</blockquote>`).join('')}
+        <textarea id="rep-${esc(m.id)}" rows="2" placeholder="${t('msg.replyPh')}"></textarea>
+        <div class="btnrow"><button class="btn small" data-action="msg-reply" data-id="${esc(m.id)}">${t('msg.replyBtn')}</button>
+          <button class="btn small" data-action="msg-done" data-id="${esc(m.id)}" data-done="${m.done ? '' : '1'}">${t(m.done ? 'msg.reopen' : 'msg.markDone')}</button>
+          <button class="btn small danger" data-action="msg-del" data-id="${esc(m.id)}">${t('common.delete')}</button></div></section>`).join('')}`;
+  }
+  async function inboxAct(a, id, el) {
+    if (a === 'msg-reply') {
+      const text = (document.getElementById('rep-' + id) || {}).value || '';
+      if (!text.trim()) return;
+      await api('/admin/reply', { id, text });
+    } else if (a === 'msg-done') await api('/admin/done', { id, done: !!el.dataset.done });
+    else if (a === 'msg-del') { if (!confirm(t('msg.delQ'))) return; await api('/admin/delete', { id }); }
+    else if (a === 'msg-pushme') {
+      const sub = await pushSub().catch(() => null);
+      if (!sub) { alert(t('msg.pushFirst')); location.hash = '#/settings'; return; }
+      const [st] = await api('/admin/pushme', { endpoint: sub.endpoint });
+      alert(t(st === 200 ? 'msg.pushOk' : 'msg.err')); return;
+    }
+    viewInbox();
+  }
+
   /* ---------- Layout ---------- */
   const TABS = [['courses', '📚'], ['timetable', '🗓️'], ['deadlines', '⏰'], ['planner', '🎓'], ['more', '☰']];
   function layout(title, body, opts = {}) {
@@ -902,6 +1119,7 @@
         <div class="card hero"><div class="logo">∑</div><p>${t('ob.welcome.text')}</p></div>
         <label class="field">${t('ob.lang')}${langSelect()}</label>
         <a class="btn primary" href="#/welcome/2">${t('common.next')}</a>
+        ${canPasskey() ? `<button class="btn" data-action="acc-login-welcome">${t('acc.haveAccount')}</button>` : ''}
         <label class="btn ghost file">${t('ob.import')}<input type="file" accept="application/json,.json" data-change="import"></label>`, { noTabs: true });
     } else if (step === 2) {
       layout(t('ob.sem.title'), `${steps(2)}<p class="muted">${t('ob.sem.text')}</p>
@@ -1035,7 +1253,10 @@
     // Esame
     const ex = cu.exam || {}, ixe = ix && ix.exam;
     const kinds = ['polyDoc', 'polyTA', 'exams', 'material', 'submit', 'other'];
+    // Prossima scadenza del corso (serie non ancora consegnate)
+    const nx = cu.series.map((x) => ({ x, d: parseD(x.due) })).filter((o) => o.d && o.d > new Date() && (o.x.status === 'todo' || o.x.status === 'done')).sort((p, q) => p.d - q.d)[0];
     layout(c.title, `
+      ${nx ? `<div class="nextdue"><span>${t('c.nextDue')}</span><b>${esc(nx.x.name)} · ${fmtDate(nx.d, true)}</b></div>` : ''}
       <section class="card"><h3>${t('c.info')}</h3>
         <dl class="kv">${c.number ? `<dt>${t('c.number')}</dt><dd>${esc(c.number)}</dd>` : ''}
           ${c.ects ? `<dt>${t('common.ects')}</dt><dd>${c.ects}</dd>` : ''}
@@ -1082,6 +1303,7 @@
             <input name="label" placeholder="${t('c.linkLabel')}" required>
             <input name="url" type="url" inputmode="url" placeholder="${t('c.linkUrl')}" required>
             <button class="btn" data-action="link-add" data-id="${id}">${t('common.save')}</button></form></details></section>
+      <a class="btn ghost" href="#/contact/${encodeURIComponent(id)}">${t('msg.reportCourse')}</a>
       <button class="btn ghost danger" data-action="course-remove" data-id="${id}">${t('c.removeCourse')}</button>`,
     { back: '#/courses', tab: 'courses' });
   }
@@ -1328,6 +1550,8 @@
       <a class="row" href="#/search"><span class="ico">🔎</span><span class="grow lbl">${t('s.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/offline"><span class="ico">📥</span><span class="grow lbl">${t('o.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/links"><span class="ico">🔗</span><span class="grow lbl">${t('links.title')}</span><span class="chev">›</span></a>
+      <a class="row" href="#/contact"><span class="ico">✉</span><span class="grow lbl">${t('msg.title')}</span>${unreadReplies() ? `<span class="tag new">${unreadReplies()}</span>` : ''}<span class="chev">›</span></a>
+      ${AC && AC.admin ? `<a class="row" href="#/inbox"><span class="ico">📥</span><span class="grow lbl">${t('msg.inbox')}</span><span class="chev">›</span></a>` : ''}
       <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
       <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
       <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more' });
@@ -1356,6 +1580,7 @@
   }
   function viewSettings() {
     layout(t('set.title'), `
+      ${accountCard()}
       <section class="card"><label class="field">${t('set.lang')}${langSelect()}</label>
         <label class="field">${t('set.sem')}<select data-change="semester">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${S.semesterNo === n ? 'selected' : ''}>${t('sem.n', { n })}</option>`).join('')}</select></label>
         <button class="btn" data-action="new-sem">${t('set.newSem')}</button></section>
@@ -1471,6 +1696,16 @@
       case 'odel-course': if (confirm(t('o.delCourseQ'))) delFiles(Object.keys(H.OFF).filter((k) => H.OFF[k].c === id)).then(() => render()); break;
       case 'odel-all': if (confirm(t('o.delAllQ'))) delFiles(Object.keys(H.OFF)).then(() => render()); break;
       case 'sopen': if (!openHit(el.dataset.key, +el.dataset.page || 0)) window.open(el.href, '_blank', 'noopener'); break;
+      case 'acc-create': accCreate(); break;
+      case 'acc-login': accLogin(false); break;
+      case 'acc-login-welcome': accLogin(true); break;
+      case 'acc-sync': AC.dirty = AC.dirty || false; syncNow().then(() => keep(render)); keep(render); break;
+      case 'acc-addkey': accAddPasskey(); break;
+      case 'acc-pkdel': if (confirm(t('acc.pkdelQ'))) api('/me/passkey-del', { id }).then(() => { H.ME = null; keep(render); }); break;
+      case 'acc-logout': accLogout(); break;
+      case 'acc-delete': accDelete(); break;
+      case 'msg-send': sendMsg(el); break;
+      case 'msg-reply': case 'msg-done': case 'msg-del': case 'msg-pushme': inboxAct(a, id, el); break;
       case 'push-on': pushOn(); break;
       case 'push-off': pushOff(); break;
       case 'push-test': pushTest(); break;
@@ -1551,13 +1786,18 @@
       case 'settings': return viewSettings();
       case 'search': return viewSearch();
       case 'offline': return viewOffline();
+      case 'contact': return viewContact(decodeURIComponent(arg || ''));
+      case 'inbox': return viewInbox();
       default: return viewCourses();
     }
   }
   window.addEventListener('hashchange', () => { visitFromHash(); render(); const a = location.hash.split('#')[2]; const el = a && document.getElementById(a); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); });
   if (S.active.map(syncSeries).some(Boolean)) save(); visitFromHash(); render();
-  loadIndex(); moodleSync(); pushSync(false);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadIndex(); moodleSync(); pushSync(false); } });
+  loadIndex(); moodleSync(); pushSync(false); syncNow(); loadMsgs();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { loadIndex(); moodleSync(); pushSync(false); syncNow(); loadMsgs(); }
+    else if (AC && AC.dirty) { clearTimeout(H.syncT); syncNow({ keep: true }); } // l'app va in secondo piano: salva subito sull'account
+  });
   // Tocco su una notifica: il service worker chiede di aprire la pagina giusta.
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && typeof e.data.go === 'string' && e.data.go.startsWith('#/')) location.hash = e.data.go; });
 
