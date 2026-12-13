@@ -1,0 +1,27 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 120 minutes",
+    "type": "session examination",
+    "extra": "100% of the final grade is determined by the session examination. As a compulsory continuous performance assessment task, the project component of the course must be passed on it's own to take the exam. The practical projects are an integral part (60 hours of work, 2 credits) of the course. The project component is assessed on a pass/fail basis. Participation is mandatory. Failing the project results in a failing grade for the overall examination of Introduction to Machine Learning (252-0220-00L). Students who do not pass the project component are required to de-register from the exam and will otherwise be treated as a no show. Due to the number of registered students, the exam may be paper-based and will most likely take place on a Saturday."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": null,
+  "number": "252-0220-00L",
+  "waiting": true
+}

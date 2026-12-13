@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "http://www.theorycolloquium.phys.ethz.ch/"
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "groups": [
+
+  ],
+  "exam": {
+    "mode": null,
+    "type": "no performance assessment",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "402-0800-00L"
+}

@@ -1,0 +1,90 @@
+{
+  "pages": [
+    "https://people.math.ethz.ch/~patrickc/qrm/"
+  ],
+  "files": [
+    {
+      "title": "2018",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2018.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2019",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2019.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2020",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2020.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2021",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamSep2021.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2022",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2022.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2023",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2023.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2024",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2024.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "2025",
+      "url": "https://people.math.ethz.ch/~patrickc/qrm/ExamAug2025.pdf",
+      "cat": "exams",
+      "section": "Old Exams",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "groups": [
+
+  ],
+  "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=26975",
+  "exam": {
+    "mode": "written 120 minutes",
+    "type": "session examination",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "401-3629-00L"
+}

@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "https://www.mins.ee.ethz.ch/teaching/LCC/"
+  ],
+  "files": [
+    {
+      "title": "Lecture Notes Part I - Learning and Classification (Version 24.08.2022)",
+      "url": "https://www.mins.ee.ethz.ch/teaching/LCC/downloads/LCC_Lecture_Notes_Part1.pdf",
+      "cat": "notes",
+      "section": "Lecture Notes and problems+solutions:",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "Problems + Solutions (Version 24.08.2022)",
+      "url": "https://www.mins.ee.ethz.ch/teaching/LCC/downloads/Problems.pdf",
+      "cat": "solutions",
+      "section": "Lecture Notes and problems+solutions:",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    },
+    {
+      "title": "Slides on Lossy Compression",
+      "url": "https://www.mins.ee.ethz.ch/teaching/LCC/downloads/slides_lossy_compression.pdf",
+      "cat": "notes",
+      "section": "Lecture Notes and problems+solutions:",
+      "login": false,
+      "firstSeen": "2026-12-13T19:10:45Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "groups": [
+    {
+      "day": "mon",
+      "from": "10:15",
+      "to": "12:00",
+      "room": "ML F38",
+      "ta": ""
+    },
+    {
+      "day": "mon",
+      "from": "09:15",
+      "to": "10:00",
+      "room": "ML F38",
+      "ta": ""
+    }
+  ],
+  "exam": {
+    "mode": "oral 30 minutes",
+    "type": "session examination",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "227-0432-00L"
+}

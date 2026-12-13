@@ -1,0 +1,30 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "Durch Bearbeitung der Übungsserien kann ein Bonus von maximal 0.25 Notenpunkten erarbeitet werden. Pro Übungsaufgabe ist 1 Punkt möglich. Die im Semester erreichten Punkte werden in einen Notenbonus von 0 bis 0.25 umgerechnet und anschliessend ungerundet zu der ungerundeten Note aus der Prüfung addiert. Der erreichte Notenbonus verfällt, sobald die Vorlesung neu gelesen wird."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "series",
+    "type": "unknown",
+    "cap": 0.25
+  },
+  "number": "402-1782-00L"
+}

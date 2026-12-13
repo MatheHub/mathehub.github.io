@@ -1,0 +1,31 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 210 minutes",
+    "type": "session examination",
+    "extra": "Die während der beiden Semester angebotenen Lernelemente messen die aktive Teilnahme am Übungsbetrieb, was in mehreren Teilschritten mit bis zu 0.25 Notenpunkten benotet wird. Dieser Bonus von 0 bis 0.25 wird ungerundet zu der ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. Im Prüfungsfach Lineare Algebra I und II wird die Mitarbeit wie folgt bewertet: Sie können im Laufe der beiden Semester Bonuspunkte sammeln. Bis zu 4 Bonuspunkte aus der Präsentation und dem vorxn-system aus dem ersten Semester; bis zu 5 Bonuspunkte aus den Quizfragen im ersten Semester; bis zu 5 Bonuspunkte aus der Präsentation und dem vorxn-system aus dem zweiten Semester; und bis zu 5 Bonuspunkte aus den Quizfragen im zweiten Semester. Nennen Sie die Summe dieser Punkte P. Die maximale Bonusnote von 0,25 wird vergeben, wenn P >= 16 ist. Die Bonusnote ist definiert durch min(0,25, P/16*0,25) und wird ohne Rundung zur ungerundeten Note der Abschlussprüfung addiert."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "quiz",
+    "type": "unknown",
+    "cap": 0.25
+  },
+  "number": "401-1152-02L",
+  "waiting": true
+}

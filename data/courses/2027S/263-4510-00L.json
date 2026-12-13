@@ -1,0 +1,27 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "oral 30 minutes",
+    "type": "session examination",
+    "extra": "80% final oral exam: 30 minutes oral exam with 30 minutes preparation time (no material allowed) plus two graded homework (10% each). The two mandatory graded homework (compulsory continuous performance assessments) will be released throughout the semester, at specific dates that will be announced. Each graded homework will have a deadline two weeks after the release. The solutions must be typeset in LaTeX (or similar)."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": null,
+  "number": "263-4510-00L",
+  "waiting": true
+}

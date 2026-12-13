@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "https://people.math.ethz.ch/~wmario/Lecture/EMCAV.zip"
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "groups": [
+
+  ],
+  "exam": {
+    "mode": "oral 20 minutes",
+    "type": "session examination",
+    "extra": "only in person exams (i.e. no remote exams)"
+  },
+  "bonusGuess": null,
+  "number": "401-3958-00L"
+}

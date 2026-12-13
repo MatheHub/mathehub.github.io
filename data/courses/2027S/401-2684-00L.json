@@ -1,0 +1,30 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "A bonus of up to 0.25 grade points can be achieved by the submission of a small number of homework solutions (more details to be announced in the course). (This is non-mandatory, and the maximum grade of 6 in the course unit can still be achieved by simply taking the final examination.)"
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "series",
+    "type": "unknown",
+    "cap": 0.25
+  },
+  "number": "401-2684-00L"
+}

@@ -1,0 +1,31 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "end-of-semester examination",
+    "extra": "- possible maximum of 0.25 bonus for 2 short exercise interviews - 30% mid-term exam (bonus, only if it improves the grade), - 70% final exam (at the end of the semester)"
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "series",
+    "type": "unknown",
+    "cap": 0.25
+  },
+  "number": "263-4660-00L",
+  "waiting": true
+}

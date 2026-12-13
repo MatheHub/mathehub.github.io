@@ -1,0 +1,30 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 120 minutes",
+    "type": "session examination",
+    "extra": "Es werden Lernelemente in der Form von kurzen Quizzen während der Übungssessionen (in ca. jeder zweiten Übungssession) angeboten. Mit diesen können Sie sich einen Bonus von maximal 0.25 Notenpunkten zur Endnote erarbeiten. Für die Berechnung des Bonus zählen die 5 am besten absolvierten Quizze."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "quiz",
+    "type": "unknown",
+    "cap": 0.25
+  },
+  "number": "401-2554-00L"
+}

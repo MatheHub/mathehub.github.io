@@ -1,0 +1,26 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T19:10:45Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "This is a computer exam. Some of the questions require the use of the statistical programming language R."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": null,
+  "number": "401-3632-00L"
+}
