@@ -317,7 +317,8 @@
     "The Analysis III bonus is valid for use during the Summer 2027 and Winter 2028 exam sessions."
   ],
   "ok": true,
-  "checked": "2026-12-13T14:15:01Z",
+  "checked": "2026-12-13T15:11:13Z",
+  "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=29060",
   "exam": {
     "mode": "oral 20 minutes",
     "type": "session examination",

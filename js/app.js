@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.6.0';
+  const VERSION = '0.6.1';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -358,7 +358,7 @@
     const cu = S.custom[id] || {};
     if (cu.moodleId === 'none') return null;
     if (cu.moodleId) return +cu.moodleId;
-    const c = course(id), m = c && c.moodle && c.moodle.match(/[?&]id=(\d+)/);
+    const c = course(id), ix = idx(id), url = (c && c.moodle) || (ix && ix.moodle) || '', m = url.match(/[?&]id=(\d+)/);
     return m ? +m[1] : (H.MD.match || {})[id] || null;
   }
   function autoMatch(id, list) {
@@ -366,7 +366,11 @@
     const n = (c.number || '').replace(/L$/i, '');
     const hay = (x) => `${x.short} ${x.name} ${x.idn}`;
     let cand = n ? list.filter((x) => hay(x).includes(n)) : [];
-    if (!cand.length) { const tt = normT(c.title); if (tt.length > 5) cand = list.filter((x) => normT(x.name).includes(tt) || normT(x.short).includes(tt)); }
+    const k = catEntry(id) || {};
+    for (const title of [c.title, k.title, k.titleDe]) {
+      if (cand.length) break;
+      const tt = normT(title); if (tt.length > 5) cand = list.filter((x) => normT(x.name).includes(tt) || normT(x.short).includes(tt));
+    }
     return cand.length ? Math.max(...cand.map((x) => x.id)) : null;
   }
   const MSER = /(?:serie|series|sheet|blatt|set|übung|uebung|exercise|assignment|aufgabe|lösung|loesung|solution|sol|musterl\w*)[\s_\-.]*(?:nr\.?\s*)?0?(\d{1,2})(?!\d)/i;

@@ -12,7 +12,8 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T15:10:58Z",
+  "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=29077",
   "exam": {
     "mode": "written 180 minutes",
     "type": "session examination",

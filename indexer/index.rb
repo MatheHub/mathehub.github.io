@@ -156,7 +156,7 @@ def parse_page(html, base)
   links = links.map do |l|
     next if l[:href].empty? || l[:href].start_with?('#', 'mailto:', 'javascript:')
     url = (URI.join(base, l[:href].strip).to_s rescue nil) or next
-    keep = url =~ FILE_EXT || url =~ %r{polybox\.ethz\.ch/index\.php/s/} || url =~ /sam-?up\.math/i
+    keep = url =~ FILE_EXT || url =~ %r{polybox\.ethz\.ch/index\.php/s/} || url =~ /sam-?up\.math/i || url =~ %r{moodle-app\d*\.let\.ethz\.ch/course/view\.php}
     next unless keep
     l.merge(url: url)
   end.compact
@@ -246,6 +246,13 @@ cfg['pages'].each do |page|
   end
   code, html, final = http(page)
     raise "HTTP #{code}" unless code == 200
+    # Pagina d'ingresso che rimanda solo alla cartella dell'anno (es. lec.inf.ethz.ch/ifmp/ → ./2026/).
+    hrefs = html.scan(/href="([^"#?]+)"/i).flatten
+    sub = hrefs.find { |h| h =~ %r{\A(\./)?/?#{year}/?\z} }
+    if sub && hrefs.size <= 6
+      c2, h2, f2 = http(URI.join(final || page, sub).to_s)
+      code, html, final = c2, h2, f2 if c2 == 200 # se la cartella chiede il login, resta la pagina d'ingresso
+    end
     links, blocks, rows, submits = parse_page(html, final || page)
     bonus.concat(blocks.select { |b| b =~ /bonus/i && b.length.between?(40, 1500) })
 
@@ -262,8 +269,12 @@ cfg['pages'].each do |page|
       series[n] = { n: n, label: "Serie #{n}", due: local.strftime('%Y-%m-%dT%H:%M') }
     end
 
+    # Link al corso Moodle sul sito: serve all'app per trovare file, consegne e quiz su Moodle.
+    ml = links.map { |l| l[:url] }.grep(%r{moodle-app\d*\.let\.ethz\.ch/course/view\.php\?id=\d+}).first
+    out[:moodle] ||= ml if ml
     done = {}
     links.each do |l|
+      next if l[:url] =~ %r{moodle-app\d*\.let\.ethz\.ch/course/view\.php}
       next if done[l[:url]]
       done[l[:url]] = true
       cat = category(l[:text], l[:url], l[:heading], l[:colhead])

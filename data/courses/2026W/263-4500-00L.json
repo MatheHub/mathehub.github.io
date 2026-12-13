@@ -75,7 +75,8 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T14:15:01Z",
+  "checked": "2026-12-13T15:11:13Z",
+  "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=28972",
   "exam": {
     "mode": "oral 25 minutes",
     "type": "session examination",
