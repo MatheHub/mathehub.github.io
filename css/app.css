@@ -168,3 +168,15 @@ blockquote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--eth)
 .sheet[hidden] { display: none; }
 .sheet-box { background: var(--card); width: 100%; max-width: 560px; border-radius: var(--radius) var(--radius) 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
 .sheet-box .btn { text-align: center; }
+/* 0.7 file salvati e ricerca */
+.frow { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
+.frow:first-of-type { border-top: 0; }
+.frow > .row { flex: 1; min-width: 0; border-top: 0; }
+.fsave { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 16px; color: var(--text); }
+.fsave.on { background: color-mix(in srgb, var(--eth) 12%, transparent); }
+.bulk { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+#sq { width: 100%; font-size: 17px; }
+.hit + .hit { border-top: 1px solid var(--line); }
+.hit > .row { border-top: 0; }
+.snip { margin: -4px 0 10px 36px; color: var(--muted); }
+.snip mark { background: #ffe58a; color: inherit; border-radius: 2px; }

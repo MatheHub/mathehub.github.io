@@ -46,11 +46,38 @@ function cleanSub(b) {
   };
 }
 
+// File pubblici dei corsi per l'app (i siti ETH non permettono alle app web di leggerli direttamente).
+// Solo siti ETH, solo dall'app, niente Moodle (lì l'app usa la chiave dell'utente).
+const FILE_HOST = /(^|\.)ethz\.ch$/;
+function polyboxDav(u) {
+  const m = u.pathname.match(/^\/index\.php\/s\/([A-Za-z0-9]+)/);
+  if (u.hostname !== 'polybox.ethz.ch' || !m || !u.searchParams.get('files')) return null;
+  const path = `${u.searchParams.get('path') || ''}/${u.searchParams.get('files')}`.replace(/\/+/g, '/').replace(/^\//, '');
+  return { url: 'https://polybox.ethz.ch/public.php/webdav/' + path.split('/').map(encodeURIComponent).join('/'), auth: 'Basic ' + btoa(m[1] + ':') };
+}
+async function proxyFile(req, env, url) {
+  if (req.headers.get('Origin') !== env.APP_ORIGIN) return json(env, { error: 'origin' }, 403);
+  let u;
+  try { u = new URL(url.searchParams.get('u') || ''); } catch (e) { return json(env, { error: 'url' }, 400); }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return json(env, { error: 'url' }, 400);
+  if (!FILE_HOST.test(u.hostname) || /moodle/.test(u.hostname)) return json(env, { error: 'host' }, 403);
+  const dav = polyboxDav(u);
+  const r = await fetch(dav ? dav.url : u.href, { headers: dav ? { Authorization: dav.auth } : {}, redirect: 'follow' });
+  let finalHost = '';
+  try { finalHost = new URL(r.url).hostname; } catch (e) { /* nessun redirect */ }
+  if (!r.ok || (finalHost && !FILE_HOST.test(finalHost))) return json(env, { error: 'upstream', status: r.status }, 502);
+  if (+(r.headers.get('Content-Length') || 0) > 80 * 1024 * 1024) return json(env, { error: 'size' }, 413);
+  const h = new Headers({ 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream', 'Cache-Control': 'private, max-age=3600', ...cors(env) });
+  if (r.headers.get('Content-Length')) h.set('Content-Length', r.headers.get('Content-Length'));
+  return new Response(r.body, { status: 200, headers: h });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
     if (req.method === 'GET' && url.pathname === '/') return json(env, { app: 'mathe-hub-push', key: env.VAPID_PUBLIC });
+    if (req.method === 'GET' && url.pathname === '/f') return proxyFile(req, env, url);
     if (req.method !== 'POST') return json(env, { error: 'method' }, 405);
     if (req.headers.get('Origin') !== env.APP_ORIGIN) return json(env, { error: 'origin' }, 403);
     let b;

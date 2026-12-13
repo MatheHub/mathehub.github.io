@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.6.1';
+  const VERSION = '0.7.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -229,9 +229,11 @@
   function siteBonusHash(ix) { let h = 0; for (const ch of siteBonusTexts(ix).join('|')) h = (h * 31 + ch.charCodeAt(0)) | 0; return String(h); }
 
   const FCATS = { series: '📝', solutions: '✅', notes: '📖', exams: '🗂️', ta: '👥', other: '📎' };
-  function fileRow(f, since) {
+  function fileRow(f, since) { return `<div class="frow">${fileLink(f, since)}${saveBtn(f)}</div>`; }
+  function fileLink(f, since) {
+    const sk = isSaved(f) ? ` data-action="ofile" data-key="${esc(fkey(f))}"` : '';
     if (f.moodle) {
-      return `<a class="row link file" href="${esc(f.cm)}" data-action="mfile" data-m="${f.mid}" data-k="${f.k}"><span class="ico">${/\.pdf$/i.test(f.name) ? '📄' : /\.mp4$/i.test(f.name) ? '🎬' : '📎'}</span>
+      return `<a class="row link file" href="${esc(f.cm)}" ${sk || ` data-action="mfile" data-m="${f.mid}" data-k="${f.k}"`}><span class="ico">${/\.pdf$/i.test(f.name) ? '📄' : /\.mp4$/i.test(f.name) ? '🎬' : '📎'}</span>
         <span class="grow"><span class="lbl">${esc(f.title)}</span><span class="sub">🎓 Moodle · ${esc(f.section)}${f.size ? ' · ' + (f.size > 1e6 ? fmt(f.size / 1e6) + ' MB' : Math.ceil(f.size / 1e3) + ' kB') : ''}</span></span>
         ${after(f.firstSeen, since) ? `<span class="tag new">${t('f.new')}</span>` : ''}<span class="chev">›</span></a>`;
     }
@@ -240,7 +242,7 @@
     const ext = ((f.url.match(/\.([a-z0-9]{2,4})(?:[?#&]|$)/i) || [])[1] || '').toLowerCase();
     const folder = /polybox/.test(f.url) && !/download/.test(f.url);
     const icon = folder ? '📁' : ext === 'mp4' ? '🎬' : ext === 'pdf' ? '📄' : '📎';
-    return `<a class="row link file" href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener"><span class="ico">${icon}</span>
+    return `<a class="row link file" href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener"${sk}><span class="ico">${isSaved(f) ? '📥' : icon}</span>
       <span class="grow"><span class="lbl">${esc(f.title)}</span><span class="sub">${esc(host)}${f.login ? ' · 🔒 ' + t('f.login') : ''}</span></span>
       ${after(f.firstSeen, since) ? `<span class="tag new">${t('f.new')}</span>` : ''}<span class="chev">›</span></a>`;
   }
@@ -658,6 +660,219 @@
 
   H.pushLater = pushLater;
 
+  /* ---------- File salvati sul telefono (Cache Storage) e ricerca nel testo ---------- */
+  const OCACHE = 'mathehub-offline', OKEY = 'mathehub.offline';
+  try { H.OFF = JSON.parse(localStorage.getItem(OKEY) || '{}') || {}; } catch (e) { H.OFF = {}; }
+  const saveOff = () => localStorage.setItem(OKEY, JSON.stringify(H.OFF));
+  const fkey = (f) => (f.moodle ? 'm:' : '') + f.url;
+  const ckey = (k) => 'https://offline.mathehub/' + encodeURIComponent(k);
+  const isSaved = (f) => !!H.OFF[fkey(f)];
+  const fsize = (n) => (n > 1e9 ? fmt(n / 1e9) + ' GB' : n > 1e6 ? fmt(n / 1e6) + ' MB' : Math.max(1, Math.ceil(n / 1e3)) + ' kB');
+  H.FREG = {};
+  // Si può salvare: Moodle con la chiave, i file pubblici dei siti ETH tramite il nostro server.
+  function canSave(f) {
+    if (f.ext || f.login || !f.url || /\.mp4(\?|$)/i.test(f.url)) return false;
+    if (f.moodle) return mOn();
+    try { return !!H.PUSH_URL && /(^|\.)ethz\.ch$/.test(new URL(f.url).hostname); } catch (e) { return false; }
+  }
+  async function fetchBlob(f) {
+    let r;
+    if (f.moodle) r = await fetch(f.url, { method: 'POST', body: new URLSearchParams({ token: MT.token }) });
+    else r = await fetch(`${H.PUSH_URL}/f?u=${encodeURIComponent(f.url)}`);
+    const ct = r.headers.get('content-type') || '';
+    if (!r.ok || ct.includes('application/json')) throw new Error('dl');
+    return r.blob();
+  }
+  const fname = (f) => f.name || decodeURIComponent((f.url.match(/files=([^&]+)/) || f.url.match(/\/([^/?#]+)(?:[?#]|$)/) || [])[1] || 'file').replace(/\+/g, ' ');
+  async function pdfPages(blob) {
+    const lib = await import(new URL('js/vendor/pdfjs/pdf.min.mjs', document.baseURI).href);
+    lib.GlobalWorkerOptions.workerSrc = new URL('js/vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
+    const task = lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }), doc = await task.promise;
+    const pages = [];
+    for (let i = 1; i <= Math.min(doc.numPages, 600); i++) {
+      const tc = await (await doc.getPage(i)).getTextContent();
+      pages.push(tc.items.map((x) => x.str).join(' ').replace(/\s+/g, ' ').trim().slice(0, 6000));
+    }
+    task.destroy();
+    return pages;
+  }
+  async function saveFile(f, cid) {
+    const k = fkey(f), blob = await fetchBlob(f), cache = await caches.open(OCACHE);
+    const type = blob.type || 'application/octet-stream';
+    await cache.put(ckey(k), new Response(blob, { headers: { 'Content-Type': type } }));
+    let txt = false;
+    if (f.moodle && /pdf/.test(type + fname(f))) {
+      try { await cache.put(ckey(k) + '?text', new Response(JSON.stringify({ p: await pdfPages(blob) }))); txt = true; } catch (e) { console.warn('Testo del PDF non letto:', e); /* PDF senza testo o iOS vecchio */ }
+    }
+    H.MTEXT = null;
+    H.OFF[k] = { t: f.title, c: cid, n: fname(f), s: blob.size, ty: type, at: new Date().toISOString(), txt, url: f.url, m: !!f.moodle, cm: f.cm || '' };
+    saveOff();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  }
+  async function delFiles(keys) {
+    const cache = await caches.open(OCACHE);
+    H.MTEXT = null;
+    for (const k of keys) { await cache.delete(ckey(k)); await cache.delete(ckey(k) + '?text'); delete H.OFF[k]; }
+    saveOff();
+  }
+  // Apre la copia salvata: «Apri» o «Condividi o salva», come per i file Moodle.
+  async function openSaved(k, page) {
+    const m = H.OFF[k]; if (!m) return;
+    const r = await (await caches.open(OCACHE)).match(ckey(k));
+    if (!r) { await delFiles([k]); keep(render); return; }
+    const blob = await r.blob();
+    if (H.MBLOB) URL.revokeObjectURL(H.MBLOB.url);
+    const file = new File([blob], m.n, { type: m.ty });
+    H.MBLOB = { file, url: URL.createObjectURL(file) };
+    const share = navigator.canShare && navigator.canShare({ files: [file] });
+    const open = !(isStandalone() && (isIPhone || isIPad)) || !share;
+    sheet(`<p><b>${esc(m.t)}</b></p><p class="muted small">📥 ${t('o.savedCopy')} · ${fsize(m.s)}${page ? ' · ' + t('s.page', { n: page }) : ''}</p>
+      ${open ? `<a class="btn primary" href="${H.MBLOB.url}${page ? '#page=' + page : ''}" target="_blank" rel="noopener">📄 ${t('m.open')}</a>` : ''}
+      ${share ? `<button class="btn ${open ? '' : 'primary'}" data-action="mshare">📤 ${t('m.share')}</button>` : ''}
+      ${m.m ? `<a class="btn ghost" href="${esc(m.cm)}" target="_blank" rel="noopener">🎓 ${t('m.inMoodle')}</a>` : `<a class="btn ghost" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">🌐 ${t('o.online')}</a>`}`);
+  }
+  // Pulsante accanto a ogni file: salva / salvato.
+  function saveBtn(f) {
+    if (!canSave(f)) return '';
+    const k = fkey(f); H.FREG[k] = f;
+    const busy = H.SAVING && H.SAVING.has(k);
+    return `<button class="fsave ${isSaved(f) ? 'on' : ''}" data-action="fsave" data-key="${esc(k)}" aria-label="${t(isSaved(f) ? 'o.del' : 'o.save')}">${busy ? '⏳' : isSaved(f) ? '📥' : '⬇︎'}</button>`;
+  }
+  async function toggleSave(k) {
+    const f = H.FREG[k]; if (!f) return;
+    if (H.OFF[k]) { if (confirm(t('o.delOne', { t: f.title }))) { await delFiles([k]); keep(render); } return; }
+    (H.SAVING = H.SAVING || new Set()).add(k); keep(render);
+    try { await saveFile(f, f.cid); } catch (e) { alert(t('o.err')); }
+    H.SAVING.delete(k); keep(render);
+  }
+  async function saveCourse(cid, list) {
+    const todo = list.filter((f) => canSave(f) && !isSaved(f));
+    H.BULK = { cid, done: 0, n: todo.length, fail: 0 }; keep(render);
+    for (const f of todo) {
+      try { await saveFile(f, cid); } catch (e) { H.BULK.fail++; }
+      H.BULK.done++;
+      const el = document.getElementById('bulk-' + cid); if (el) el.textContent = t('o.progress', { a: H.BULK.done, n: H.BULK.n });
+    }
+    const fail = H.BULK.fail; H.BULK = null; keep(render);
+    if (fail) alert(t('o.someFail', { n: fail }));
+  }
+  function courseFiles(id) {
+    const ix = idx(id);
+    const seen = new Set();
+    return [...(ix ? ix.files : []), ...(mOn() ? mfiles(id) : [])].filter((f) => { const k = fkey(f); if (seen.has(k)) return false; seen.add(k); return true; })
+      .map((f) => Object.assign({ cid: id }, f));
+  }
+  function bulkBox(id) {
+    const list = courseFiles(id).filter(canSave); if (!list.length) return '';
+    const saved = list.filter(isSaved).length;
+    if (H.BULK && H.BULK.cid === id) return `<p class="small" id="bulk-${id}">${t('o.progress', { a: H.BULK.done, n: H.BULK.n })}</p>`;
+    return `<div class="bulk"><span class="muted small">📥 ${t('o.count', { a: saved, n: list.length })}</span>
+      ${saved < list.length ? `<button class="btn small" data-action="fsave-all" data-id="${id}" ${H.BULK ? 'disabled' : ''}>⬇︎ ${t('o.saveAll')}</button>` : ''}</div>`;
+  }
+  async function viewOffline() {
+    const by = {};
+    for (const [k, m] of Object.entries(H.OFF)) (by[m.c] = by[m.c] || []).push([k, m]);
+    const tot = Object.values(H.OFF).reduce((s, m) => s + (m.s || 0), 0);
+    const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => null) : null;
+    layout(t('o.title'), `<section class="card"><p>${t('o.total', { n: Object.keys(H.OFF).length, s: fsize(tot) })}</p>
+        ${est && est.quota ? `<p class="muted small">${t('o.quota', { s: fsize(est.quota) })}</p>` : ''}
+        <p class="muted small">${t('o.hint')}</p>
+        ${Object.keys(H.OFF).length ? `<button class="btn ghost danger small" data-action="odel-all">${t('o.delAll')}</button>` : ''}</section>
+      ${Object.entries(by).map(([cid, xs]) => { const c = course(cid) || { title: cid };
+        return `<section class="card"><h3>${esc(c.title)}</h3>
+          ${xs.map(([k, m]) => `<div class="frow"><a class="row link file" href="#" data-action="ofile" data-key="${esc(k)}"><span class="ico">${/pdf/.test(m.ty) ? '📄' : '📎'}</span>
+            <span class="grow"><span class="lbl">${esc(m.t)}</span><span class="sub">${fsize(m.s)}${m.m ? ' · Moodle' : ''}</span></span></a>
+            <button class="fsave on" data-action="odel" data-key="${esc(k)}" aria-label="${t('o.del')}">🗑</button></div>`).join('')}
+          <button class="btn ghost danger small" data-action="odel-course" data-id="${esc(cid)}">${t('o.delCourse')}</button></section>`; }).join('')}`,
+      { tab: 'more', back: '#/more' });
+  }
+
+  /* Ricerca: titoli di tutti i file + testo dei PDF (pubblici da GitHub, Moodle da quelli salvati). */
+  H.TEXT = {};
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  async function textFor(num) {
+    const sk = term().semkez, key = sk + '/' + num;
+    if (H.TEXT[key]) return H.TEXT[key];
+    const d = await getJSON(`data/text/${sk}/${num}.json`);
+    const files = {};
+    for (const [u, v] of Object.entries((d && d.files) || {})) if (v.p) files[u] = { r: v.p, n: v.p.map(norm) };
+    return (H.TEXT[key] = files);
+  }
+  async function moodleTexts() {
+    if (H.MTEXT) return H.MTEXT;
+    const out = {}, cache = await caches.open(OCACHE);
+    for (const [k, m] of Object.entries(H.OFF)) {
+      if (!m.txt) continue;
+      const r = await cache.match(ckey(k) + '?text');
+      if (r) { const p = (await r.json()).p; out[k] = { r: p, n: p.map(norm) }; }
+    }
+    return (H.MTEXT = out);
+  }
+  // Anteprima intorno alla prima parola trovata, con le parole cercate evidenziate nel testo originale.
+  function snippet(raw, low, terms) {
+    if (low.length !== raw.length) raw = low; // caso raro: lettere che cambiano lunghezza
+    const p = low.indexOf(terms[0]), a = Math.max(0, p - 70), z = Math.min(raw.length, p + terms[0].length + 110);
+    const marks = [];
+    for (const w of terms) { let i = low.indexOf(w, a); while (i >= 0 && i < z) { marks.push([i, i + w.length]); i = low.indexOf(w, i + w.length); } }
+    marks.sort((x, y) => x[0] - y[0]);
+    let out = a ? '…' : '', pos = a;
+    for (const [x, y] of marks) { if (x < pos) continue; out += esc(raw.slice(pos, x)) + '<mark>' + esc(raw.slice(x, Math.min(y, z))) + '</mark>'; pos = Math.min(y, z); }
+    return out + esc(raw.slice(pos, z)) + (z < raw.length ? '…' : '');
+  }
+  let searchSeq = 0;
+  async function runSearch(q) {
+    const box = document.getElementById('sresults'); if (!box) return;
+    const terms = norm(q).split(/\s+/).filter((w) => w.length >= 2);
+    if (!terms.length || norm(q).replace(/\s/g, '').length < 3) { box.innerHTML = `<p class="muted small">${t('s.min')}</p>`; return; }
+    const seq = ++searchSeq;
+    box.innerHTML = `<p class="muted small">⏳ ${t('s.searching')}</p>`;
+    const mt = await moodleTexts();
+    const groups = [];
+    for (const id of S.active) {
+      const c = course(id); if (!c) continue;
+      const txt = c.number ? await textFor(c.number) : {};
+      if (seq !== searchSeq) return;
+      const hits = [];
+      const seen = new Set();
+      for (const f of courseFiles(id)) {
+        const k = fkey(f); if (seen.has(k)) continue; seen.add(k);
+        const titleHit = terms.every((w) => norm(f.title).includes(w));
+        const pages = f.moodle ? mt[k] : txt[f.url];
+        const ph = [];
+        if (pages) pages.n.forEach((p, i) => { if (ph.length < 3 && terms.every((w) => p.includes(w))) ph.push(i + 1); });
+        if (titleHit || ph.length) hits.push({ f, k, titleHit, ph, pages });
+      }
+      hits.sort((a, b) => b.titleHit - a.titleHit || b.ph.length - a.ph.length);
+      if (hits.length) groups.push([c, hits.slice(0, 25)]);
+    }
+    if (seq !== searchSeq) return;
+    box.innerHTML = groups.length ? groups.map(([c, hits]) => `<section class="card"><h3>${esc(c.title)}</h3>${hits.map((h) => {
+      H.FREG[h.k] = h.f;
+      return `<div class="hit"><a class="row link file" href="${esc(h.f.moodle ? h.f.cm : safeUrl(h.f.url))}" target="_blank" rel="noopener" data-action="sopen" data-key="${esc(h.k)}" data-page="${h.ph[0] || ''}">
+        <span class="ico">${isSaved(h.f) ? '📥' : h.f.moodle ? '🎓' : '📄'}</span><span class="grow"><span class="lbl">${esc(h.f.title)}</span>
+        <span class="sub">${h.ph.length ? t('s.pages', { p: h.ph.join(', ') }) : t('s.inTitle')}</span></span><span class="chev">›</span></a>
+        ${h.ph.length ? `<p class="snip small">${snippet(h.pages.r[h.ph[0] - 1], h.pages.n[h.ph[0] - 1], terms)}</p>` : ''}</div>`; }).join('')}</section>`).join('')
+      : `<p class="card muted">${t('s.none')}</p>`;
+  }
+  function viewSearch() {
+    const q = H.LASTQ || '';
+    layout(t('s.title'), `<div class="card"><input id="sq" type="search" inputmode="search" placeholder="${t('s.ph')}" value="${esc(q)}" autocomplete="off">
+      <p class="muted small">${t('s.hint')}</p></div><div id="sresults"></div>`, { tab: 'more', back: '#/more' });
+    const inp = document.getElementById('sq');
+    let tm = null;
+    inp.addEventListener('input', () => { H.LASTQ = inp.value; clearTimeout(tm); tm = setTimeout(() => runSearch(inp.value), 300); });
+    if (q) runSearch(q); else if (!isIPhone) inp.focus();
+  }
+  // Tocco su un risultato: copia salvata se c'è, altrimenti Moodle (con la chiave) o il sito.
+  function openHit(k, page) {
+    const f = H.FREG[k];
+    if (H.OFF[k]) return openSaved(k, page), true;
+    if (f && f.moodle) return openMFile(f.mid, f.k), true;
+    if (f && page) { window.open(safeUrl(f.url) + '#page=' + page, '_blank', 'noopener'); return true; }
+    return false;
+  }
+
+
   /* ---------- Layout ---------- */
   const TABS = [['courses', '📚'], ['timetable', '🗓️'], ['deadlines', '⏰'], ['planner', '🎓'], ['more', '☰']];
   function layout(title, body, opts = {}) {
@@ -770,7 +985,7 @@
     const days = (c.schedule || []).map(([d, a, z, r]) => `${t('day.' + d)} ${a}–${z} · ${esc(r)}`).join('<br>');
     const isDmath = c.number && c.number.startsWith('401');
     const mf = mOn() ? mfiles(id) : [];
-    const files = (cat) => [...(ix ? ix.files.filter((f) => f.cat === cat) : []), ...mf.filter((f) => f.cat === cat)];
+    const files = (cat) => [...(ix ? ix.files.filter((f) => f.cat === cat) : []), ...mf.filter((f) => f.cat === cat)].map((f) => Object.assign({ cid: id }, f));
     const noSiteFiles = !ix || !ix.files.length;
     const md = mdata(id), mid = midOf(id), mlink = c.moodle || (mid ? `${MOODLE}/course/view.php?id=${mid}` : '');
     const mHas = md && md.files.length, nowS = Date.now() / 1000;
@@ -831,7 +1046,7 @@
       <section class="card"><h3>${t('c.material')}</h3>
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
         ${linkRow(t('c.moodle'), mlink, 'moodle', '🎓')}${mine('material')}
-        ${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
+        ${bulkBox(id)}${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
         ${noSiteFiles && H.LOADED && !mHas ? `<p class="muted small">${t(mOn() ? (md ? 'm.noFiles' : 'm.notFound') : mlink ? 'f.moodle' : 'f.none')}</p>${!mOn() && mlink ? `<a class="small" href="#/settings#moodle">🔑 ${t('m.hint')}</a>` : ''}${mlink ? '' : linkRow('Moodle', MOODLE + '/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
         ${mOn() && H.MD.courses ? `<details id="msel-${id}"><summary class="small">🎓 ${t('m.which')}</summary><select data-change="moodle-course" data-id="${id}">
           <option value="">${t('m.auto')}${(H.MD.match || {})[id] ? ': ' + esc((H.MD.courses.find((x) => x.id === H.MD.match[id]) || {}).name || '') : ''}</option><option value="none" ${cu.moodleId === 'none' ? 'selected' : ''}>${t('m.none')}</option>
@@ -1110,6 +1325,8 @@
   /* ---------- Altro ---------- */
   function viewMore() {
     layout(t('more.title'), `<section class="card">
+      <a class="row" href="#/search"><span class="ico">🔎</span><span class="grow lbl">${t('s.title')}</span><span class="chev">›</span></a>
+      <a class="row" href="#/offline"><span class="ico">📥</span><span class="grow lbl">${t('o.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/links"><span class="ico">🔗</span><span class="grow lbl">${t('links.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
       <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
@@ -1242,11 +1459,18 @@
       case 'sip-del': S.sip = S.sip.filter((c) => c.id !== id); save(); render(); break;
       case 'new-sem': S.active = []; pick = null; save(); location.hash = '#/pick'; break;
       case 'export': exportBackup(); break;
-      case 'reset': if (confirm(t('set.resetConfirm'))) { localStorage.removeItem(KEY); MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); S = defaults(); H.lang = S.lang; location.hash = '#/welcome/1'; render(); } break;
+      case 'reset': if (confirm(t('set.resetConfirm'))) { localStorage.removeItem(KEY); caches.delete(OCACHE); H.OFF = {}; localStorage.removeItem(OKEY); MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); S = defaults(); H.lang = S.lang; location.hash = '#/welcome/1'; render(); } break;
       case 'mfile': openMFile(el.dataset.m, +el.dataset.k); break;
       case 'mshare': if (H.MBLOB) navigator.share({ files: [H.MBLOB.file] }).catch(() => {}); break;
       case 'sheet-close': { const d = document.getElementById('sheet'); if (d) d.hidden = true; break; }
       case 'moodle-connect': { const d = formData('moodleform'); if (!(d.token || '').trim()) return; el.disabled = true; el.textContent = '⏳'; moodleConnect(d.token); break; }
+      case 'fsave': toggleSave(el.dataset.key); break;
+      case 'fsave-all': saveCourse(id, courseFiles(id)); break;
+      case 'ofile': openSaved(el.dataset.key); break;
+      case 'odel': if (confirm(t('o.delOne', { t: (H.OFF[el.dataset.key] || {}).t || '' }))) delFiles([el.dataset.key]).then(() => render()); break;
+      case 'odel-course': if (confirm(t('o.delCourseQ'))) delFiles(Object.keys(H.OFF).filter((k) => H.OFF[k].c === id)).then(() => render()); break;
+      case 'odel-all': if (confirm(t('o.delAllQ'))) delFiles(Object.keys(H.OFF)).then(() => render()); break;
+      case 'sopen': if (!openHit(el.dataset.key, +el.dataset.page || 0)) window.open(el.href, '_blank', 'noopener'); break;
       case 'push-on': pushOn(); break;
       case 'push-off': pushOff(); break;
       case 'push-test': pushTest(); break;
@@ -1325,6 +1549,8 @@
       case 'links': return viewLinks();
       case 'guide': return viewGuide();
       case 'settings': return viewSettings();
+      case 'search': return viewSearch();
+      case 'offline': return viewOffline();
       default: return viewCourses();
     }
   }
