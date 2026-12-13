@@ -184,7 +184,7 @@ HUB.ADMIN = [
 ];
 
 /* Regole del bonus per semestre, lette dai siti dei corsi e dal VVZ (12.12.2026).
-   source: 'series' (punti delle serie) o 'quiz' (quiz / esercizi bonus)
+   source: 'series' (punti delle serie), 'quiz' (quiz / esercizi bonus) o 'both' (le due cose sommate)
    type:   linear    → bonus = min(rate × punti, cap)
            threshold → con almeno `need` punti: +value
            prop      → +value con `need` punti, in proporzione se sono meno
@@ -196,7 +196,7 @@ HUB.BONUS = {
     ana3: { source: 'quiz', type: 'linear', rate: 0.0125, cap: 0.125, quiz: 13, quizMax: 1, note: 'bn.ana3' },
     complex: { source: 'series', type: 'threshold', need: 8, value: 0.25, seriesMax: 2, note: 'bn.complex' },
     alg1: { source: 'quiz', type: 'prop', need: 10, value: 0.25, quiz: 13, quizMax: 1, note: 'bn.alg1' },
-    theoinf: { source: 'series', type: 'percent', pct: 50, note: 'bn.theoinf' },
+    theoinf: { source: 'both', type: 'percent', pct: 50, note: 'bn.theoinf' },
     num1: { source: 'series', type: 'unknown', cap: 0.25, note: 'bn.num1' },
   },
 };

@@ -85,3 +85,20 @@
     s.splice(i < 0 ? s.length - 1 : i, 0, G[l][1]);
   }
 })();
+
+/* 0.9.1: bonus con serie e quiz sommati (Theoretische Informatik) */
+Object.assign(window.HUB.STRINGS.it, {
+  'b.src.both': 'serie e quiz insieme', 'b.split': 'serie {s} + quiz {q}',
+  'c.bonusBoth': 'Contano insieme i punti delle serie corrette (scheda Serie) e quelli dei quiz qui sotto. Con Moodle collegato arrivano da soli.',
+  'bn.theoinf': 'Nessun bonus sul voto. Per essere ammesso a ciascuna delle due Zwischenklausuren facoltative serve il 50% dei punti delle Übungen fino a quella data: punti delle serie corrette più punti dei quiz su Moodle. A fine semestre scegli tra la media delle Zwischenklausuren e l\'esame di sessione.',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'b.src.both': 'Serien und Quiz zusammen', 'b.split': 'Serien {s} + Quiz {q}',
+  'c.bonusBoth': 'Es zählen die Punkte der korrigierten Serien (Reiter Serien) und der Quiz unten zusammen. Mit verbundenem Moodle kommen sie von selbst.',
+  'bn.theoinf': 'Kein Notenbonus. Für die Zulassung zu jeder der zwei freiwilligen Zwischenklausuren brauchst du 50% der Übungspunkte bis zu diesem Termin: Punkte der korrigierten Serien plus Punkte der Moodle-Quiz. Am Semesterende wählst du zwischen der Note der Zwischenklausuren und der Sessionsprüfung.',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'b.src.both': 'series and quizzes together', 'b.split': 'series {s} + quizzes {q}',
+  'c.bonusBoth': 'Points from corrected series (Series tab) and from the quizzes below count together. With Moodle connected they arrive by themselves.',
+  'bn.theoinf': 'No grade bonus. To be admitted to each of the two optional midterms you need 50% of the exercise points up to that date: corrected series points plus Moodle quiz points. At the end you choose between the midterm average and the session exam.',
+});

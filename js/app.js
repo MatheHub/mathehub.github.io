@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.0';
+  const VERSION = '0.9.1';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -73,7 +73,7 @@
         if (!d || d < now || s.status === 'submitted' || s.status === 'corrected') continue;
         out.push({ type: 'series', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
       }
-      if (bonusRule(id).source === 'quiz') for (const s of cu.quiz) {
+      if (bonusRule(id).source !== 'series') for (const s of cu.quiz) {
         const d = parseD(s.due);
         if (!d || d < now || s.status !== 'todo') continue;
         out.push({ type: 'quiz', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
@@ -85,7 +85,7 @@
           if (!d || d < now || a.status === 'submitted' || (cu.series.length && seriesFor(cu, a.name))) continue;
           out.push({ type: 'massign', date: d, time: true, title: `${c.title} – ${a.name}`, course: id, m: a });
         }
-        if (!(bonusRule(id).source === 'quiz' && cu.autoQuiz !== false)) for (const q of md.quizzes) {
+        if (!(bonusRule(id).source !== 'series' && cu.autoQuiz !== false)) for (const q of md.quizzes) {
           const d = q.close ? new Date(q.close * 1000) : null;
           if (!d || d < now || q.best !== null) continue;
           out.push({ type: 'mquiz', date: d, time: true, title: `${c.title} – ${q.name}`, course: id, m: q });
@@ -278,11 +278,13 @@
   const filled = (x) => String(x.got ?? '').trim() !== '';
   const itemVal = (x) => (filled(x) ? num(x.got) : x.status === 'passed' ? (num(x.max) || 1) : 0);
   function bonusCalc(id) {
-    const r = bonusRule(id), cu = custom(id), items = r.source === 'quiz' ? cu.quiz : cu.series;
+    const r = bonusRule(id), cu = custom(id);
+    const items = (r.source === 'quiz' ? [] : cu.series).concat(r.source === 'series' ? [] : cu.quiz.map((x) => Object.assign({ q: 1 }, x)));
     const P = items.reduce((s, x) => s + itemVal(x), 0);
     const graded = items.filter((x) => filled(x) || x.status === 'passed' || x.status === 'failed');
-    const M = graded.reduce((s, x) => s + (num(x.max) || (r.source === 'quiz' ? 1 : 0)), 0);
-    const o = { r, P, M, bonus: null, max: null, progress: 0, left: 0, pct: null };
+    const M = graded.reduce((s, x) => s + (num(x.max) || (x.q ? 1 : 0)), 0);
+    const o = { r, P, M, bonus: null, max: null, progress: 0, left: 0, pct: null, Ps: r.source === 'both' ? cu.series.reduce((s, x) => s + itemVal(x), 0) : null };
+    if (o.Ps !== null) o.Pq = P - o.Ps;
     const need = num(r.need), rate = num(r.rate);
     if (r.type === 'linear' && rate > 0) {
       o.max = num(r.cap) || null; o.bonus = Math.min(rate * P, o.max || Infinity);
@@ -463,8 +465,11 @@
       if (!x[key]) x[key] = f;
       by.set(n, x);
     }
-    for (const a of md.assigns) { const n = mnum({ title: a.name }); const x = n && by.get(n); if (x && a.due) x.due = toLocal(a.due); }
-    return [...by.values()].filter((x) => x.file).sort((a, b) => a.n - b.n);
+    for (const a of md.assigns) {
+      const n = mnum({ title: a.name }); if (!n) continue;
+      const x = by.get(n) || { n }; x.assign = true; if (a.due && !x.due) x.due = toLocal(a.due); by.set(n, x);
+    }
+    return [...by.values()].filter((x) => x.file || x.assign).sort((a, b) => a.n - b.n);
   }
   const seriesList = (id) => { const ix = idx(id); return ix && ix.series && ix.series.length ? ix.series : mseries(id); };
   const mdata = (id) => { const m = midOf(id); return m && H.MD.c ? H.MD.c[m] || null : null; };
@@ -490,30 +495,61 @@
         Promise.all(mids.map((m) => mws('core_course_get_contents', { courseid: m }).catch(() => null))),
         mids.length ? mws('mod_assign_get_assignments', { courseids: mids }).catch(() => ({ courses: [] })) : { courses: [] },
         mids.length ? mws('mod_quiz_get_quizzes_by_courses', { courseids: mids }).catch(() => ({ quizzes: [] })) : { quizzes: [] }]);
+      // Link a file di Moodle scritti nei testi (etichette, descrizioni, consegne): diventano file come gli altri.
+      const wsUrl = (u) => u.replace(/&amp;/g, '&').replace(/[?&](forcedownload|token)=[^&]*/g, '').replace(/^(https:\/\/[^/]+)\/pluginfile\.php\//, '$1/webservice/pluginfile.php/');
+      const linksIn = (html) => { const out = [], re = /<a\b[^>]*href="([^"]*pluginfile\.php\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi; let m;
+        while ((m = re.exec(String(html || '')))) { const url = wsUrl(m[1]), fn = decodeURIComponent((url.split('?')[0].split('/').pop() || 'file'));
+          out.push({ url, name: fn, label: clean(m[2].replace(/<[^>]+>/g, ' ')) || fn }); } return out; };
+      const secOf = {}, seenAll = {};
       mids.forEach((m, k) => {
         const old = prev[m], seen = new Map(((old && old.files) || []).map((f) => [f.url, f.firstSeen]));
-        const files = [];
-        for (const sec of contents[k] || []) for (const mod of sec.modules || []) {
+        seenAll[m] = { seen, old };
+        const files = [], have = new Set();
+        const add = (x) => { if (have.has(x.url) || files.length >= 400) return; have.add(x.url); x.firstSeen = seen.get(x.url) || (old ? now : x.firstSeen); files.push(x); };
+        for (const sec of contents[k] || []) {
+          const sname = clean(sec.name) || '—';
+          for (const l of linksIn(sec.summary)) add({ title: l.label, url: l.url, ext: false, cm: `${MOODLE}/course/view.php?id=${m}`, section: sname, size: 0, name: l.name, firstSeen: now });
+          for (const mod of sec.modules || []) {
           const cm = `${MOODLE}/mod/${mod.modname}/view.php?id=${mod.id}`;
-          for (const f of (mod.modname === 'resource' || mod.modname === 'folder' || mod.modname === 'url') ? mod.contents || [] : []) {
+          secOf[mod.id] = sname;
+          for (const l of linksIn(mod.description)) add({ title: mod.modname === 'label' ? l.label : clean(`${mod.name} / ${l.label}`), url: l.url, ext: false, cm, section: sname, size: 0, name: l.name, firstSeen: now });
+          const kept = (mod.modname === 'resource' || mod.modname === 'folder' || mod.modname === 'url') ? mod.contents || []
+            : (mod.modname === 'page' || mod.modname === 'book') ? (mod.contents || []).filter((f) => f.type === 'file' && !/\.(html?|png|jpe?g|gif|svg|css)$/i.test(f.filename || '')) : [];
+          for (const f of kept) {
             if (f.type !== 'file' && f.type !== 'url') continue;
             const title = mod.modname === 'folder' ? clean(`${mod.name} / ${(f.filepath || '/').slice(1)}${f.filename}`) : clean(mod.name);
             const t0 = f.timemodified ? new Date(f.timemodified * 1000).toISOString() : now;
-            files.push({ title, url: f.fileurl, ext: f.type === 'url', cm, section: clean(sec.name) || '—', size: f.filesize || 0, name: f.filename,
-              firstSeen: seen.get(f.fileurl) || (old ? now : t0) });
-            if (files.length >= 400) break;
+            add({ title: (mod.modname === 'page' || mod.modname === 'book') ? clean(`${mod.name} / ${f.filename}`) : title, url: f.fileurl, ext: f.type === 'url', cm, section: sname, size: f.filesize || 0, name: f.filename, firstSeen: t0 });
+          }
           }
         }
-        out[m] = { files: contents[k] ? files : (old ? old.files : []), assigns: [], quizzes: [], at: now };
+        out[m] = { files: contents[k] ? files : (old ? old.files : []), assigns: [], quizzes: [], at: now, ok: !!contents[k] };
       });
-      for (const c of ar.courses || []) if (out[c.id]) out[c.id].assigns = (c.assignments || []).map((a) => ({ id: a.id, cm: a.cmid, name: clean(a.name), due: a.duedate || 0 }));
+      // Consegne: il foglio della serie spesso è allegato alla consegna stessa; il punteggio massimo serve per il bonus.
+      for (const c of ar.courses || []) {
+        const o = out[c.id]; if (!o) continue;
+        o.assigns = (c.assignments || []).map((a) => ({ id: a.id, cm: a.cmid, name: clean(a.name), due: a.duedate || 0, max: +a.grade > 0 ? +a.grade : 0 }));
+        if (!o.ok) continue;
+        const { seen, old } = seenAll[c.id], have = new Set(o.files.map((f) => f.url));
+        for (const a of c.assignments || []) {
+          const cm = `${MOODLE}/mod/assign/view.php?id=${a.cmid}`, sname = secOf[a.cmid] || clean(a.name);
+          const list = (a.introattachments || []).map((f) => ({ url: f.fileurl, name: f.filename, size: f.filesize || 0, t: f.timemodified, label: f.filename }))
+            .concat(linksIn(a.intro).map((l) => Object.assign(l, { size: 0 })));
+          for (const f of list) {
+            if (!f.url || have.has(f.url)) continue; have.add(f.url);
+            const t0 = f.t ? new Date(f.t * 1000).toISOString() : now;
+            o.files.push({ title: clean(`${a.name} / ${f.label}`), url: f.url, ext: false, cm, section: sname, size: f.size, name: f.name, firstSeen: seen.get(f.url) || (old ? now : t0) });
+          }
+        }
+      }
       for (const q of qr.quizzes || []) if (out[q.course]) out[q.course].quizzes.push({ id: q.id, cm: q.coursemodule, name: clean(q.name), close: q.timeclose || 0, max: +q.grade || 0, best: null, pass: 0 });
       // Stato delle consegne recenti e voti migliori dei quiz.
       const soon = Date.now() / 1000 - 21 * 864e2;
       const jobs = [];
       Object.values(out).forEach((o) => {
-        o.assigns.filter((a) => a.due > soon).slice(0, 25).forEach((a) => jobs.push(mws('mod_assign_get_submission_status', { assignid: a.id })
-          .then((r) => { const s = (r.lastattempt && (r.lastattempt.submission || r.lastattempt.teamsubmission)) || {}; a.status = s.status || ''; }).catch(() => {})));
+        o.assigns.filter((a) => a.due > soon || a.max).slice(-40).forEach((a) => jobs.push(mws('mod_assign_get_submission_status', { assignid: a.id })
+          .then((r) => { const s = (r.lastattempt && (r.lastattempt.submission || r.lastattempt.teamsubmission)) || {}; a.status = s.status || '';
+            const g = r.feedback && r.feedback.grade && r.feedback.grade.grade; if (g !== undefined && g !== null && g !== '' && +g >= 0) a.got = +g; }).catch(() => {})));
         o.quizzes.slice(0, 30).forEach((q) => jobs.push(mws('mod_quiz_get_user_best_grade', { quizid: q.id })
           .then((r) => { if (r.hasgrade) q.best = +r.grade; if (r.gradetopass) q.pass = +r.gradetopass; }).catch(() => {})));
       });
@@ -537,8 +573,15 @@
       const x = cu.series.length && seriesFor(cu, a.name); if (!x) continue;
       if (a.status === 'submitted' && (x.status === 'todo' || x.status === 'done')) { x.status = 'submitted'; ch = true; }
       if (!x.due && a.due) { x.due = toLocal(a.due); ch = true; }
+      if (a.max && !String(x.max || '').trim()) { x.max = fmt(a.max); ch = true; }
+      if (a.got !== undefined) {
+        const got = String(+a.got.toFixed(3));
+        if (got !== x.mGot) { if (!filled(x) || x.got === x.mGot) x.got = got; x.mGot = got; ch = true; }
+        if (x.status !== 'corrected' && x.got === got) { x.status = 'corrected'; ch = true; }
+      }
     }
-    if (bonusRule(id).source === 'quiz' && cu.autoQuiz !== false && m.quizzes.length) {
+    const src = bonusRule(id).source;
+    if (src !== 'series' && cu.autoQuiz !== false && m.quizzes.length) {
       const p = preset(id) || {};
       for (const q of m.quizzes) {
         const n = firstNum(q.name);
@@ -550,7 +593,10 @@
         if (q.best !== null) {
           const g = `${fmt(q.best)}/${fmt(q.max)}`;
           if (x.mgrade !== g) { x.mgrade = g; ch = true; }
-          const got = !q.pass && p.quizMax && q.max ? String(+(q.best / q.max * p.quizMax).toFixed(3)) : '';
+          // Con «serie + quiz» contano i punti veri del quiz; altrimenti, se la regola dà un valore fisso per quiz, si scala.
+          const raw = !p.quizMax && (src === 'both' || !q.pass);
+          const got = p.quizMax && q.max && !q.pass ? String(+(q.best / q.max * p.quizMax).toFixed(3)) : raw ? String(+q.best.toFixed(3)) : '';
+          if (raw && q.max && !String(x.max || '').trim()) { x.max = fmt(q.max); ch = true; }
           if (got && x.mGot !== got) { if (!filled(x) || x.got === x.mGot) x.got = got; x.mGot = got; ch = true; }
           const st = q.pass ? (q.best >= q.pass ? 'passed' : 'failed') : 'done';
           if (x.mSt !== st) { if (x.status === 'todo' || x.status === x.mSt) x.status = st; x.mSt = st; ch = true; }
@@ -1296,7 +1342,8 @@
     // Bonus
     const p = preset(id), bc = bonusCalc(id), r = bc.r, siteTexts = siteBonusTexts(ix);
     const siteNew = cu.bonusPrev && cu.bonusSeen && cu.bonusPrev !== cu.bonusSeen;
-    const quizBody = r.source !== 'quiz' ? `<p class="muted small">${t('c.bonusFromSeries')}</p>` : `
+    const quizBody = r.source === 'series' ? `<p class="muted small">${t('c.bonusFromSeries')}</p>` : `
+      ${r.source === 'both' ? `<p class="muted small">${t('c.bonusBoth')}</p>` : ''}
       <h4>${t('quiz.title')}</h4>
       ${cu.quiz.length ? `<p class="muted small">${t('quiz.hint')}</p>` + itemRows(id, 'quiz') : `<p class="muted small">${t('quiz.empty')}</p>`}
       ${!cu.quiz.length && p && p.quiz ? `<button class="btn" data-action="quiz-create" data-id="${id}">${t('quiz.create', { n: p.quiz })}</button>` : ''}
@@ -1307,6 +1354,7 @@
     const result = r.type === 'unknown' ? '' : `
       <div class="progress"><div style="width:${Math.min(100, bc.progress * 100)}%" class="${bc.progress >= 1 ? 'ok' : ''}"></div></div>
       <p><b>${t('b.points', { p: fmt(bc.P) })}${bc.pct !== null && bc.M ? ` / ${fmt(bc.M)} (${fmt(bc.pct)}%)` : ''}</b>
+        ${bc.Ps !== null ? `<br><span class="muted small">${t('b.split', { s: fmt(bc.Ps), q: fmt(bc.Pq) })}</span>` : ''}
         ${bc.bonus !== null ? `<br>${t('b.now', { b: f4(bc.bonus.toFixed(3)) })}${bc.max ? ` · ${t('b.max', { m: f4(bc.max) })}` : ''}` : ''}
         <br>${bc.progress >= 1 ? t('b.reached') : bc.left ? t('b.left', { n: fmt(bc.left) }) : ''}</p>`;
     const field = (f) => `<label class="field">${t('b.' + f)}<input type="number" inputmode="decimal" step="any" value="${esc(r[f])}" data-change="brule" data-id="${id}" data-f="${f}"></label>`;
@@ -1318,7 +1366,7 @@
       ${siteTexts.length ? `<details class="site" id="site-${id}"><summary>📄 ${t('b.site')}${siteNew ? ' <span class="tag new">!</span>' : ''}</summary>
         ${siteNew ? `<p class="warn small">${t('b.siteNew')}</p>` : ''}${siteTexts.map((x) => `<blockquote>${esc(x)}</blockquote>`).join('')}</details>` : ''}
       <details id="rule-${id}"><summary>⚙️ ${t('b.ruleEdit')}</summary><div class="stack">
-        <label class="field">${t('b.source')}<select data-change="brule" data-id="${id}" data-f="source">${['series', 'quiz'].map((k) => `<option value="${k}" ${r.source === k ? 'selected' : ''}>${t('b.src.' + k)}</option>`).join('')}</select></label>
+        <label class="field">${t('b.source')}<select data-change="brule" data-id="${id}" data-f="source">${['series', 'quiz', 'both'].map((k) => `<option value="${k}" ${r.source === k ? 'selected' : ''}>${t('b.src.' + k)}</option>`).join('')}</select></label>
         <label class="field">${t('b.type')}<select data-change="brule" data-id="${id}" data-f="type">${BTYPES.map((k) => `<option value="${k}" ${r.type === k ? 'selected' : ''}>${t('b.t.' + k)}</option>`).join('')}</select></label>
         ${BFIELDS[r.type].length ? `<div class="two2">${BFIELDS[r.type].map(field).join('')}</div>` : ''}
         ${b.rule && p ? `<button class="btn ghost small" data-action="brule-reset" data-id="${id}">${t('b.ruleReset')}</button>` : ''}</div></details>
