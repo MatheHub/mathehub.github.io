@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": null,
     "type": "graded semester performance",
     "extra": "Es wird eine Prüfung stattfinden (üblicher Prüfungsmodus: mündlich 20 Minuten; erkundigen Sie sich beim Examinator/bei der Examinatorin über die Details!) / There will be an examination (usual mode of examination: oral 20 minutes; ask the examiner for details!)"
   },
+  "groups": [
+
+  ],
   "bonusGuess": null,
   "number": "401-3502-75L"
 }

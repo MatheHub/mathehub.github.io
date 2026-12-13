@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "oral 20 minutes",
     "type": "session examination",
     "extra": "Prüfungssprache: Deutsch oder Englisch / Language of examination: English or German"
   },
+  "groups": [
+
+  ],
   "bonusGuess": null,
   "number": "401-4115-00L"
 }

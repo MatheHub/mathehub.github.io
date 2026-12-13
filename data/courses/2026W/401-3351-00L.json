@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "written 180 minutes",
     "type": "session examination",
     "extra": "Students who have got a definitive result for 401-3352-09S An Introduction to Partial Differential Equations (FS 2024) must not register for the exam."
   },
+  "groups": [
+
+  ],
   "bonusGuess": null,
   "number": "401-3351-00L"
 }

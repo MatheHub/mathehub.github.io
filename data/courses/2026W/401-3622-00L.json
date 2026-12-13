@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "written 120 minutes",
     "type": "session examination",
     "extra": "Credits cannot be recognised for both courses 401-3622-00L Statistical Modelling and 401-0649-00L Applied Statistical Regression in the Mathematics Bachelor and Master programmes (to be precise: one course in the Bachelor and the other course in the Master is also forbidden)."
   },
+  "groups": [
+
+  ],
   "bonusGuess": null,
   "number": "401-3622-00L"
 }

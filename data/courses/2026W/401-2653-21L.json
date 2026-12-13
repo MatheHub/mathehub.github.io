@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "written 180 minutes",
     "type": "session examination",
     "extra": "During the semester, students can earn a bonus of 0.25 grade points by actively participating in the exercises and presenting their solutions for the homework. The bonus is added to the (unrounded) grade for the final examination. Further details regarding the bonus can be found on the course website. The session examination includes theoretical problems (to be completed on paper) and implementation tasks (to be completed in the MATLAB on a computer provided by the ETH)."
   },
+  "groups": [
+
+  ],
   "bonusGuess": {
     "source": "series",
     "type": "unknown",

@@ -3108,7 +3108,167 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-13T14:15:01Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+    {
+      "day": "tue",
+      "from": "12:45",
+      "to": "13:30",
+      "room": "",
+      "ta": "Joscha Rotzer"
+    },
+    {
+      "day": "mon",
+      "from": "14:15",
+      "to": "16:00",
+      "room": "LFO C 13",
+      "ta": "Moritz Vogt"
+    },
+    {
+      "day": "mon",
+      "from": "14:15",
+      "to": "16:00",
+      "room": "ML E 12",
+      "ta": "Joel Gerlach",
+      "link": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe"
+    },
+    {
+      "day": "mon",
+      "from": "14:15",
+      "to": "16:00",
+      "room": "IFW A 34",
+      "ta": "Agnaaton Berisha",
+      "link": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC"
+    },
+    {
+      "day": "mon",
+      "from": "14:15",
+      "to": "16:00",
+      "room": "IFW C 31",
+      "ta": "Marija Cukic"
+    },
+    {
+      "day": "mon",
+      "from": "14:15",
+      "to": "16:00",
+      "room": "HG G 26.3",
+      "ta": "David Esguevillas Salguero",
+      "link": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "HG E 1.1",
+      "ta": "David Dvoretsky",
+      "link": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "HG D 7.1",
+      "ta": "Felix Zechner",
+      "link": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "ML H 44",
+      "ta": "Moritz Kessler"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "LFO C 13",
+      "ta": "Szymon Fliegner"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "HG G 26.1",
+      "ta": "Fabian Fong Schmid",
+      "link": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "HG E 33.5",
+      "ta": "Toprak Erakay",
+      "link": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "HG G 26.5",
+      "ta": "Mattis Franz Harling",
+      "link": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe"
+    },
+    {
+      "day": "tue",
+      "from": "16:15",
+      "to": "18:00",
+      "room": "ML J 37.1",
+      "ta": "Janis Wiederkehr",
+      "link": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP"
+    },
+    {
+      "day": "wed",
+      "from": "13:15",
+      "to": "14:00",
+      "room": "IFW A 32.1",
+      "ta": "Simon Häberli"
+    },
+    {
+      "day": "wed",
+      "from": "12:15",
+      "to": "13:00",
+      "room": "ML F 38",
+      "ta": "Emil Odermatt",
+      "link": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr"
+    },
+    {
+      "day": "wed",
+      "from": "12:15",
+      "to": "13:00",
+      "room": "ML F 34",
+      "ta": "Elias Tailor"
+    },
+    {
+      "day": "wed",
+      "from": "12:15",
+      "to": "13:00",
+      "room": "HG E 33.3",
+      "ta": "Femi Hegener"
+    },
+    {
+      "day": "wed",
+      "from": "10:15",
+      "to": "12:00",
+      "room": "HG F 26.1",
+      "ta": "Yu Zhu"
+    },
+    {
+      "day": "wed",
+      "from": "10:15",
+      "to": "12:00",
+      "room": "LEE D 105",
+      "ta": "Nils Loydl"
+    },
+    {
+      "day": "wed",
+      "from": "13:15",
+      "to": "14:00",
+      "room": "ML F 38",
+      "ta": "Jonas Hassler",
+      "link": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb"
+    }
+  ],
   "exam": {
     "mode": "written 150 minutes",
     "type": "session examination",

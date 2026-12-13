@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": null,
     "type": "no performance assessment",
     "extra": null
   },
+  "groups": [
+
+  ],
   "bonusGuess": null,
   "number": "401-0002-99L"
 }

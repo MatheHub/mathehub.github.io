@@ -235,7 +235,10 @@
     "revised: you pass a homework (there are two) if we see that you properly attempted all questions (except the bonus ones that are a service to you) and that you have attached the transcript of your LLM interactions. A genuine attempt entails showing your reasoning, intermediate steps, or explanation"
   ],
   "ok": true,
-  "checked": "2026-12-13T15:11:13Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+
+  ],
   "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=29286",
   "exam": {
     "mode": null,

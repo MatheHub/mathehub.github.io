@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "written 180 minutes",
     "type": "session examination",
     "extra": "Durch Bearbeitung der Übungsserien und Teilnahme an Kontrollfragen kann ein Bonus von maximal 0.25 Notenpunkten erarbeitet werden. Durch Bearbeitung der Übungsserien kann ein Bonus von maximal 0.15 Notenpunkten erarbeitet werden. Für eine erfolgreiche aktive Teilnahme wird erwartet, dass in jedem Semester 50% der Übungsserien selbständig bearbeitet und eingereicht wurden. Die Kontrollfragen werden in einen Notenbonus von maximal 0.1 umgerechnet. Die im Semester erreichten Punkte werden in einen Notenbonus von 0 bis 0.25 umgerechnet und anschliessend ungerundet zu der ungerundeten Note aus der Prüfung addiert. Der erreichte Notenbonus verfällt, sobald die Vorlesung neu gelesen wird."
   },
+  "groups": [
+
+  ],
   "bonusGuess": {
     "source": "series",
     "type": "unknown",

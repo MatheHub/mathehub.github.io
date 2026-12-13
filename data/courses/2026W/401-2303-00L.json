@@ -1546,7 +1546,93 @@
     "Problem sets will be uploaded on Wednesdays after the week's lectures and will be due the Friday (2.00pm) of the following week. Upload your solutions before the corresponding deadline using the SAM-up tool (please ensure your solutions are uploaded into the correct file). In each problem set there will be two starred exercises, each of which can provide up to 1 point. Points will be awarded by the TAs in case of correct solutions or of significant work. At the end of the semester, students who gained a sufficient amount of points (8+) will be eligible for a bonus on the final grade of the exam, up to 0.25. Please ensure your submitted work is legible!"
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+    {
+      "day": "tue",
+      "from": "12:00",
+      "to": "14:00",
+      "room": "NO C 44",
+      "ta": "Yu-Yuan Huang"
+    },
+    {
+      "day": "tue",
+      "from": "12:00",
+      "to": "14:00",
+      "room": "NO C 6",
+      "ta": "Simone Broggini"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "ETZ G 91",
+      "ta": "Elisabeth Gerstner"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "HG E 33.1",
+      "ta": "Chengjie Hu"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "HG E 41",
+      "ta": "Riccardo Celori"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "HG G 26.5",
+      "ta": "Jérôme Paschoud"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "LEE D 105",
+      "ta": "Iancu Scurtu"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "HG E 21",
+      "ta": "Tony Arnaboldi"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "ML F 38",
+      "ta": "Marius Sigrist"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "ML J 34.1",
+      "ta": "Cajetan Tulej"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "ML J 34.3",
+      "ta": "Laura Guatibonza Merino"
+    },
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "16:00",
+      "room": "NO C 6",
+      "ta": "Andreas Compagnoni"
+    }
+  ],
   "exam": {
     "mode": "written 120 minutes",
     "type": "session examination",

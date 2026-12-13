@@ -230,7 +230,33 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+    {
+      "day": "tue",
+      "from": "14:00",
+      "to": "15:00",
+      "room": "ML F 34",
+      "ta": "Roman Lemonde",
+      "link": "https://polybox.ethz.ch/index.php/s/JHonGBTmBE4fL5K"
+    },
+    {
+      "day": "tue",
+      "from": "15:00",
+      "to": "16:00",
+      "room": "ML H 41.1",
+      "ta": "Lukas Walti",
+      "link": "https://polybox.ethz.ch/index.php/s/EWxGTeozNTYWbjJ"
+    },
+    {
+      "day": "tue",
+      "from": "15:00",
+      "to": "16:00",
+      "room": "ML F 34",
+      "ta": "Ema Skottova",
+      "link": "https://polybox.ethz.ch/index.php/s/B6wTMrMdJSMM4R7"
+    }
+  ],
   "exam": {
     "mode": "written 120 minutes",
     "type": "session examination",

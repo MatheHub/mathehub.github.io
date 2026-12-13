@@ -293,7 +293,37 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T14:15:01Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+    {
+      "day": "thu",
+      "from": "13:15",
+      "to": "14:00",
+      "room": "HG E 22",
+      "ta": "Alexander West"
+    },
+    {
+      "day": "thu",
+      "from": "16:15",
+      "to": "17:00",
+      "room": "IFW A 32.1",
+      "ta": "Alexander West"
+    },
+    {
+      "day": "fri",
+      "from": "12:15",
+      "to": "13:00",
+      "room": "HG E 21",
+      "ta": "Diego Torres Tejeda"
+    },
+    {
+      "day": "fri",
+      "from": "13:15",
+      "to": "14:00",
+      "room": "HG E 21",
+      "ta": "Diego Torres Tejeda"
+    }
+  ],
   "exam": {
     "mode": "written 180 minutes",
     "type": "session examination",

@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "written 120 minutes",
     "type": "session examination",
     "extra": "The examination of this 2-yearly course is only offered in the two examination sessions directly following the course."
   },
+  "groups": [
+
+  ],
   "bonusGuess": null,
   "number": "401-4623-00L"
 }

@@ -12,12 +12,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T10:17:02Z",
+  "checked": "2026-12-13T16:57:46Z",
   "exam": {
     "mode": "written 180 minutes",
     "type": "session examination",
     "extra": "A bonus to the final mark of 0.25 is possible by completing a sufficient number of homework exercises assigned throughout the semester. More details will be available a the beginning of the semester. Note that a grade of 6 is possible without this bonus."
   },
+  "groups": [
+
+  ],
   "bonusGuess": {
     "source": "series",
     "type": "unknown",

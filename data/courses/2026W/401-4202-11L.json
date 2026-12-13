@@ -227,7 +227,16 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T14:15:01Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+    {
+      "day": "mon",
+      "from": "14:00",
+      "to": "15:00",
+      "room": "HG D 5.2",
+      "ta": ""
+    }
+  ],
   "exam": {
     "mode": "oral 20 minutes",
     "type": "session examination",

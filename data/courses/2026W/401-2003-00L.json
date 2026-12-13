@@ -1233,7 +1233,44 @@
     "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
   ],
   "ok": true,
-  "checked": "2026-12-13T14:14:00Z",
+  "checked": "2026-12-13T16:57:46Z",
+  "groups": [
+    {
+      "day": "wed",
+      "from": "16:00",
+      "to": "18:00",
+      "room": "HG D 7.1",
+      "ta": "Persian Tursunov"
+    },
+    {
+      "day": "wed",
+      "from": "16:00",
+      "to": "18:00",
+      "room": "LFW B 1",
+      "ta": "Kyran Stoecklin"
+    },
+    {
+      "day": "wed",
+      "from": "16:00",
+      "to": "18:00",
+      "room": "LFW C 4",
+      "ta": "Pacifico Rodriguez"
+    },
+    {
+      "day": "wed",
+      "from": "16:00",
+      "to": "18:00",
+      "room": "LFW E 13",
+      "ta": "Andres Lopez Gutierrez"
+    },
+    {
+      "day": "wed",
+      "from": "16:00",
+      "to": "18:00",
+      "room": "RZ F 21",
+      "ta": "Marvin Ernst"
+    }
+  ],
   "exam": {
     "mode": "written 120 minutes",
     "type": "session examination",
