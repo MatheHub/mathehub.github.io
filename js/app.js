@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.5.0';
+  const VERSION = '0.5.1';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -494,8 +494,15 @@
       sheet(`<p><b>${esc(f.title)}</b></p><p class="warn small">${t('m.dlErr')}</p><a class="btn" href="${esc(f.cm)}" target="_blank" rel="noopener">🎓 ${t('m.inMoodle')}</a>`);
     }
   }
-  async function moodleConnect(token) {
-    MT = { token: token.trim() };
+  function parseToken(raw) {
+    const v = String(raw || '').trim(), m = v.match(/token=([A-Za-z0-9+\/=_-]+)/);
+    if (m) { try { const p = atob(decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/')).split(':::'); if (/^[a-f0-9]{32}$/i.test(p[1] || '')) return p[1]; } catch (e) { /* non è base64 */ } }
+    return /^[a-f0-9]{32}$/i.test(v) ? v : '';
+  }
+  async function moodleConnect(raw) {
+    const token = parseToken(raw);
+    if (!token) { H.MERR = 'format'; keep(render); return; }
+    MT = { token };
     try {
       const si = await mws('core_webservice_get_site_info');
       MT.userid = si.userid; MT.name = si.fullname; saveMT(); H.MERR = '';
@@ -505,12 +512,12 @@
   function moodleCard() {
     const st = H.MD.synced ? parseD(H.MD.synced) : null;
     if (!mOn() || MT.bad) return `<section class="card" id="moodle"><h3>🎓 Moodle</h3>
-      ${MT && MT.bad ? `<p class="warn small">${t('m.bad')}</p>` : ''}${H.MERR === 'invalidtoken' ? `<p class="warn small">${t('m.invalid')}</p>` : H.MERR === 'net' ? `<p class="warn small">${t('m.net')}</p>` : ''}
+      ${MT && MT.bad ? `<p class="warn small">${t('m.bad')}</p>` : ''}${H.MERR === 'format' ? `<p class="warn small">${t('m.format')}</p>` : H.MERR === 'invalidtoken' ? `<p class="warn small">${t('m.invalid')}</p>` : H.MERR === 'net' ? `<p class="warn small">${t('m.net')}</p>` : ''}
       <p class="small">${t('m.intro')}</p>
-      <ol class="small"><li>${t('m.s1')}</li><li>${t('m.s2')}</li><li>${t('m.s3')}</li></ol>
-      ${linkRow(t('m.keys'), MOODLE + '/user/managetoken.php', 'moodle-app2.let.ethz.ch', '🔑')}
+      <ol class="small"><li>${t('m.s1')}</li><li>${t('m.s2')}</li><li>${t('m.s3')}</li><li>${t('m.s4')}</li></ol>
+      ${linkRow(t('m.keys'), `${MOODLE}/admin/tool/mobile/launch.php?service=moodle_mobile_app&passport=${Math.floor(Math.random() * 1e9)}&urlscheme=moodlemobile&confirmed=1`, 'moodle-app2.let.ethz.ch', '🔑')}
       <form id="moodleform" class="stack" onsubmit="return false">
-        <input name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('m.ph')}" required>
+        <input name="token" type="password" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('m.ph')}" required>
         <button class="btn primary" data-action="moodle-connect">${t('m.connect')}</button></form>
       <p class="muted small">🔒 ${t('m.safe')}</p></section>`;
     return `<section class="card" id="moodle"><h3>🎓 Moodle</h3>

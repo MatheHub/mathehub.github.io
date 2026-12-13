@@ -81,3 +81,47 @@
     s.splice(i + 1, 0, G[l]);
   }
 })();
+/* 0.5.1: da Moodle 4.3 la pagina «Chiavi di sicurezza» mostra solo il nome della chiave.
+   La chiave si prende dal link che Moodle prepara per l'app ufficiale dopo il login. */
+(function () {
+  const S = window.HUB.STRINGS;
+  Object.assign(S.it, {
+    'm.s1': 'Tocca «Ottieni la chiave da Moodle» qui sotto e fai il login ETH.',
+    'm.s2': 'Se Safari dice che non può aprire la pagina, tocca OK; se chiede di aprire l\'app Moodle, tocca Annulla.',
+    'm.s3': 'Sulla pagina di Moodle tieni premuto il link al centro della pagina e scegli «Copia link» (su Mac: tasto destro › Copia link).',
+    'm.s4': 'Torna qui, incolla il link nel campo e tocca «Collega».',
+    'm.keys': 'Ottieni la chiave da Moodle', 'm.ph': 'Link copiato (moodlemobile://token=…)',
+    'm.format': 'Questo non è il link giusto: deve iniziare con «moodlemobile://token=». Copia il link, non il testo, e niente dalla pagina «Chiavi di sicurezza».',
+    'm.invalid': 'Moodle non accetta questa chiave: rifai i passi e copia un link nuovo.',
+    'm.safe': 'Il link contiene una chiave che dà accesso al tuo Moodle come l\'app ufficiale: non mandarlo a nessuno. Nell\'app la chiave resta solo su questo dispositivo, va solo a Moodle e non finisce nel backup. Per bloccarla: Moodle › Preferenze › Chiavi di sicurezza › Zurücksetzen.',
+  });
+  Object.assign(S.de, {
+    'm.s1': 'Tippe unten auf «Schlüssel von Moodle holen» und melde dich mit dem ETH-Login an.',
+    'm.s2': 'Sagt Safari, die Seite könne nicht geöffnet werden, tippe auf OK; fragt es, ob die Moodle-App geöffnet werden soll, tippe auf Abbrechen.',
+    'm.s3': 'Halte auf der Moodle-Seite den Link in der Seitenmitte gedrückt und wähle «Link kopieren» (Mac: Rechtsklick › Link kopieren).',
+    'm.s4': 'Komm zurück, füge den Link ins Feld ein und tippe auf «Verbinden».',
+    'm.keys': 'Schlüssel von Moodle holen', 'm.ph': 'Kopierter Link (moodlemobile://token=…)',
+    'm.format': 'Das ist nicht der richtige Link: Er muss mit «moodlemobile://token=» beginnen. Kopiere den Link, nicht den Text, und nichts von der Seite «Sicherheitsschlüssel».',
+    'm.invalid': 'Moodle akzeptiert diesen Schlüssel nicht: Wiederhole die Schritte und kopiere einen neuen Link.',
+    'm.safe': 'Der Link enthält einen Schlüssel, der Zugriff auf dein Moodle gibt wie die offizielle App: Schicke ihn niemandem. In der App bleibt der Schlüssel nur auf diesem Gerät, geht nur an Moodle und kommt nicht ins Backup. Zum Sperren: Moodle › Einstellungen › Sicherheitsschlüssel › Zurücksetzen.',
+  });
+  Object.assign(S.en, {
+    'm.s1': 'Tap «Get the key from Moodle» below and log in with your ETH account.',
+    'm.s2': 'If Safari says it cannot open the page, tap OK; if it asks to open the Moodle app, tap Cancel.',
+    'm.s3': 'On the Moodle page, long-press the link in the middle of the page and choose «Copy Link» (on a Mac: right-click › Copy Link).',
+    'm.s4': 'Come back, paste the link into the field and tap «Connect».',
+    'm.keys': 'Get the key from Moodle', 'm.ph': 'Copied link (moodlemobile://token=…)',
+    'm.format': 'This is not the right link: it must start with «moodlemobile://token=». Copy the link, not the text, and nothing from the «Security keys» page.',
+    'm.invalid': 'Moodle does not accept this key: repeat the steps and copy a new link.',
+    'm.safe': 'The link contains a key that gives access to your Moodle like the official app: never send it to anyone. In the app the key stays only on this device, goes only to Moodle and is not in the backup. To block it: Moodle › Preferences › Security keys › Reset.',
+  });
+  const steps = {
+    it: '<ol class="steps"><li>Vai in <b>Altro › Impostazioni › 🎓 Moodle</b> e tocca <b>Ottieni la chiave da Moodle</b>; fai il login.</li><li>Sulla pagina di Moodle tieni premuto il link al centro della pagina, scegli <b>Copia link</b>, torna nell\'app e incollalo.</li></ol>',
+    de: '<ol class="steps"><li>Gehe zu <b>Mehr › Einstellungen › 🎓 Moodle</b> und tippe auf <b>Schlüssel von Moodle holen</b>; melde dich an.</li><li>Halte auf der Moodle-Seite den Link in der Seitenmitte gedrückt, wähle <b>Link kopieren</b>, geh zurück in die App und füge ihn ein.</li></ol>',
+    en: '<ol class="steps"><li>Go to <b>More › Settings › 🎓 Moodle</b> and tap <b>Get the key from Moodle</b>; log in.</li><li>On the Moodle page, long-press the link in the middle of the page, choose <b>Copy Link</b>, go back to the app and paste it.</li></ol>',
+  };
+  for (const l in steps) {
+    const s = window.HUB.GUIDE[l].sections, i = s.findIndex((q) => q[0] === 'moodle');
+    if (i >= 0) s[i] = [s[i][0], s[i][1], s[i][2].replace(/<ol class="steps">[\s\S]*?<\/ol>/, steps[l])];
+  }
+})();
