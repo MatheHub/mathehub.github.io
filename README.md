@@ -40,3 +40,15 @@ I dati dell'utente restano solo nel browser (`localStorage`); in Impostazioni si
 ruby -run -e httpd eth-hub -p 8765
 ```
 Poi apri http://localhost:8765.
+
+## Notifiche push (server/)
+Il server è un Cloudflare Worker gratuito (`server/worker.js`, `server/webpush.js`), con un archivio KV per le iscrizioni
+e un timer ogni 15 minuti che invia i promemoria e avvisa dei file nuovi letti da `data/courses/`.
+L'indirizzo e la chiave pubblica sono in `js/data.js` (`HUB.PUSH_URL`, `HUB.PUSH_KEY`); la chiave privata è solo su Cloudflare.
+
+Per ripubblicarlo dopo una modifica (serve Node.js):
+```bash
+cd server && npm install && npx wrangler login && npx wrangler deploy
+```
+Le chiavi si creano una sola volta con `node keys.mjs | npx wrangler secret put VAPID_PRIVATE`
+(poi la chiave pubblica di `vapid-public.txt` va in `wrangler.toml` e in `js/data.js`): cambiarle obbliga tutti a riattivare le notifiche.

@@ -200,3 +200,8 @@ HUB.BONUS = {
     num1: { source: 'series', type: 'unknown', cap: 0.25, note: 'bn.num1' },
   },
 };
+
+/* Server delle notifiche push (cartella server/, su Cloudflare Workers).
+   Vuoti finché il server non è pubblicato: l'app mostra «in arrivo». */
+window.HUB.PUSH_URL = 'https://mathe-hub-push.wsdvvkfjjs.workers.dev';
+window.HUB.PUSH_KEY = 'BE-AnVVfPQiGZS3c_ALRFms7Ubf-AVyCDHnrqNOlvTwrwPBxjrRs43QeEiczxpNTPxxi9yg4y0dg85gZbvgCK98';

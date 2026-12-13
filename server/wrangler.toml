@@ -1,0 +1,18 @@
+# Server delle notifiche di Mathe Hub (Cloudflare Workers, piano gratuito).
+name = "mathe-hub-push"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+APP_ORIGIN = "https://wsdvvkfjjs-code.github.io"
+DATA_URL = "https://wsdvvkfjjs-code.github.io/mathe-hub/data"
+VAPID_SUBJECT = "https://wsdvvkfjjs-code.github.io/mathe-hub/"
+VAPID_PUBLIC = "BE-AnVVfPQiGZS3c_ALRFms7Ubf-AVyCDHnrqNOlvTwrwPBxjrRs43QeEiczxpNTPxxi9yg4y0dg85gZbvgCK98"
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "820b94b297094b978c1adbaa95b594d9"

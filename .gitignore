@@ -1,3 +1,5 @@
 .DS_Store
 *.json.bak
 mathehub-backup-*.json
+server/node_modules/
+server/.wrangler/

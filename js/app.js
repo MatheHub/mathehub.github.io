@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.5.2';
+  const VERSION = '0.6.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -29,7 +29,7 @@
       if (c.bonus) delete c.bonus.items;
     }
   }
-  function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+  function save() { localStorage.setItem(KEY, JSON.stringify(S)); if (H.pushLater) H.pushLater(); }
   H.lang = S.lang;
 
   /* ---------- Utilità ---------- */
@@ -555,6 +555,105 @@
       <p class="muted small">🔒 ${t('m.safe')}</p></section>`;
   }
 
+  /* ---------- Notifiche push: il server (Cloudflare) invia promemoria e avvisi di file nuovi ---------- */
+  const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const pushReady = () => !!(H.PUSH_URL && H.PUSH_KEY);
+  const PREM = ['3h', '1d', '1d+3h'];
+  const pushPrefs = () => Object.assign({ on: false, files: true, deadlines: true, exams: true, rem: '1d+3h' }, S.push || {});
+  async function pushSub() {
+    if (!canPush()) return null;
+    const reg = await navigator.serviceWorker.getRegistration();
+    return reg ? reg.pushManager.getSubscription() : null;
+  }
+  // Promemoria già pronti (ora, titolo, testo): il server li invia all'ora giusta anche ad app chiusa.
+  function pushReminders() {
+    const P = pushPrefs(), now = Date.now(), lim = now + 60 * 864e5, out = [];
+    const add = (t, title, body, url, k) => { if (t > now && t < lim) out.push({ t, title, body, url, k }); };
+    for (const x of deadlines({ admin: true, holidays: false })) {
+      const url = x.course ? `#/course/${x.course}` : '#/deadlines';
+      if (x.type === 'exam') {
+        if (!P.exams) continue;
+        [7 * 864e5, 864e5].forEach((o) => add(x.date - o, `🎯 ${x.title}`, `${fmtDate(x.date, true)}${x.room ? ' · ' + x.room : ''}`, url + '#exam', 'exam'));
+      } else if (x.type === 'admin') {
+        if (!P.exams || !(x.a.important || x.a.kind === 'exam' || x.a.kind === 'enrol')) continue;
+        const d = new Date(x.date); d.setDate(d.getDate() - 1); d.setHours(9, 0, 0, 0);
+        add(d.getTime(), `🏛️ ${x.title}`, x.end ? `${fmtDate(x.date)} – ${fmtDate(x.end)}` : fmtDate(x.date), url, 'admin');
+      } else {
+        if (!P.deadlines) continue;
+        const icon = { quiz: '🧩', mquiz: '🧩', massign: '📤' }[x.type] || '📝';
+        const offs = P.rem === '3h' ? [3 * 3600e3] : P.rem === '1d' ? [864e5] : [864e5, 3 * 3600e3];
+        offs.forEach((o) => add(x.date - o, `${icon} ${x.title}`, t('push.due', { when: fmtDate(x.date, true) }), url, 'due'));
+      }
+    }
+    return out.sort((a, b) => a.t - b.t);
+  }
+  let pushTimer = null;
+  const pushLater = () => { if (pushPrefs().on) { clearTimeout(pushTimer); pushTimer = setTimeout(() => pushSync(false), 3000); } };
+  async function pushSync(force) {
+    const P = pushPrefs();
+    if (!P.on || !pushReady() || !location.protocol.startsWith('http')) return;
+    const sub = await pushSub();
+    if (!sub) { S.push = Object.assign(P, { on: false }); localStorage.setItem(KEY, JSON.stringify(S)); return; }
+    const body = { sub: sub.toJSON(), lang: H.lang, semkez: term().semkez, prefs: { files: P.files },
+      courses: S.active.map(course).filter((c) => c && c.number).map((c) => ({ n: c.number, id: c.id, t: c.title })), rem: pushReminders() };
+    const txt = JSON.stringify(body), day = new Date().toDateString();
+    let h = 0; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0;
+    const sig = `${h}|${day}`;
+    if (!force && localStorage.getItem('mathehub.pushsig') === sig) return;
+    try {
+      const r = await fetch(H.PUSH_URL + '/sub', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: txt });
+      if (r.ok) localStorage.setItem('mathehub.pushsig', sig);
+    } catch (e) { /* riprovo alla prossima apertura */ }
+  }
+  async function pushOn() {
+    H.PERR = '';
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { H.PERR = 'denied'; keep(render); return; }
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        const k = H.PUSH_KEY.replace(/-/g, '+').replace(/_/g, '/');
+        const key = Uint8Array.from(atob(k + '='.repeat((4 - (k.length % 4)) % 4)), (c) => c.charCodeAt(0));
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      }
+      S.push = Object.assign(pushPrefs(), { on: true }); save();
+      await pushSync(true);
+      await pushTest();
+    } catch (e) { H.PERR = 'fail'; }
+    keep(render);
+  }
+  async function pushOff() {
+    const sub = await pushSub().catch(() => null);
+    if (sub) {
+      fetch(H.PUSH_URL + '/unsub', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+      await sub.unsubscribe().catch(() => {});
+    }
+    S.push = Object.assign(pushPrefs(), { on: false }); save(); localStorage.removeItem('mathehub.pushsig'); keep(render);
+  }
+  async function pushTest() {
+    const sub = await pushSub(); if (!sub) return;
+    await fetch(H.PUSH_URL + '/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+  }
+  function pushCard() {
+    const P = pushPrefs();
+    const head = `<section class="card" id="notif"><h3>🔔 ${t('push.title')}</h3>`;
+    if (!pushReady()) return head + `<p class="muted small">${t('push.soon')}</p></section>`;
+    if ((isIPhone || isIPad) && !isStandalone()) return head + `<p class="small">${t('push.install')}</p><a class="small" href="#/guide">${t('push.howInstall')} ›</a></section>`;
+    if (!canPush()) return head + `<p class="muted small">${t('push.unsupported')}</p></section>`;
+    const chk = (f) => `<label class="check"><input type="checkbox" ${P[f] ? 'checked' : ''} data-change="push-pref" data-f="${f}"> ${t('push.k.' + f)}</label>`;
+    return head + `${chk('files')}${chk('deadlines')}
+      ${P.deadlines ? `<label class="field">${t('push.when')}<select data-change="push-pref" data-f="rem">${PREM.map((k) => `<option value="${k}" ${P.rem === k ? 'selected' : ''}>${t('push.r.' + k.replace('+', '_'))}</option>`).join('')}</select></label>` : ''}
+      ${chk('exams')}
+      ${H.PERR ? `<p class="warn small">${t('push.err.' + H.PERR)}</p>` : ''}
+      ${P.on ? `<p>✅ ${t('push.on')}</p><button class="btn" data-action="push-test">${t('push.test')}</button>
+        <button class="btn ghost danger small" data-action="push-off">${t('push.off')}</button>`
+        : `<button class="btn primary" data-action="push-on">🔔 ${t('push.enable')}</button>`}
+      <p class="muted small">🔒 ${t('push.privacy')}</p></section>`;
+  }
+
+  H.pushLater = pushLater;
+
   /* ---------- Layout ---------- */
   const TABS = [['courses', '📚'], ['timetable', '🗓️'], ['deadlines', '⏰'], ['planner', '🎓'], ['more', '☰']];
   function layout(title, body, opts = {}) {
@@ -1043,6 +1142,7 @@
         <button class="btn" data-action="export">⬆︎ ${t('set.export')}</button>
         <label class="btn ghost file">⬇︎ ${t('set.import')}<input type="file" accept="application/json,.json" data-change="import"></label></section>
       ${moodleCard()}
+      ${pushCard()}
       <button class="btn ghost danger" data-action="reset">${t('set.reset')}</button>
       <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more', back: '#/more' });
   }
@@ -1143,6 +1243,9 @@
       case 'mshare': if (H.MBLOB) navigator.share({ files: [H.MBLOB.file] }).catch(() => {}); break;
       case 'sheet-close': { const d = document.getElementById('sheet'); if (d) d.hidden = true; break; }
       case 'moodle-connect': { const d = formData('moodleform'); if (!(d.token || '').trim()) return; el.disabled = true; el.textContent = '⏳'; moodleConnect(d.token); break; }
+      case 'push-on': pushOn(); break;
+      case 'push-off': pushOff(); break;
+      case 'push-test': pushTest(); break;
       case 'moodle-sync': moodleSync(true); break;
       case 'moodle-off': if (confirm(t('m.offConfirm'))) { MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); H.MERR = ''; render(); } break;
       case 'dismiss-install': S.installDismissed = true; save(); render(); break;
@@ -1161,6 +1264,7 @@
       case 'brule': { const r = bonusRule(id), b = custom(id).bonus;
         b.rule = { source: r.source, type: r.type, rate: r.rate, cap: r.cap, need: r.need, value: r.value, pct: r.pct, [f]: el.value }; break; }
       case 'exam': { const cu = custom(id); cu.exam = Object.assign(cu.exam || {}, { [f]: el.value }); break; }
+      case 'push-pref': S.push = Object.assign(pushPrefs(), { [f]: el.type === 'checkbox' ? el.checked : el.value }); break;
       case 'moodle-course': custom(id).moodleId = el.value; save(); moodleSync(true); return;
       case 'auto-quiz': custom(id).autoQuiz = el.checked; if (el.checked) applyMoodle(id); break;
       case 'auto-series': custom(id).autoSeries = el.checked; if (el.checked) syncSeries(id); break;
@@ -1222,8 +1326,10 @@
   }
   window.addEventListener('hashchange', () => { visitFromHash(); render(); const a = location.hash.split('#')[2]; const el = a && document.getElementById(a); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); });
   if (S.active.map(syncSeries).some(Boolean)) save(); visitFromHash(); render();
-  loadIndex(); moodleSync();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadIndex(); moodleSync(); } });
+  loadIndex(); moodleSync(); pushSync(false);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadIndex(); moodleSync(); pushSync(false); } });
+  // Tocco su una notifica: il service worker chiede di aprire la pagina giusta.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && typeof e.data.go === 'string' && e.data.go.startsWith('#/')) location.hash = e.data.go; });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
