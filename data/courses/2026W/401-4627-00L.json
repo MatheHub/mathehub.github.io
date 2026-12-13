@@ -1,9 +1,112 @@
 {
   "pages": [
-
+    "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L"
   ],
   "files": [
-
+    {
+      "title": "Lecture 01",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture01.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 02",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture02.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 03",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture03.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 04",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture04.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 05",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture05.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 06 & 07",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture06.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 08",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture08.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 09",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture09.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 10",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture10.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture 11",
+      "url": "https://metaphor.ethz.ch/x/2025/hs/401-4627-00L/ex/Lecture11.pdf",
+      "cat": "notes",
+      "section": "Lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "High-Dimensional Probability, An Introduction with Applications in Data Science",
+      "url": "https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-2.pdf",
+      "cat": "other",
+      "section": "Literature",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "A Gentle Introduction to Empirical Process Theory and Applications",
+      "url": "https://sites.stat.columbia.edu/bodhi/Talks/Emp-Proc-Lecture-Notes.pdf",
+      "cat": "notes",
+      "section": "Related lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Lecture notes, Spring 2018 Statistics 210b Theoretical Statistics at UC Berkeley",
+      "url": "https://www.stat.berkeley.edu/~aditya/resources/FullNotes210BSpring2018.pdf",
+      "cat": "notes",
+      "section": "Related lecture notes",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    }
   ],
   "series": [
 
@@ -12,16 +115,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T19:09:28Z",
+  "checked": "2026-12-13T19:17:07Z",
+  "groups": [
+
+  ],
   "exam": {
     "mode": "written 120 minutes",
     "type": "session examination",
     "extra": "The written exam is/was offered only in the two sessions immediately following the course: Winter 2026 and Summer 2026."
   },
-  "groups": [
-
-  ],
   "bonusGuess": null,
-  "number": "401-4627-00L",
-  "waiting": true
+  "number": "401-4627-00L"
 }

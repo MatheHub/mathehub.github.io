@@ -1,9 +1,24 @@
 {
   "pages": [
-
+    "https://ti.inf.ethz.ch/ew/courses/TDASem25/index.html"
   ],
   "files": [
-
+    {
+      "title": "booklet",
+      "url": "https://ti.inf.ethz.ch/ew/courses/TDASem25/booklet.pdf",
+      "cat": "other",
+      "section": "Projects",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    },
+    {
+      "title": "Introduction to Topological Data Analysis",
+      "url": "https://ti.inf.ethz.ch/ew/courses/TDA23/Script.pdf",
+      "cat": "notes",
+      "section": "General",
+      "login": false,
+      "firstSeen": "2026-12-13T19:17:07Z"
+    }
   ],
   "series": [
 
@@ -12,16 +27,15 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T19:09:28Z",
+  "checked": "2026-12-13T19:17:07Z",
+  "groups": [
+
+  ],
   "exam": {
     "mode": null,
     "type": "graded semester performance",
     "extra": null
   },
-  "groups": [
-
-  ],
   "bonusGuess": null,
-  "number": "263-4511-00L",
-  "waiting": true
+  "number": "263-4511-00L"
 }

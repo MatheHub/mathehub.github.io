@@ -335,6 +335,8 @@ end
 # Il catalogo più recente in data/catalog/ (creato da indexer/discover.rb) dice quali corsi
 # esistono e dove sono i loro siti. Per ognuno scrive data/courses/<semkez>/<numero>.json.
 CATALOG_FILE = catalog_file
+now = Time.now
+FUTURE = File.basename(CATALOG_FILE, '.json') > (now.month >= 8 ? "#{now.year}W" : now.month == 1 ? "#{now.year - 1}W" : "#{now.year}S")
 CATALOG = JSON.parse(File.read(CATALOG_FILE))
 SEMKEZ = CATALOG['semkez']
 OUTDIR = File.join(ROOT, 'data', 'courses', SEMKEZ)
@@ -348,10 +350,11 @@ changed = 0
 CATALOG['courses'].each do |c|
   next unless ONLY.empty? || ONLY.include?(c['number'])
   pages = c['pages'] || [c['site']].compact.reject { |u| u =~ /moodle|vvz\.ethz/ }
-  # Sito dell'anno prima: si prova quello del semestre giusto (Metaphor), altrimenti si aspetta che esca.
+  # Semestre non ancora iniziato e sito dell'anno prima: si prova quello giusto (Metaphor), altrimenti si aspetta che esca.
+  # A semestre iniziato si legge il sito che c'è (alcuni corsi tengono davvero l'indirizzo vecchio).
   waiting = false
   pages = pages.map do |u|
-    next u unless stale_url?(u, SEMKEZ, c['number'])
+    next u unless FUTURE && stale_url?(u, SEMKEZ, c['number'])
     cur = "https://metaphor.ethz.ch/x/#{SEMKEZ.to_i}/#{SEMKEZ.end_with?('W') ? 'hs' : 'fs'}/#{c['number']}/"
     if u =~ /metaphor\.ethz\.ch/
       code, body = (http(cur) rescue [0, ''])
