@@ -146,9 +146,11 @@ export async function handleAccount(req, env, url, json) {
     const raw = await req.text();
     if (raw.length > 400 * 1024) return json({ error: 'size' }, 413);
     let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: 'json' }, 400); }
-    if (!b || typeof b.data !== 'object' || !b.data || Array.isArray(b.data)) return json({ error: 'data' }, 400);
+    // Senza dati va bene solo con un account (accesso con la vecchia passkey da un dispositivo senza dati): i dati arrivano dall'account.
+    const okData = b && b.data && typeof b.data === 'object' && !Array.isArray(b.data);
+    if (!b || (!okData && !(me && b.data === null))) return json({ error: 'data' }, 400);
     const acc = b.acc && typeof b.acc === 'object' ? { rev: +b.acc.rev || 0, dirty: !!b.acc.dirty, mt: str(b.acc.mt, 40), admin: !!b.acc.admin } : null;
-    const rec = { data: b.data, acc: me ? acc : null, uid: me ? me.uid : null, moodle: !!b.moodle, push: !!b.push, tour: str(b.tour, 12) };
+    const rec = { data: okData ? b.data : null, acc: me ? acc : null, uid: me ? me.uid : null, moodle: !!b.moodle, push: !!b.push, tour: str(b.tour, 12) };
     const code = b64u(rnd(18));
     await env.SUBS.put('mv:' + hex(await sha256(code)), JSON.stringify(rec), { expirationTtl: 600 });
     return json({ code });

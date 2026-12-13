@@ -122,3 +122,7 @@ Object.assign(window.HUB.STRINGS.en, {
   'mv.home': 'Add the app to the Home Screen from here and delete the old icon.', 'mv.passkey': 'Create a passkey for the new address: the old one only works for the previous address.', 'mv.passkeyBtn': 'Create passkey',
   'mv.moodle': 'Reconnect Moodle: the key never leaves the phone, so it was not moved.', 'mv.push': 'Turn notifications back on.', 'mv.go': 'Go', 'mv.ok': 'Done, close',
 });
+
+Object.assign(window.HUB.STRINGS.it, { 'mv.oldLogin': 'Account creato prima del 13 dicembre 2026? Accedi da qui' });
+Object.assign(window.HUB.STRINGS.de, { 'mv.oldLogin': 'Konto vor dem 13. Dezember 2026 erstellt? Hier anmelden' });
+Object.assign(window.HUB.STRINGS.en, { 'mv.oldLogin': 'Account created before 13 December 2026? Sign in here' });

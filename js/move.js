@@ -12,7 +12,11 @@
     try {
       const r = await fetch(window.HUB.PUSH_URL + '/move/take', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: m[1] }) });
       const d = await r.json();
-      if (r.ok && d.data) {
+      if (r.ok && !d.data && d.token) {
+        // Solo l'account (accesso con la vecchia passkey): i dati li porta l'app sincronizzando all'avvio.
+        localStorage.setItem('mathehub.account', JSON.stringify({ token: d.token, uid: d.uid, name: d.name, rev: 0, dirty: false }));
+        localStorage.setItem('mathehub.moved', JSON.stringify({ acc: true, moodle: !!d.moodle, push: !!d.push, at: new Date().toISOString() }));
+      } else if (r.ok && d.data) {
         let cur = null; try { cur = JSON.parse(localStorage.getItem('mathehub.v1') || 'null'); } catch (e) { /* niente */ }
         const ask = { it: 'Su questo indirizzo c\'è già una configurazione. Sostituirla con quella del vecchio indirizzo?', de: 'Hier gibt es schon Daten. Durch die der alten Adresse ersetzen?', en: 'There is already data here. Replace it with the data from the old address?' }[L];
         if (!(cur && cur.onboarded) || confirm(ask)) {

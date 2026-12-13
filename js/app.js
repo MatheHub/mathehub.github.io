@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.3';
+  const VERSION = '0.9.4';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -982,6 +982,8 @@
 
 
   /* ---------- Account con passkey e sincronizzazione ---------- */
+  // Account creati prima del trasloco: la passkey vale sul vecchio indirizzo, che fa l'accesso e passa l'account qui.
+  const OLD_LOGIN = 'https://wsdvvkfjjs-code.github.io/mathe-hub/?login=1';
   const AKEY = 'mathehub.account';
   let AC; try { AC = JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) { AC = null; }
   const saveAC = () => (AC ? localStorage.setItem(AKEY, JSON.stringify(AC)) : localStorage.removeItem(AKEY));
@@ -1116,6 +1118,7 @@
       <label class="field">${t('acc.name')}<input id="accname" maxlength="40" autocomplete="nickname" placeholder="${t('acc.namePh')}"></label>
       <button class="btn primary" data-action="acc-create">${t('acc.create')}</button>
       <button class="btn" data-action="acc-login">${t('acc.login')}</button>
+      <p class="small"><a href="${OLD_LOGIN}">${t('mv.oldLogin')}</a></p>
       <p class="muted small">${t('acc.privacy')}</p></section>`;
     if (!H.ME) loadMe();
     const creds = (H.ME && H.ME.creds) || [];
@@ -1239,7 +1242,7 @@
         <div class="card hero"><div class="logo">∑</div><p>${t('ob.welcome.text')}</p></div>
         <label class="field">${t('ob.lang')}${langSelect()}</label>
         <a class="btn primary" href="#/welcome/2">${t('common.next')}</a>
-        ${canPasskey() ? (prefetchLogin(), '') : ''}${canPasskey() ? `<button class="btn" data-action="acc-login-welcome">${t('acc.haveAccount')}</button>` : ''}
+        ${canPasskey() ? (prefetchLogin(), '') : ''}${canPasskey() ? `<button class="btn" data-action="acc-login-welcome">${t('acc.haveAccount')}</button><p class="small center"><a href="${OLD_LOGIN}">${t('mv.oldLogin')}</a></p>` : ''}
         <label class="btn ghost file">${t('ob.import')}<input type="file" accept="application/json,.json" data-change="import"></label>`, { noTabs: true });
     } else if (step === 2) {
       layout(t('ob.sem.title'), `${steps(2)}<p class="muted">${t('ob.sem.text')}</p>
