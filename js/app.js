@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.8.1';
+  const VERSION = '0.8.2';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -886,6 +886,7 @@
     const r = await fetch(H.PUSH_URL + path, { method: body ? 'POST' : 'GET', headers, body: body ? JSON.stringify(body) : undefined, keepalive: !!opts.keep });
     let d = {}; try { d = await r.json(); } catch (e) { /* risposta vuota */ }
     if (r.status === 401 && AC && !path.startsWith('/msg')) { AC = null; saveAC(); } // sessione scaduta o account eliminato
+    if (r.status === 403 && d.error === 'origin') throw new Error('origin');
     return [r.status, d];
   }
   const deviceLabel = () => (isIPhone ? 'iPhone' : isIPad ? 'iPad' : isAndroid ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Browser');
@@ -962,7 +963,7 @@
     return r;
   }
   // Messaggio con un codice breve della causa, per capire cosa non va.
-  const passErr = (e) => { console.warn('Passkey:', e); const c = e && e.message === 'unknown' ? 'acc.unknown' : e && e.message === 'wait' ? 'acc.wait' : e && e.name === 'NotAllowedError' ? 'acc.cancelled' : 'acc.err';
+  const passErr = (e) => { console.warn('Passkey:', e); const c = e && e.message === 'origin' ? 'acc.origin' : e && e.message === 'unknown' ? 'acc.unknown' : e && e.message === 'wait' ? 'acc.wait' : e && e.name === 'NotAllowedError' ? 'acc.cancelled' : 'acc.err';
     alert(t(c) + (c === 'acc.err' || c === 'acc.cancelled' ? ` (${String((e && (e.name !== 'Error' ? e.name + ': ' : '') + e.message) || e).slice(0, 120)})` : '')); };
   async function accCreate() {
     const name = (document.getElementById('accname') || {}).value || '';

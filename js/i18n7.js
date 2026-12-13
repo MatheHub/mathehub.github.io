@@ -92,3 +92,6 @@
 Object.assign(window.HUB.STRINGS.it, { 'c.nextDue': 'Prossima scadenza' });
 Object.assign(window.HUB.STRINGS.de, { 'c.nextDue': 'Nächste Abgabe' });
 Object.assign(window.HUB.STRINGS.en, { 'c.nextDue': 'Next deadline' });
+Object.assign(window.HUB.STRINGS.it, { 'acc.origin': 'Account e messaggi funzionano solo aprendo Mathe Hub dal suo indirizzo: https://wsdvvkfjjs-code.github.io/mathe-hub/' });
+Object.assign(window.HUB.STRINGS.de, { 'acc.origin': 'Konto und Nachrichten funktionieren nur, wenn du Mathe Hub über seine Adresse öffnest: https://wsdvvkfjjs-code.github.io/mathe-hub/' });
+Object.assign(window.HUB.STRINGS.en, { 'acc.origin': 'Account and messages only work when you open Mathe Hub from its address: https://wsdvvkfjjs-code.github.io/mathe-hub/' });

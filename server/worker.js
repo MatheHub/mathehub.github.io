@@ -80,7 +80,8 @@ export default {
     if (req.method === 'GET' && url.pathname === '/') return json(env, { app: 'mathe-hub-push', key: env.VAPID_PUBLIC });
     if (req.method === 'GET' && url.pathname === '/f') return proxyFile(req, env, url);
     if (/^\/(auth|me|sync|msg|admin)(\/|$)/.test(url.pathname)) {
-      if (req.headers.get('Origin') !== env.APP_ORIGIN) return json(env, { error: 'origin' }, 403);
+      // Da un altro indirizzo: rifiuta, ma in modo che l'app possa leggere il motivo e dirlo.
+      if (req.headers.get('Origin') !== env.APP_ORIGIN) return new Response(JSON.stringify({ error: 'origin', app: env.APP_ORIGIN + '/mathe-hub/' }), { status: 403, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' } });
       return handleAccount(req, env, url, (d, st) => json(env, d, st));
     }
     if (req.method !== 'POST') return json(env, { error: 'method' }, 405);
