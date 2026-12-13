@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.8.0';
+  const VERSION = '0.8.1';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -935,25 +935,35 @@
   }
   async function passkeyCreate(name) {
     const [st, o] = await api('/auth/reg/start', { name });
-    if (st !== 200) throw new Error(st === 429 ? 'wait' : 'net');
+    if (st !== 200) throw new Error(st === 429 ? 'wait' : 'net-' + st);
     const cred = await navigator.credentials.create({ publicKey: {
       challenge: UB64(o.challenge), rp: o.rp, user: { id: UB64(o.user.id), name: o.user.name, displayName: o.user.displayName },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'preferred' },
       attestation: 'none', timeout: 120000, excludeCredentials: (o.exclude || []).map((id) => ({ type: 'public-key', id: UB64(id) })) } });
     const [st2, r] = await api('/auth/reg/finish', { id: cred.id, clientDataJSON: B64(cred.response.clientDataJSON), attestationObject: B64(cred.response.attestationObject), label: deviceLabel() });
-    if (st2 !== 200) throw new Error('server');
+    if (st2 !== 200) throw new Error('server-' + (r.why || st2));
     return r;
   }
-  async function passkeyLogin() {
+  async function loginChallenge() {
+    if (H.LCH && Date.now() - H.LCH.at < 4 * 60e3) return [200, H.LCH];
     const [st, o] = await api('/auth/login/start', {});
-    if (st !== 200) throw new Error(st === 429 ? 'wait' : 'net');
+    if (st === 200) H.LCH = Object.assign(o, { at: Date.now() });
+    return [st, o];
+  }
+  function prefetchLogin() { if (canPasskey() && !AC && !(H.LCH && Date.now() - H.LCH.at < 3 * 60e3)) loginChallenge().catch(() => {}); }
+  async function passkeyLogin() {
+    const [st, o] = await loginChallenge();
+    H.LCH = null;
+    if (st !== 200) throw new Error(st === 429 ? 'wait' : 'net-' + st);
     const a = await navigator.credentials.get({ publicKey: { challenge: UB64(o.challenge), rpId: o.rpId, userVerification: 'preferred', timeout: 120000 } });
     const [st2, r] = await api('/auth/login/finish', { id: a.id, clientDataJSON: B64(a.response.clientDataJSON), authenticatorData: B64(a.response.authenticatorData), signature: B64(a.response.signature) });
-    if (st2 !== 200) throw new Error(st2 === 404 ? 'unknown' : 'server');
+    if (st2 !== 200) throw new Error(st2 === 404 ? 'unknown' : 'server-' + (r.why || st2));
     return r;
   }
-  const passErr = (e) => alert(t(e && e.name === 'NotAllowedError' ? 'acc.cancelled' : e && e.message === 'unknown' ? 'acc.unknown' : e && e.message === 'wait' ? 'acc.wait' : 'acc.err'));
+  // Messaggio con un codice breve della causa, per capire cosa non va.
+  const passErr = (e) => { console.warn('Passkey:', e); const c = e && e.message === 'unknown' ? 'acc.unknown' : e && e.message === 'wait' ? 'acc.wait' : e && e.name === 'NotAllowedError' ? 'acc.cancelled' : 'acc.err';
+    alert(t(c) + (c === 'acc.err' || c === 'acc.cancelled' ? ` (${String((e && (e.name !== 'Error' ? e.name + ': ' : '') + e.message) || e).slice(0, 120)})` : '')); };
   async function accCreate() {
     const name = (document.getElementById('accname') || {}).value || '';
     if (!name.trim()) { document.getElementById('accname').focus(); return; }
@@ -992,6 +1002,7 @@
   }
   function accountCard() {
     if (!canPasskey()) return `<section class="card"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.unsupported')}</p></section>`;
+    if (!AC) prefetchLogin();
     if (!AC) return `<section class="card"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.text')}</p>
       <label class="field">${t('acc.name')}<input id="accname" maxlength="40" autocomplete="nickname" placeholder="${t('acc.namePh')}"></label>
       <button class="btn primary" data-action="acc-create">${t('acc.create')}</button>
@@ -1119,7 +1130,7 @@
         <div class="card hero"><div class="logo">∑</div><p>${t('ob.welcome.text')}</p></div>
         <label class="field">${t('ob.lang')}${langSelect()}</label>
         <a class="btn primary" href="#/welcome/2">${t('common.next')}</a>
-        ${canPasskey() ? `<button class="btn" data-action="acc-login-welcome">${t('acc.haveAccount')}</button>` : ''}
+        ${canPasskey() ? (prefetchLogin(), '') : ''}${canPasskey() ? `<button class="btn" data-action="acc-login-welcome">${t('acc.haveAccount')}</button>` : ''}
         <label class="btn ghost file">${t('ob.import')}<input type="file" accept="application/json,.json" data-change="import"></label>`, { noTabs: true });
     } else if (step === 2) {
       layout(t('ob.sem.title'), `${steps(2)}<p class="muted">${t('ob.sem.text')}</p>

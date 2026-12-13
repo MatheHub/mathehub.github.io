@@ -170,7 +170,7 @@ export async function handleAccount(req, env, url, json) {
       await env.SUBS.put('user:' + p.u, JSON.stringify(user));
       const token = me ? null : await newSession(env, p.u);
       return json({ ok: true, token, uid: p.u, name: user.name, admin: isAdmin(env, p.u) });
-    } catch (e) { return json({ error: 'passkey', why: e.message }, 400); }
+    } catch (e) { console.log('registrazione rifiutata:', e.message, req.headers.get('User-Agent')); return json({ error: 'passkey', why: e.message }, 400); }
   }
   if (path === '/auth/login/start') {
     if (await limited(env, 'login:' + ip, 60, 3600)) return json({ error: 'wait' }, 429);
@@ -182,7 +182,7 @@ export async function handleAccount(req, env, url, json) {
       const cd = ub64u(b.clientDataJSON), c = checkClient(env, cd, 'webauthn.get');
       await readChallenge(env, c.challenge, 'login');
       const cred = await env.SUBS.get('cred:' + str(b.id, 400), 'json');
-      if (!cred) return json({ error: 'unknown' }, 404);
+      if (!cred) { console.log('login: passkey sconosciuta', req.headers.get('User-Agent')); return json({ error: 'unknown' }, 404); }
       const ad = ub64u(b.authenticatorData);
       await checkAuthData(env, ad);
       const signed = concat(ad, await sha256(cd));
@@ -194,7 +194,7 @@ export async function handleAccount(req, env, url, json) {
       const user = await env.SUBS.get('user:' + cred.uid, 'json');
       if (!user) return json({ error: 'unknown' }, 404);
       return json({ ok: true, token: await newSession(env, cred.uid), uid: cred.uid, name: user.name, admin: isAdmin(env, cred.uid) });
-    } catch (e) { return json({ error: 'passkey', why: e.message }, 400); }
+    } catch (e) { console.log('login rifiutato:', e.message, req.headers.get('User-Agent')); return json({ error: 'passkey', why: e.message }, 400); }
   }
 
   // Messaggi: si possono mandare anche senza account (la «conversazione» è un codice casuale del dispositivo).
