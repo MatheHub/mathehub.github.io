@@ -1,0 +1,8 @@
+{
+  "_info": "Correzioni a mano per singoli corsi, per numero. pages: pagine da leggere al posto del sito; dueTime: ora di consegna se il sito dà solo la data.",
+  "401-2283-00L": { "dueTime": "23:59", "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=29060" },
+  "401-2303-00L": { "dueTime": "14:00" },
+  "401-2003-00L": { "dueTime": "12:00" },
+  "401-2653-21L": { "moodle": "https://moodle-app2.let.ethz.ch/course/view.php?id=28996" },
+  "401-3651-00L": { "plan": "numpde" }
+}

@@ -1,0 +1,334 @@
+{
+  "pages": [
+    "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/"
+  ],
+  "files": [
+    {
+      "title": "Slides",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/auth/nethz/intro_slides.pdf",
+      "cat": "notes",
+      "section": "Problem Sets",
+      "login": true,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/telescoping_sums_products.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_telescoping_sums_products.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/matrix_algebra.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_matrix_algebra.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Jacobson's Lemma",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/jacobsons_lemma.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/continuity.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_continuity.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/det_trace.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_det_trace.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/differential_inequalities.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_differential_inequalities.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/eigenvalues.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_eigenvalues.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/permutations.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_permutations.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/inequalities.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_inequalities.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/discrete_geometry.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_discrete_geometry.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/symmetric_polynomials.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_symmetric_polynomials.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/diophantine_equations.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_diophantine_equations.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/divisibility.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_divisibility.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/complex_numbers.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_complex_numbers.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/mean_value_theorem.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_mean_value_theorem.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/integral_estimation.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_integral_estimation.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/recurrence_relations.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_recurrence_relations.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/graphs.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_graphs.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/probabilistic_method.pdf",
+      "cat": "series",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Write-up",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/writeups/writeup_probabilistic_method.pdf",
+      "cat": "other",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Fact Sheet",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/fact_sheet/fact_sheet.pdf",
+      "cat": "series",
+      "section": "Fact Sheet",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": null,
+    "type": "ungraded semester performance",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "401-2020-26L"
+}

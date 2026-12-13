@@ -1,0 +1,159 @@
+{
+  "pages": [
+    "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L"
+  ],
+  "files": [
+    {
+      "title": "this link",
+      "url": "https://polybox.ethz.ch/index.php/s/0wzPpCPJ3GFWzWj",
+      "cat": "other",
+      "section": "General informations and contents",
+      "login": false,
+      "folder": "Polybox",
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Winter 2016",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/HS15.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/HS15_sol.pdf",
+      "cat": "solutions",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Winter 2019",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/Exam_AT-I_HS18.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/Solutions%20-%20HS18.pdf",
+      "cat": "solutions",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Winter 2021",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/HS20.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem set 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie1/ps1.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie1/Sol/sol1.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem set 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie2/ps2.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie2/Sol/sol2.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem set 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie3/ps3.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie3/Sol/sol3.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem set 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie4/ps4.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie4/Sol/sol4.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem set 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie5/ps5.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie5/Sol/sol5.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Problem set 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie6/ps6.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "401-3001-61L"
+}

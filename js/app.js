@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.3.0';
+  const VERSION = '0.4.0';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -107,12 +107,23 @@
 
   /* ---------- Corsi ---------- */
   const planById = (id) => H.PLAN.find((c) => c.id === id) || S.extraPlan.find((c) => c.id === id);
+  function catEntry(id) {
+    const list = H.CATALOG && H.CATALOG.semkez === term().semkez ? H.CATALOG.courses : null;
+    if (!list) return null;
+    const cc = S.customCourses[id];
+    const num = cc && cc.number ? cc.number.trim().toUpperCase().replace(/L?$/, 'L') : '';
+    return list.find((x) => x.plan === id) || (num && list.find((x) => x.number === num)) || null;
+  }
   function course(id) {
     const base = planById(id) || S.customCourses[id];
     if (!base) return null;
     const d = (H.DETAILS[term().semkez] || {})[id] || {};
     const cc = S.customCourses[id] || {};
-    return Object.assign({ id, title: base.title, ects: base.ects, cat: base.cat }, d,
+    const k = catEntry(id) || {}, kv = {};
+    ['number', 'vvzId', 'lecturers', 'site', 'moodle'].forEach((f) => { if (k[f]) kv[f] = k[f]; });
+    if (kv.site && /moodle/.test(kv.site)) delete kv.site;
+    if (k.schedule && k.schedule.length) kv.schedule = k.schedule;
+    return Object.assign({ id, title: base.title, ects: base.ects, cat: base.cat }, d, kv,
       cc.number ? { number: cc.number } : {}, cc.site ? { site: cc.site } : {});
   }
   function custom(id) {
@@ -137,21 +148,36 @@
 
 
   /* ---------- Indice dei file dei siti dei corsi (data/index.json, aggiornato da GitHub Actions) ---------- */
-  const IKEY = 'mathehub.index';
-  try { H.INDEX = JSON.parse(localStorage.getItem(IKEY) || 'null'); } catch (e) { H.INDEX = null; }
-  const idx = (id) => (H.INDEX && H.INDEX.semkez === term().semkez && H.INDEX.courses && H.INDEX.courses[id]) || null;
-  function loadIndex() {
-    if (!location.protocol.startsWith('http')) return;
-    fetch('data/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
-      if (!j || !j.courses) return;
-      const changed = !H.INDEX || JSON.stringify(H.INDEX.courses) !== JSON.stringify(j.courses);
-      H.INDEX = j;
-      try { localStorage.setItem(IKEY, JSON.stringify(j)); } catch (e) { /* spazio pieno: pazienza */ }
-      const synced = S.active.map(syncSeries).some(Boolean);
-      if (synced) save();
-      const ae = document.activeElement;
-      if ((changed || synced) && !(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
-    }).catch(() => {});
+  const CKEY = 'mathehub.catalog', FKEY = 'mathehub.files';
+  try { H.CATALOG = JSON.parse(localStorage.getItem(CKEY) || 'null'); } catch (e) { H.CATALOG = null; }
+  try { H.FILES = JSON.parse(localStorage.getItem(FKEY) || '{}') || {}; } catch (e) { H.FILES = {}; }
+  const idx = (id) => { const c = course(id), x = c && c.number && H.FILES[term().semkez + '/' + c.number]; return x || null; };
+  const getJSON = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  let loading = false;
+  async function loadIndex() {
+    if (!location.protocol.startsWith('http') || loading) return;
+    loading = true;
+    const sk = term().semkez;
+    const cat = await getJSON(`data/catalog/${sk}.json`);
+    let changed = false;
+    if (cat && cat.courses && JSON.stringify(cat) !== JSON.stringify(H.CATALOG)) {
+      H.CATALOG = cat; changed = true;
+      try { localStorage.setItem(CKEY, JSON.stringify(cat)); } catch (e) { /* spazio pieno */ }
+    }
+    const nums = [...new Set(S.active.map((id) => (course(id) || {}).number).filter(Boolean))];
+    const res = await Promise.all(nums.map((n) => getJSON(`data/courses/${sk}/${n}.json`)));
+    const files = {};
+    nums.forEach((n, k) => { const key = sk + '/' + n; files[key] = res[k] || H.FILES[key] || null; if (!files[key]) delete files[key]; });
+    if (JSON.stringify(files) !== JSON.stringify(H.FILES)) { H.FILES = files; changed = true; }
+    try { localStorage.setItem(FKEY, JSON.stringify(H.FILES)); } catch (e) { /* spazio pieno */ }
+    H.LOADED = true;
+    loading = false;
+    const synced = S.active.map(syncSeries).some(Boolean);
+    if (synced) save();
+    const ae = document.activeElement;
+    if ((changed || synced || !H.RENDERED_LOADED) && !(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) {
+      H.RENDERED_LOADED = true; const y = window.scrollY; render(); window.scrollTo(0, y);
+    }
   }
   const numIn = (s) => { const m = String(s || '').match(/(\d{1,2})(?!.*\d)/); return m ? +m[1] : null; };
   // Aggiunge le serie pubblicate sul sito e ne aggiorna la scadenza (se non l'hai cambiata tu).
@@ -213,12 +239,13 @@
   }
   function indexNote(ix) {
     if (!ix) return '';
-    const d = parseD(ix.checked || (H.INDEX && H.INDEX.generated));
+    const d = parseD(ix.checked);
     return `<p class="muted small">${ix.ok === false ? '⚠️ ' + t('f.error') + '<br>' : ''}${d ? t('f.updated', { when: fmtDate(d, true) }) : ''}</p>`;
   }
 
   /* ---------- Bonus: regole diverse per ogni corso ---------- */
-  const preset = (id) => (H.BONUS[term().semkez] || {})[id] || null;
+  const preset = (id) => { const p = (H.BONUS[term().semkez] || {})[id]; if (p) return p;
+    const g = (idx(id) || {}).bonusGuess; return g ? Object.assign({ guessed: true }, g) : null; };
   const QST = ['todo', 'done', 'passed', 'failed'];
   const BTYPES = ['linear', 'threshold', 'prop', 'percent', 'unknown'];
   const BFIELDS = { linear: ['rate', 'cap'], threshold: ['need', 'value'], prop: ['need', 'value'], percent: ['pct', 'value'], unknown: [] };
@@ -339,7 +366,8 @@
     return `<h3>${t('pick.recommended', { n: S.semesterNo })}</h3><div class="list">${rec.map(item).join('')}${customs.map(item).join('')}</div>
       <details class="card"><summary>${t('pick.custom')}</summary>
         <form id="customform" class="stack" onsubmit="return false">
-          <input name="title" placeholder="${t('pick.customTitle')}" required>
+          ${H.CATALOG && H.CATALOG.courses ? `<p class="muted small">${t('pick.catHint')}</p><datalist id="catlist">${H.CATALOG.courses.filter((x) => !x.plan).map((x) => `<option value="${esc(x.title)}">${esc(x.number)}</option>`).join('')}</datalist>` : ''}
+          <input name="title" list="catlist" placeholder="${t('pick.customTitle')}" required>
           <input name="number" placeholder="${t('pick.customNumber')}">
           <input name="site" type="url" placeholder="${t('pick.customSite')}">
           <button class="btn" data-action="pick-custom-add">${t('common.add')}</button></form></details>
@@ -422,7 +450,8 @@
     const field = (f) => `<label class="field">${t('b.' + f)}<input type="number" inputmode="decimal" step="any" value="${esc(r[f])}" data-change="brule" data-id="${id}" data-f="${f}"></label>`;
     const bonusBody = b.none ? '' : `
       ${p && p.note ? `<p>${t(p.note)}</p>` : ''}
-      <p class="rule">📐 ${esc(ruleDesc(r))}${b.rule ? ` <span class="tag">${t('b.custom')}</span>` : ''}</p>
+      <p class="rule">📐 ${esc(ruleDesc(r))}${b.rule ? ` <span class="tag">${t('b.custom')}</span>` : p && p.guessed ? ` <span class="tag guess">${t('b.guess')}</span>` : ''}</p>
+      ${!b.rule && p && p.guessed ? `<p class="muted small">${t('b.guessHint')}</p>` : ''}
       ${result}${quizBody}
       ${siteTexts.length ? `<details class="site" id="site-${id}"><summary>📄 ${t('b.site')}${siteNew ? ' <span class="tag new">!</span>' : ''}</summary>
         ${siteNew ? `<p class="warn small">${t('b.siteNew')}</p>` : ''}${siteTexts.map((x) => `<blockquote>${esc(x)}</blockquote>`).join('')}</details>` : ''}
@@ -448,8 +477,8 @@
         ${linkRow(t('c.site'), c.site, c.site && new URL(c.site).host, '🌐')}
         ${linkRow(t('c.moodle'), c.moodle, 'moodle', '🎓')}${mine('material')}
         ${fileGroup(id, 'notes', files('notes'), since, true)}${fileGroup(id, 'other', files('other'), since)}
-        ${noSiteFiles && H.INDEX ? `<p class="muted small">${t(c.moodle ? 'f.moodle' : 'f.none')}</p>${c.moodle ? '' : linkRow('Moodle', 'https://moodle-app2.let.ethz.ch/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
-        ${!H.INDEX && location.protocol.startsWith('http') ? `<p class="muted small">${t('f.loading')}</p>` : ''}${indexNote(ix)}</section>
+        ${noSiteFiles && H.LOADED ? `<p class="muted small">${t(c.moodle ? 'f.moodle' : 'f.none')}</p>${c.moodle ? '' : linkRow('Moodle', 'https://moodle-app2.let.ethz.ch/my/', 'moodle-app2.let.ethz.ch', '🎓')}` : ''}
+        ${!H.LOADED && location.protocol.startsWith('http') ? `<p class="muted small">${t('f.loading')}</p>` : ''}${indexNote(ix)}</section>
       <section class="card" id="series"><h3>${t('series.title')}</h3>${seriesBody}</section>
       <section class="card"><h3>${t('c.submit')}</h3>
         ${linkRow(t('c.samup'), c.submit || (isDmath ? 'https://sam-up.math.ethz.ch' : ''), 'sam-up.math.ethz.ch', '📤')}
@@ -795,10 +824,11 @@
       case 'pick-custom-add': {
         const d = formData('customform'); if (!d.title.trim()) return;
         const cid = 'c-' + uid();
-        S.customCourses[cid] = { id: cid, title: d.title.trim(), number: d.number.trim(), site: safeUrl(d.site.trim()) };
+        const k = H.CATALOG && H.CATALOG.courses ? H.CATALOG.courses.find((x) => x.title === d.title.trim() || x.number === d.number.trim()) : null;
+        S.customCourses[cid] = { id: cid, title: d.title.trim(), number: d.number.trim() || (k ? k.number : ''), site: safeUrl(d.site.trim()), ects: k && k.ects ? k.ects : undefined };
         pick.add(cid); save(); render(); break;
       }
-      case 'pick-finish': finishPick(); location.hash = el.dataset.next; break;
+      case 'pick-finish': finishPick(); location.hash = el.dataset.next; loadIndex(); break;
       case 'course-remove': S.active = S.active.filter((x) => x !== id); save(); location.hash = '#/courses'; break;
       case 'link-add': {
         const d = formData('linkform');

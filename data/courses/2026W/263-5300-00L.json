@@ -1,0 +1,249 @@
+{
+  "pages": [
+    "http://sml.inf.ethz.ch/gml26/syllabus.html"
+  ],
+  "files": [
+    {
+      "title": "Lecture: Introduction and concentration bounds",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec1-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Uniform tail bound and McDiarmid",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec2-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "HW 1",
+      "url": "http://sml.inf.ethz.ch/gml26/files/HW1.pdf",
+      "cat": "series",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Azuma-Hoeffding and the uniform law",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec3-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Uniform law and Rademacher complexity",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec4-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture + Interactive session: VC bound and margin bounds",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec5-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "HW 1 sol",
+      "url": "http://sml.inf.ethz.ch/gml26/files/HW1-sol.pdf",
+      "cat": "solutions",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Exercise sheet",
+      "url": "http://sml.inf.ethz.ch/gml26/files/quiz2-tex.pdf",
+      "cat": "series",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Solutions, Structural risk minimization",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec6-handout.pdf",
+      "cat": "solutions",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Concept map",
+      "url": "http://sml.inf.ethz.ch/gml26/files/conceptmap.pdf",
+      "cat": "other",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Metric entropy",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec7-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Dudley’s integral and chaining",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec8-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Localization and non-parametric regression",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec9-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Non-parametric regression in RKHS",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec10-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Random design",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec11-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "HW 2",
+      "url": "http://sml.inf.ethz.ch/gml26/files/HW2.pdf",
+      "cat": "series",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Random design and minimax lower bounds",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec12-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture: Minimax lower bounds",
+      "url": "http://sml.inf.ethz.ch/gml26/files/lec13-handout.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Interactive session: Multi-objective learning",
+      "url": "http://sml.inf.ethz.ch/gml26/files/MOL-slides.pdf",
+      "cat": "notes",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "HW 2 sol",
+      "url": "http://sml.inf.ethz.ch/gml26/files/HW2-sol.pdf",
+      "cat": "solutions",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Exercise sheet",
+      "url": "http://sml.inf.ethz.ch/gml26/files/quiz3-tex.pdf",
+      "cat": "series",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution",
+      "url": "http://sml.inf.ethz.ch/gml26/files/quiz3-tex-sol.pdf",
+      "cat": "solutions",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Beyond i.i.d. and worst-case analysis of learning (Geelon So)",
+      "url": "http://sml.inf.ethz.ch/gml26/files/beyond-iid-worst-case.pdf",
+      "cat": "other",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Learning with Squared Loss: Reconciling Uniform and Universal Perspectives (Tobias Wegel)",
+      "url": "http://sml.inf.ethz.ch/gml26/files/universal-learning.pdf",
+      "cat": "other",
+      "section": "Schedule & course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Francis Bach: Learning Theory from first principles",
+      "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf",
+      "cat": "other",
+      "section": "Course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Percy Liang: Statistical Learning Theory, Stanford Lecture notes",
+      "url": "https://web.stanford.edu/class/cs229t/notes.pdf",
+      "cat": "notes",
+      "section": "Course content",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "lshort",
+      "url": "https://tobi.oetiker.ch/lshort/lshort.pdf",
+      "cat": "other",
+      "section": "Typesetting",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "short-math-guide",
+      "url": "ftp://ftp.ams.org/pub/tex/doc/amsmath/short-math-guide.pdf",
+      "cat": "other",
+      "section": "Typesetting",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+    "revised: you pass a homework (there are two) if we see that you properly attempted all questions (except the bonus ones that are a service to you) and that you have attached the transcript of your LLM interactions. A genuine attempt entails showing your reasoning, intermediate steps, or explanation"
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": null,
+    "type": "graded semester performance",
+    "extra": "one oral midterm exam (60%) course project (40%) homework (pass/fail grade): The homework is assessed and graded on a pass/fail basis. Handing in the homework is mandatory. Students who do not pass the homework are required to de-register from the course and will otherwise be treated as a no show."
+  },
+  "bonusGuess": {
+    "source": "series",
+    "type": "unknown"
+  },
+  "number": "263-5300-00L"
+}

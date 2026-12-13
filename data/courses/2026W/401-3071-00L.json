@@ -1,0 +1,23 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "The written exam is offered only in the two sessions immediately following the course."
+  },
+  "bonusGuess": null,
+  "number": "401-3071-00L"
+}

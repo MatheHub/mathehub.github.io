@@ -1,0 +1,3103 @@
+{
+  "pages": [
+    "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L"
+  ],
+  "files": [
+    {
+      "title": "Skript Analysis 1: eine Variable",
+      "url": "https://polybox.ethz.ch/index.php/s/dKdJRjqCYyebFE2?dir=/&editing=false&openfile=true",
+      "cat": "notes",
+      "section": "Analysis I: eine Variable Herbst 2026",
+      "login": false,
+      "folder": "Polybox",
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "SAM-UP",
+      "url": "https://sam-up.math.ethz.ch/upload.php",
+      "cat": "submit",
+      "section": "Links",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche1.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche2.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche3.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche4.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche5.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/Analysis_1__Lernblatt_Woche_6.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche8.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche9.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche10.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 10",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche11.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 11",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche12.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lernblatt 12",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche13.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sheet1.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sheet1_Sol.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Probequiz",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/ProbeQuiz.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Exercise_Sheet_2.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Solution_ExSheet2.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz1.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet3.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Correction_Sheet3.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz2_2026.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet4.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet4_Sol.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz3.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet5.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_ExSheet5.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 4 Dienstag",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz4_Tuesday.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 4 Mittwoch",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz4_Wednesday.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet6.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_ExSheet6.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_sheet7.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sheet7_Sol.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Hausaufgabe Quiz 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/HausQuiz1_Wiederholung.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Hausaufgabe Quiz 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/HausQuiz2_Wiederholung.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet8.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Sheet8.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz5.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet9.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_ExSheet9.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz6.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 10",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet10.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 10",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Ex_Sheet10.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz7.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 11",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet11.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 11",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_ExSheet11.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz8.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 12",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Ex_Sheet12.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Quiz9.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Probe22.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösungen 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Probe22.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis 1 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Analysis+1+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-12-11T09:12:46Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Induktion",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Induktion.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-09-28T08:06:33Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "MC Fragen",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=MC+Fragen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-11-09T11:46:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 2",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Woche+2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-10-16T12:23:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 3",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Woche+3.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-10-16T12:23:49Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 4",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Woche+4.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-10-16T12:24:24Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 5",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Woche+5.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-10-16T12:24:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 6",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Woche+6.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-10-26T12:40:42Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 7",
+      "url": "https://polybox.ethz.ch/index.php/s/Raa9EEdGtttomMe/download?path=%2F&files=Woche+7.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Joel Gerlach",
+      "modified": "2026-11-01T10:30:43Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Welcome Presentation",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+1&files=Welcome+Presentation.pptm",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 1",
+      "modified": "2026-09-21T14:00:48Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "16.11.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+10&files=16.11.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 10",
+      "modified": "2026-11-18T13:18:36Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "23.11.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+11&files=23.11.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 11",
+      "modified": "2026-11-25T14:06:25Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "30.11.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+12&files=30.11.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 12",
+      "modified": "2026-12-02T14:25:51Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "07.12.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+13&files=07.12.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 13",
+      "modified": "2026-12-09T13:36:28Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Exercise Class Notes 21.09.",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+2&files=Exercise+Class+Notes+21.09..pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 2",
+      "modified": "2026-09-23T17:21:22Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "MC1",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+2&files=MC1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 2",
+      "modified": "2026-09-23T11:11:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "MC1_Solution",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+2&files=MC1_Solution.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 2",
+      "modified": "2026-09-23T13:06:23Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 28.09",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+3&files=%C3%9CS+28.09.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 3",
+      "modified": "2026-09-29T13:08:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "05.10.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+4&files=05.10.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 4",
+      "modified": "2026-10-10T19:12:04Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "12.10.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+5&files=12.10.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 5",
+      "modified": "2026-10-14T21:38:06Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "19.10.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+6&files=19.10.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 6",
+      "modified": "2026-10-21T13:15:33Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "26.10.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+7&files=26.10.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 7",
+      "modified": "2026-10-30T16:33:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "02.11.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+8+%2B+Hausquiz&files=02.11.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 8 + Hausquiz",
+      "modified": "2026-11-06T19:22:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "HausQuiz1",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+8+%2B+Hausquiz&files=HausQuiz1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 8 + Hausquiz",
+      "modified": "2026-10-31T16:31:38Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "HausQuiz2",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+8+%2B+Hausquiz&files=HausQuiz2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 8 + Hausquiz",
+      "modified": "2026-10-31T16:31:50Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "09.11.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/rSzmwsYF9SYsXcC/download?path=%2FWoche+9&files=09.11.2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Agnaaton Berisha / Woche 9",
+      "modified": "2026-11-11T13:29:24Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis-Skript-Einsiedler",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=Analysis-Skript-Einsiedler.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-09-20T16:51:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 1",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-09-22T11:42:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 11",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+11.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-26T10:14:00Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 12",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+12.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-27T13:33:26Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 13",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+13.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-03T12:59:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 14",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+14.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-04T12:53:00Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 15",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+15.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-16T09:23:53Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 16",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+16.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-16T13:06:49Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 17",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+17.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-21T13:54:07Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 18",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+18.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-23T13:35:39Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 19",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+19.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-25T14:59:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 2",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-09-23T15:42:17Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 20",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+20.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-11-30T12:24:39Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 21",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+21.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-12-02T09:47:03Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 23",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+23.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-12-10T12:36:55Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 3",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+3.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-09-28T15:14:46Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 4",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+4.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-09-30T12:56:11Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 5",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+5.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-06T11:20:31Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 6",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+6.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-07T13:23:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 7",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+7.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-11T11:33:17Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 8",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+8.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-15T11:26:02Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 9",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+9.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-19T12:11:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Übungsstunde 9_10",
+      "url": "https://polybox.ethz.ch/index.php/s/p5HgiGnpozLmTRc/download?path=%2F&files=%C3%9Cbungsstunde+9_10.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Esguevillas Salguero",
+      "modified": "2026-10-24T06:53:16Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis_I_Begleitskript_HS26",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2F&files=Analysis_I_Begleitskript_HS26.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky",
+      "modified": "2026-12-12T13:08:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "MC1_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2F&files=MC1_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky",
+      "modified": "2026-09-23T15:10:11Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Probeprüfung - Analysis I HS 2026",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2F&files=Probepr%C3%BCfung+-+Analysis+I+HS+2026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky",
+      "modified": "2026-12-09T23:12:39Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Woche 14 - Zusatzübungen - Integrale und Differentialgleichungen",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2F&files=Woche+14+-+Zusatz%C3%BCbungen+-+Integrale+und+Differentialgleichungen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky",
+      "modified": "2026-12-11T13:28:13Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Zusatzübungen - Grenzwerte und Integrale",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2F&files=Zusatz%C3%BCbungen+-+Grenzwerte+und+Integrale.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky",
+      "modified": "2026-12-12T09:41:23Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 1",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-09-23T16:34:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 10",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+10.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-11-25T11:28:32Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 11",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+11.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-12-05T15:49:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 12",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+12.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-12-07T11:10:07Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 2",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-10-04T16:34:41Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 3",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+3.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-10-12T21:10:20Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 4",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+4.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-10-22T20:54:33Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 5",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+5.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-10-23T13:24:41Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 6",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+6.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-10-29T15:37:45Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 7",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+7.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-11-05T15:03:17Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 8",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+8.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-11-13T21:55:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps - Übungsblatt 9",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FTipps&files=Tipps+-+%C3%9Cbungsblatt+9.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Tipps",
+      "modified": "2026-11-24T21:14:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "AnalysisI_Script_Einsiedler_HS26",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FVorlesung+Scripts&files=AnalysisI_Script_Einsiedler_HS26.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Vorlesung Scripts",
+      "modified": "2026-09-14T12:41:39Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "AnalysisI_Script_Figalli_HS25",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FVorlesung+Scripts&files=AnalysisI_Script_Figalli_HS25.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Vorlesung Scripts",
+      "modified": "2026-09-19T07:42:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Link_Integraltrainer_Prüfungssammlung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FExtras&files=Link_Integraltrainer_Pr%C3%BCfungssammlung.md",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Extras",
+      "modified": "2026-12-10T09:27:10Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie01_Aufgabe_6b",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FExtras&files=Serie01_Aufgabe_6b.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Extras",
+      "modified": "2026-10-01T15:24:32Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Vorlage Lernplanung FS",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FExtras&files=Vorlage+Lernplanung+FS.xlsx",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Extras",
+      "modified": "2024-11-19T18:58:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Vorlage Lernplanung WS",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FExtras&files=Vorlage+Lernplanung+WS.xlsx",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Extras",
+      "modified": "2024-11-19T18:57:38Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz0",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz0.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-09-23T09:10:40Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz0_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz0_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-09-22T07:43:57Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz1",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-09-29T08:33:07Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz1_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz1_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-09-29T06:46:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz2",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-10-06T08:17:36Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz2_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz2_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-10-06T08:17:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz3",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz3.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-10-12T14:43:25Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz3_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz3_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-10-12T14:42:21Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz4",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz4.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-10-20T07:26:11Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz4_2",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz4_2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-11-03T08:16:45Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz4_2_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz4_2_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-11-03T08:16:40Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz4_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz4_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-10-20T07:25:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz5_1",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz5_1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-11-03T08:18:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz5_1_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz5_1_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-11-03T08:18:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz5_2",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz5_2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-11-03T08:17:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz5_2_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FQuizzes&files=Quiz5_2_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Quizzes",
+      "modified": "2026-11-03T08:15:57Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet11_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet11_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-12-08T09:09:43Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet12_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet12_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-12-07T15:59:46Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet1_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet1_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-09-22T08:37:55Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet2_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet2_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-09-29T09:43:39Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet3_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet3_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-10-08T09:01:02Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet4_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet4_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-10-13T08:19:51Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet5_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet5_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-10-20T08:26:13Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet6_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet6_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-10-29T09:40:41Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet7_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet7_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-11-03T09:34:38Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet8_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet8_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-11-11T16:57:37Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Sheet9_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FTipps+Serien&files=Sheet9_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Tipps Serien",
+      "modified": "2026-11-16T09:19:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "10_Reihen_Konvergenzkriterien_Potenzreichen_Exponentialfunktion",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=10_Reihen_Konvergenzkriterien_Potenzreichen_Exponentialfunktion.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-25T10:34:48Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "10_Reihen_Konvergenzkriterien_Potenzreihen_Exponentialfunktion_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=10_Reihen_Konvergenzkriterien_Potenzreihen_Exponentialfunktion_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-25T10:30:51Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "11_Differenzierbarkeit_l'Hopital_Mittelwertsatz",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=11_Differenzierbarkeit_l%27Hopital_Mittelwertsatz.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-12-02T09:59:16Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "11_Differenzierbarkeit_l'Hopital_Mittelwertsatz_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=11_Differenzierbarkeit_l%27Hopital_Mittelwertsatz_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-12-02T09:58:02Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "12_Differentialgleichungen",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=12_Differentialgleichungen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-12-08T09:47:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "1_Funktionen_Grundbegriffe_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=1_Funktionen_Grundbegriffe_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-09-23T13:54:43Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "2_Summenzeichen_Äquivalenzrelationen_Reelle_Zahlen",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=2_Summenzeichen_%C3%84quivalenzrelationen_Reelle_Zahlen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-09-30T09:58:21Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "2_Summenzeichen_Äquivalenzrelationen_Reelle_Zahlen_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=2_Summenzeichen_%C3%84quivalenzrelationen_Reelle_Zahlen_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-09-30T13:09:07Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "3_Offenheit_Supremum_Häufungspunkte",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=3_Offenheit_Supremum_H%C3%A4ufungspunkte.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-06T09:42:02Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "3_Offenheit_Supremum_Häufungspunkte_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=3_Offenheit_Supremum_H%C3%A4ufungspunkte_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-07T16:01:37Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "4_Häufungspunkte_Stetigkeit_Polynome",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=4_H%C3%A4ufungspunkte_Stetigkeit_Polynome.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-14T08:40:17Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "4_Häufungspunkte_Stetigkeit_Polynome_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=4_H%C3%A4ufungspunkte_Stetigkeit_Polynome_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-14T11:32:20Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "5_Stetigkeitsarten_Zwischenwertsatz_Integrierbarkeit",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=5_Stetigkeitsarten_Zwischenwertsatz_Integrierbarkeit.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-21T09:38:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "5_Stetigkeitsarten_Zwischenwertsatz_Integrierbarkeit_Loesung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=5_Stetigkeitsarten_Zwischenwertsatz_Integrierbarkeit_Loesung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-22T14:06:45Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "6_Eigenschaften Integegrale_Metrische Räume_Folgen",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=6_Eigenschaften+Integegrale_Metrische+R%C3%A4ume_Folgen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-10-28T09:50:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "7_Style Guide_Mehr Folgen_Folgenstetigkeit",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=7_Style+Guide_Mehr+Folgen_Folgenstetigkeit.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-03T10:02:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "7_Style Guide_Mehr Folgen_Folgenstetigkeit_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=7_Style+Guide_Mehr+Folgen_Folgenstetigkeit_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-04T14:10:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "8_Recap_Tipps_Beweise",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=8_Recap_Tipps_Beweise.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-10T08:30:31Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "8_Recap_Tipps_Beweise_Lösungen",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=8_Recap_Tipps_Beweise_L%C3%B6sungen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-11T17:01:37Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "9_Reihen Intro_Reihen berechnen",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=9_Reihen+Intro_Reihen+berechnen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-24T09:13:25Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "9_Reihen Intro_Reihen berechnen_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=9_Reihen+Intro_Reihen+berechnen_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-11-24T09:11:53Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Probequiz_Sol",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Probequiz_Sol.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-09-23T08:12:32Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche2_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche2_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-09-23T09:49:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche2_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche2_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-09-30T15:17:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche3_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche3_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-09-30T15:17:12Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche3_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche3_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-09-30T15:17:39Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche4_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche4_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-15T14:52:35Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche4_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche4_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-15T14:53:46Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche5_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche5_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-15T14:53:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche5_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche5_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-15T14:53:07Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche6_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche6_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-22T13:22:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche6_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche6_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-22T13:23:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche7_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche7_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-29T13:21:38Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche7_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche7_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-10-29T13:27:17Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche8_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche8_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-11-13T16:08:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche9_Di",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche9_Di.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-11-13T16:08:34Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche9_Mi",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche9_Mi.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-11-13T16:09:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Inegral Trainer Link",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Inegral+Trainer+Link.docx",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-11-25T12:35:57Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "List_Proofs Highly Unofficial (last one is sth you havent done)",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=List_Proofs+Highly+Unofficial+%28last+one+is+sth+you+havent+done%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2024-01-20T13:05:53Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 1 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+1+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-10-05T19:46:50Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 10 Notes 1",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+10+Notes+1.one",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-11-25T01:47:41Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 10 Notes 2",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+10+Notes+2.one",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-11-25T12:30:04Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 10 Notes 2",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+10+Notes+2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-12-01T13:13:00Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 11 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+11+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-12-07T14:46:41Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 2 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+2+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-10-05T22:57:34Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 3 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+3+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-10-19T22:19:50Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 4 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+4+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-10-19T22:19:54Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 5 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+5+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-10-26T20:55:33Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 6 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+6+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-11-08T19:11:04Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 7 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+7+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-11-08T19:11:05Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Week 8 Notes",
+      "url": "https://polybox.ethz.ch/index.php/s/dCSw2Q6Pjy4pM2T/download?path=%2F&files=Week+8+Notes.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Toprak Erakay",
+      "modified": "2026-11-10T17:01:32Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_Lexikon",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2F&files=Ana1_Lexikon.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling",
+      "modified": "2026-09-22T15:09:07Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_TA_Notizen021126",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2F&files=Ana1_TA_Notizen021126.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling",
+      "modified": "2026-11-02T10:15:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_TA_Notizen091226",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2F&files=Ana1_TA_Notizen091226.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling",
+      "modified": "2026-12-09T11:22:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis-Skript-Norwegisch-KI-230926",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2F&files=Analysis-Skript-Norwegisch-KI-230926.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling",
+      "modified": "2026-09-22T22:23:16Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Darbouxs-Theorem-Mittelwertsatz",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2F&files=Darbouxs-Theorem-Mittelwertsatz.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling",
+      "modified": "2026-10-12T19:29:37Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Resources",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2F&files=Resources.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling",
+      "modified": "2026-09-16T18:57:32Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis_I_HS21_Probeprüfung_Einsiedler",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=Analysis_I_HS21_Probepr%C3%BCfung_Einsiedler.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
+      "modified": "2026-12-09T11:15:22Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "DE_ETH_Unterlagen-Lernplanung_WS",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=DE_ETH_Unterlagen-Lernplanung_WS.xlsx",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
+      "modified": "2026-12-09T11:15:54Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ETH_Checkliste_Pruefungsvorbereitung",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=ETH_Checkliste_Pruefungsvorbereitung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
+      "modified": "2026-12-09T11:15:03Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "TippszurPruefungsvorbereitung",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=TippszurPruefungsvorbereitung.md",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
+      "modified": "2026-12-09T11:34:55Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps_Serie1",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FTipps-+Serien&files=Tipps_Serie1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Tipps- Serien",
+      "modified": "2026-09-22T12:02:12Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps_Serie2_ki",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FTipps-+Serien&files=Tipps_Serie2_ki.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Tipps- Serien",
+      "modified": "2026-10-06T13:58:20Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps_Serie3",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FTipps-+Serien&files=Tipps_Serie3.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Tipps- Serien",
+      "modified": "2026-10-13T13:47:23Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps_Serie4",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FTipps-+Serien&files=Tipps_Serie4.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Tipps- Serien",
+      "modified": "2026-10-13T13:45:16Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps_Serie6",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FTipps-+Serien&files=Tipps_Serie6.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Tipps- Serien",
+      "modified": "2026-11-02T19:55:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "22092026",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+2&files=22092026.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 2",
+      "modified": "2026-09-23T11:35:57Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "230926",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+2&files=230926.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 2",
+      "modified": "2026-09-29T11:45:21Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_Uebung_KI-Week2",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+2&files=Ana1_Uebung_KI-Week2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 2",
+      "modified": "2026-09-29T11:51:48Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "290926",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+3&files=290926.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 3",
+      "modified": "2026-10-06T13:48:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_TA_Notizen-290926_ki",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+3&files=Ana1_TA_Notizen-290926_ki.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 3",
+      "modified": "2026-10-06T13:57:01Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_TA_Notizen021126",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+4&files=Ana1_TA_Notizen021126.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 4",
+      "modified": "2026-11-02T10:15:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_TA_Notizen021126",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+5&files=Ana1_TA_Notizen021126.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 5",
+      "modified": "2026-11-02T10:15:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Ana1_TA_Notizen021126",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FWoche+6&files=Ana1_TA_Notizen021126.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Woche 6",
+      "modified": "2026-11-02T10:15:27Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Mathematische Symbole",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Mathematische+Symbole.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-05T18:51:26Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Webseite mit Notizen",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Webseite+mit+Notizen.md",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-18T11:34:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Zusatz Differentialgleichungen",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Zusatz+Differentialgleichungen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-09T12:56:25Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Zusatz Polynome",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Zusatz+Polynome.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-13T18:51:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Zusatz Stetigkeit",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Zusatz+Stetigkeit.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-03T20:17:49Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 1 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+1+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-09-22T18:13:43Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 1 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+1+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-09-24T07:03:54Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 10 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+10+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-24T19:37:02Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 10 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+10+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-27T12:54:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 11 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+11+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-02T09:10:17Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 11 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+11+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-06T09:07:45Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 12 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+12+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-08T19:43:20Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 12 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+12+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-09T16:40:14Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 2 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+2+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-09-30T12:31:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 2 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+2+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-09-30T12:30:57Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 3 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+3+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-06T19:02:36Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 3 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+3+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-07T13:20:45Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 4 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+4+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-13T18:47:13Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 4 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+4+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-14T11:54:40Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 5 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+5+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-21T10:11:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 5 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+5+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-17T18:54:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 6 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+6+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-28T10:02:44Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 6 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+6+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-10-28T12:19:37Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 7 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+7+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-03T20:20:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 7 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+7+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-04T18:37:19Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 8 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+8+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-11T14:16:10Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 8 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+8+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-11T14:18:01Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 9 Dienstag",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+9+Dienstag.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-17T18:53:22Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 9 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+9+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-11-20T10:34:40Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 1 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+1+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-09-22T18:14:00Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 1 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+1+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-09-24T07:04:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 10 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+10+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-24T19:36:34Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 10 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+10+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-27T12:55:16Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 11 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+11+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-12-02T09:10:33Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 11 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+11+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-12-06T09:07:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 12 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+12+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-12-08T19:43:41Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 12 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+12+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-12-09T16:39:54Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 2 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+2+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-09-30T12:31:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 2 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+2+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-09-30T12:31:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 3 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+3+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-06T19:03:01Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 3 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+3+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-07T13:21:03Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 4 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+4+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-13T18:47:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 4 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+4+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-14T11:54:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 5 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+5+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-21T10:11:18Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 5 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+5+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-17T18:55:06Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 6 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+6+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-28T10:02:21Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 6 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+6+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-10-28T12:20:28Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 7 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+7+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-03T20:20:38Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 7 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+7+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-04T18:37:19Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 8 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+8+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-11T14:16:43Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 8 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+8+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-11T14:18:01Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 9 Dienstag (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+9+Dienstag+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-17T18:53:46Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 9 Mittwoch (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=%C3%9CS+9+Mittwoch+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
+      "modified": "2026-11-20T10:34:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 1",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-09-22T18:20:23Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 10",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+10.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-11-23T16:14:21Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 11",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+11.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-11-30T09:58:31Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 12",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+12.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-12-08T20:31:28Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 2",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+2.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-09-29T11:14:40Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 3",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+3.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-10-07T12:24:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 4",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+4.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-10-13T18:48:48Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 5",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+5.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-10-19T19:05:28Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 6",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+6.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-10-27T13:39:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 7",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+7.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-11-03T08:44:05Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 8",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+8.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-11-10T14:45:08Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tipps Serie 9",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FTipps+f%C3%BCr+die+Serien&files=Tipps+Serie+9.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Tipps für die Serien",
+      "modified": "2026-11-16T20:21:40Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "1. Mengen, Funktionen, Relationen, Beweise",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=1.+Mengen%2C+Funktionen%2C+Relationen%2C+Beweise.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-09-24T09:49:06Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "10. Potenzreihen, Exponentialfunktion und Differenzieren",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=10.+Potenzreihen%2C+Exponentialfunktion+und+Differenzieren.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-12-02T12:18:36Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "11. Differenzialrechnung",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=11.+Differenzialrechnung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-12-02T12:18:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "2. Körper, Reele und Komplexe Zahlen",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=2.+K%C3%B6rper%2C+Reele+und+Komplexe+Zahlen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-10-03T10:55:53Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "3. Intervalle, Supremum, Infimum, Häufungspunkte",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=3.+Intervalle%2C+Supremum%2C+Infimum%2C+H%C3%A4ufungspunkte.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-10-11T17:14:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "4. Stetige Funktionen",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=4.+Stetige+Funktionen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-10-28T15:54:10Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "5. Integrale",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=5.+Integrale.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-10-28T15:54:19Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "6. Integrale & Folgen",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=6.+Integrale+%26+Folgen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-10-28T15:54:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "7. Folgen und Grenzwerte",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=7.+Folgen+und+Grenzwerte.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-11-11T23:35:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "8. Repititionswoche",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=8.+Repititionswoche.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-11-11T23:34:56Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "9. Reihen und Funktionenfolgen",
+      "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=9.+Reihen+und+Funktionenfolgen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Emil Odermatt",
+      "modified": "2026-12-02T12:18:23Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis_1_jhassler_english",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2F&files=Analysis_1_jhassler_english.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler",
+      "modified": "2026-11-30T09:45:26Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis_1_jhassler_german",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2F&files=Analysis_1_jhassler_german.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler",
+      "modified": "2026-11-30T09:45:20Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis Skript Einsiedler",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FAdditional+Resources&files=Analysis+Skript+Einsiedler.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Additional Resources",
+      "modified": "2024-10-11T15:51:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis Skript Figalli",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FAdditional+Resources&files=Analysis+Skript+Figalli.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Additional Resources",
+      "modified": "2024-10-11T07:03:28Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Analysis_1_Beweisliste_2023_keine Garantie",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FAdditional+Resources&files=Analysis_1_Beweisliste_2023_keine+Garantie.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Additional Resources",
+      "modified": "2024-09-10T07:21:19Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Thomas CT Michaels - Analysis I",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FAdditional+Resources&files=Thomas+CT+Michaels+-+Analysis+I.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Additional Resources",
+      "modified": "2025-02-02T09:51:51Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_10_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_10_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-11-23T09:03:55Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_11_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_11_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-11-30T09:38:59Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_1_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_1_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-09-22T15:05:50Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_2_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_2_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-09-29T09:01:47Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_3_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_3_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-10-06T08:16:54Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_4_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_4_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-10-13T08:26:45Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_5_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_5_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-10-19T14:57:30Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_6_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_6_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-10-27T08:15:35Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_7_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_7_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-11-01T15:32:29Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_8_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_8_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-11-09T15:27:36Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie_9_Tipps",
+      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2FTipps&files=Serie_9_Tipps.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Jonas Hassler / Tipps",
+      "modified": "2026-11-16T08:12:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+    "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": "written 150 minutes",
+    "type": "session examination",
+    "extra": "Im Laufe des Semesters werden durch Vorträge und Schnellübungen Punkte in den Übungen gesammelt, was mit bis zu 0.25 (ungerundet) Notenpunkten als Notenbonus zur (ungerundeten) Note der Endprüfung addiert wird. Die Details zu diesem Bonus werden auf der Vorlesungswebseite geregelt."
+  },
+  "bonusGuess": {
+    "source": "series",
+    "type": "unknown",
+    "cap": 0.25
+  },
+  "number": "401-1261-07L"
+}

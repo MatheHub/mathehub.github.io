@@ -116,3 +116,18 @@
     'bn.num1': 'A 0.25 bonus for actively taking part in the exercise classes and presenting solutions. Details on Moodle.',
   });
 })();
+(function () {
+  const S = window.HUB.STRINGS;
+  Object.assign(S.it, {
+    'b.guess': 'proposta automatica', 'b.guessHint': 'Regola ricavata in automatico dal testo del sito o del VVZ: controllala qui sotto («Dal sito del corso») e correggila se serve.',
+    'pick.catHint': 'Inizia a scrivere: l\'app suggerisce i corsi del semestre nel VVZ e ne prende da sola numero, sito, orario e file.',
+  });
+  Object.assign(S.de, {
+    'b.guess': 'automatischer Vorschlag', 'b.guessHint': 'Regel automatisch aus dem Text der Webseite oder des VVZ abgeleitet: Prüfe sie unten («Von der Kurswebseite») und korrigiere sie bei Bedarf.',
+    'pick.catHint': 'Beginne zu tippen: Die App schlägt die Kurse des Semesters aus dem VVZ vor und übernimmt Nummer, Webseite, Stundenplan und Dateien selbst.',
+  });
+  Object.assign(S.en, {
+    'b.guess': 'automatic suggestion', 'b.guessHint': 'Rule derived automatically from the website or VVZ text: check it below («From the course website») and correct it if needed.',
+    'pick.catHint': 'Start typing: the app suggests this semester\'s VVZ courses and takes their number, website, timetable and files by itself.',
+  });
+})();

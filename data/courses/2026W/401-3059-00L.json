@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "https://polybox.ethz.ch/index.php/s/TrbBmkQN71epKi5"
+  ],
+  "files": [
+    {
+      "title": "Kombinatorik I",
+      "url": "https://polybox.ethz.ch/index.php/s/TrbBmkQN71epKi5/download?path=%2F&files=Kombinatorik+I.pdf",
+      "cat": "other",
+      "folder": "",
+      "modified": "2026-01-29T07:10:52Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Kombinatorik II",
+      "url": "https://polybox.ethz.ch/index.php/s/TrbBmkQN71epKi5/download?path=%2F&files=Kombinatorik+II.pdf",
+      "cat": "other",
+      "folder": "",
+      "modified": "2026-02-04T08:27:04Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Kombinatorik II",
+      "url": "https://polybox.ethz.ch/index.php/s/TrbBmkQN71epKi5/download?path=%2F&files=Kombinatorik+II.tex",
+      "cat": "other",
+      "folder": "",
+      "modified": "2026-01-29T07:09:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Kombinatorik",
+      "url": "https://polybox.ethz.ch/index.php/s/TrbBmkQN71epKi5/download?path=%2F&files=Kombinatorik.bib",
+      "cat": "other",
+      "folder": "",
+      "modified": "2021-12-07T16:38:09Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "books",
+      "url": "https://polybox.ethz.ch/index.php/s/TrbBmkQN71epKi5/download?path=%2F&files=books.pdf",
+      "cat": "other",
+      "folder": "",
+      "modified": "2021-03-05T15:48:58Z",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": "oral 20 minutes",
+    "type": "session examination",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "401-3059-00L"
+}

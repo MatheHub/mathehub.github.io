@@ -1,0 +1,7 @@
+{
+  "_info": "Programmi di studio i cui corsi entrano nel catalogo dell'app. 'seeds': titoli di corsi del programma, usati per trovarlo nel VVZ. 'extra': numeri di corsi da aggiungere comunque.",
+  "programs": [
+    { "name": "Mathematics Bachelor", "seeds": ["Algebra", "Analysis", "Topology", "Probability"] }
+  ],
+  "extra": ["252-0057-00L"]
+}

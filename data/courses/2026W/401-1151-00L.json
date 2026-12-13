@@ -1,0 +1,765 @@
+{
+  "pages": [
+    "https://metaphor.ethz.ch/x/2026/hs/401-1151-00L"
+  ],
+  "files": [
+    {
+      "title": "Halbgruppen, Monoide, Gruppen, Ringe, Körper",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W1b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "logische Operatoren und Quantoren, logische Äquivalenz",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W2a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Beweismethoden, Bemerkung zur Überabzählbarkeit von \\(\\small{\\mathbb{R}}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W2b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Eindeutigkeit des Neutralelements und der Inversen in Gruppen, Folgerungen aus den Distributivgesetzen in Ringen und Körpern",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W3a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Definition eines Vektorraums und Beispiele von Körpern und Vektorräumen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W3b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Linearkombinationen, lineare Hülle, lineare Unabhängigkeit",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W3c.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Austauschsatz von Steinitz",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W4a.pdf",
+      "cat": "notes",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Unterräume und affine Räume",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W5a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quotientenräume",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W5b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Dimension des Quotientenraums",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W6ai.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Funktionale: Definition, Beispiele, Eigenschaften",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W6aii.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Definition des Dualraums, Paare dualer Basen, Dimension des Dualraums, Beispiele",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W6b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Addition linearer Abbildungen, Matrizen linearer Abbildungen, Matrizen linearer Abbildungen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W7a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Verknüpfung linearer Abbildungen und Multiplikation von Matrizen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W7b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Addition von Matrizen, Isomorphe Vektorräume, Dimension des Vektorraums Hom\\(\\small{(V,W)}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W8a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "\\(\\small{\\texttt{(pdf)}}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Mathematica/lineare_Abbildungen_und_Basen.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "\\(\\small{\\texttt{(pdf)}}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Mathematica/Lagrange_Interpolationspolynome1.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "\\(\\small{\\texttt{(pdf)}}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Mathematica/Lagrange_Interpolationspolynome2.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Basiswechselmatrizen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W9a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Darstellungsmatrizen linearer Abbildungen bzgl. verschiedener Basen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W9bi.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "\\(\\small{\\texttt{pdf}}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/Mathematica/Basiswechsel.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "kanonischer Isomorphismus \\(\\small{\\varphi:V\\to V^{**}}\\)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W9bii.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "die duale Abbildung und ihre Darstellungsmatrix",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W10a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Beispiel zu dualen Abbildungen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/BspDualeAbb.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Definitionen von Bild, Kern und Rang einer linearen Abbildung",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W10b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "\\( \\small{V/\\operatorname{Ker}(\\varphi)\\cong\\varphi[V], \\ \\operatorname{Rang}(\\varphi^*)}\\), und der Rang einer Matrix",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W11a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Gauss'sches Eliminationsverfahren",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W11b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "reduzierte Zeilenform und Zeilenstufenform einer Matrix",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W12a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Inverse quadratischer Matrizen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W12bi.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Definition und Eigenschaften der Determinantenfunktionen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W12bii.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "gerade und ungerade Permutationen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W13a.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Existenz nicht-trivialer Determinantenfunktionen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/W13b.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Menny Akka Ginosar: Lineare Algebra I/II",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/LinAlg_Menny-Akka.pdf",
+      "cat": "other",
+      "section": "Ergänzendes",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Syntax und Semantik",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/Syntax_Semantik.pdf",
+      "cat": "other",
+      "section": "Ergänzendes",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Symbole, Terme, Formeln",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/Logik1.pdf",
+      "cat": "other",
+      "section": "Ergänzendes",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Die Logischen Axiome",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/Logik2.pdf",
+      "cat": "other",
+      "section": "Ergänzendes",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Tautologien",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/sc/Tautologien.pdf",
+      "cat": "other",
+      "section": "Ergänzendes",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 0",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie00.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Einreichungslink",
+      "url": "https://sam-up.math.ethz.ch/upload.php",
+      "cat": "submit",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 0",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie00.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie01.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie01.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie02.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie02.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie03.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie03.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie04.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie04.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie05.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie05.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie06.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie06.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie07.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie07.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie08.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie08.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie09.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie09.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 10",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie10.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 10",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie10.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 11",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie11.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung 11",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie11.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Serie 12",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie12.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz01.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz01.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz02.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz02.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz03.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz03.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz04.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz04.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz05.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz05.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz06.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz06.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz07.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz07.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz08.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz08.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Quiz 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Quiz09.pdf",
+      "cat": "other",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lösung Quiz 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/quiz/Sol_Quiz09.pdf",
+      "cat": "solutions",
+      "section": "Lineare Algebra I",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+    {
+      "n": 0,
+      "label": "Serie 0",
+      "due": "2026-09-23T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie00.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie00.pdf"
+    },
+    {
+      "n": 1,
+      "label": "Serie 1",
+      "due": "2026-09-30T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie01.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie01.pdf"
+    },
+    {
+      "n": 2,
+      "label": "Serie 2",
+      "due": "2026-10-07T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie02.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie02.pdf"
+    },
+    {
+      "n": 3,
+      "label": "Serie 3",
+      "due": "2026-10-14T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie03.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie03.pdf"
+    },
+    {
+      "n": 4,
+      "label": "Serie 4",
+      "due": "2026-10-21T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie04.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie04.pdf"
+    },
+    {
+      "n": 5,
+      "label": "Serie 5",
+      "due": "2026-10-28T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie05.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie05.pdf"
+    },
+    {
+      "n": 6,
+      "label": "Serie 6",
+      "due": "2026-11-04T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie06.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie06.pdf"
+    },
+    {
+      "n": 7,
+      "label": "Serie 7",
+      "due": "2026-11-11T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie07.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie07.pdf"
+    },
+    {
+      "n": 8,
+      "label": "Serie 8",
+      "due": "2026-11-18T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie08.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie08.pdf"
+    },
+    {
+      "n": 9,
+      "label": "Serie 9",
+      "due": "2026-11-25T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie09.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie09.pdf"
+    },
+    {
+      "n": 10,
+      "label": "Serie 10",
+      "due": "2026-12-02T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie10.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie10.pdf"
+    },
+    {
+      "n": 11,
+      "label": "Serie 11",
+      "due": "2026-12-09T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie11.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/ex/Sol_Serie11.pdf"
+    },
+    {
+      "n": 12,
+      "label": "Serie 12",
+      "due": "2026-12-16T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/ex/Serie12.pdf"
+    }
+  ],
+  "bonusText": [
+    "Zu Beginn einiger Übungsstunden werden Sie gebeten, ein kurzes Quiz zu beantworten. Die Lösungen werden direkt im Anschluss an das Quiz besprochen. Bei jedem Quiz erhalten Sie maximal einen Punkt. Mit den gesamelten Punkten erhalten Sie eine Möglichkeit, Ihre Note zu verbessern (das Bonussystem wird unten erklärt). Wie viele Punkte Sie mit den Quiz-Aufgaben gesamelt haben, können Sie hier einsehen. Beim Lösen der Quizze sind technische Hilfsmittel oder das Internet nicht erlaubt. Studierenden, welche unerlaubte Hilfsmittel benutzen, wird der gesamte Notenbonus gestrichen.",
+    "Im Herbstemester wird \\(\\small{9}\\)-mal und im Frühlingssemester wird \\(\\small{8}\\)-mal ein Quiz durchgeführt. Jeder Quiz gibt \\(\\small{1}\\) Punkt und Sie können in jedem Semester bis zu \\(\\small{5}\\) Punkte aus den Quiz sammeln. Bezeichnet \\(\\small{P}\\) die Anzahl der Punkte, welche Sie in beiden Semestern gesamelt haben, also \\(\\small{0\\leq P\\leq 10}\\), so ist Ihr Notenbonus definiert durch \\(\\small{P\\cdot 0.025}\\), der maximale Notenbonus beträgt somit \\(\\small{0.25}\\). Ihr Notenbonus wird dann (ohne Rundung) zur ungerundeten Note Ihrer Schlussprüfung addiert."
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": null,
+    "type": "graded semester performance",
+    "extra": "ACHTUNG: Die folgenden Angaben betreffen den JAHRESKURS Lineare Algebra I und II (Sessionsprüfung schriftlich 210 Minuten). Die während der beiden Semester angebotenen Lernelemente messen die aktive Teilnahme am Übungsbetrieb, was in mehreren Teilschritten mit bis zu 0.25 Notenpunkten benotet wird. Dieser Bonus von 0 bis 0.25 wird ungerundet zu der ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. Die Details zu diesem Bonus werden auf der Vorlesungswebseite geregelt."
+  },
+  "bonusGuess": {
+    "source": "quiz",
+    "type": "linear",
+    "rate": 0.025,
+    "cap": 0.25
+  },
+  "number": "401-1151-00L"
+}

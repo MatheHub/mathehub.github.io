@@ -1,0 +1,23 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "There will be an optional graded interim exam in the second half of the semester. If the grade of the interim exam is better than the final one, then the interim exam contributes 30% to the final grade. If the grade of the interim exam is lower, or if the interim exam has not been taken, then the interim exam is ignored and the final grade for this course unit will be the grade of the final exam."
+  },
+  "bonusGuess": null,
+  "number": "401-3901-00L"
+}

@@ -3,26 +3,13 @@
 #
 # Mathe Hub – indicizzatore dei file pubblici dei siti dei corsi.
 #
-# Legge data/sources.json, visita le pagine dei corsi (e le cartelle Polybox pubbliche
-# che vi sono linkate) e scrive data/index.json con:
-#   - i file trovati (titolo, indirizzo, categoria, prima volta visto)
-#   - le scadenze delle serie, quando il sito le indica
-#   - i paragrafi del sito che parlano del bonus
+# Per ogni corso del catalogo del semestre (data/catalog/, creato da discover.rb) visita il sito
+# e le cartelle Polybox pubbliche linkate, e scrive data/courses/<semkez>/<numero>.json con
+# file, scadenze delle serie, testi sul bonus e una proposta di regola del bonus.
 # Usa solo la libreria standard di Ruby. Gira ogni poche ore con GitHub Actions.
 
-require 'net/http'
-require 'uri'
-require 'json'
-require 'cgi'
-require 'time'
+require_relative 'common'
 
-Encoding.default_external = 'UTF-8'
-ENV['TZ'] = 'Europe/Zurich'
-ROOT = File.expand_path('..', __dir__)
-SRC = JSON.parse(File.read(File.join(ROOT, 'data', 'sources.json')))
-OUT = File.join(ROOT, 'data', 'index.json')
-PREV = (JSON.parse(File.read(OUT)) rescue {})
-UA = 'MatheHub-indexer/1.0 (+https://github.com/wsdvvkfjjs-code/mathe-hub)'
 NOW = Time.now.utc.iso8601
 FILE_EXT = /\.(pdf|zip|ipynb|py|m|jl|r|tex|txt|djvu|ps|mp4|csv)(\?|#|\z)/i
 GENERIC = /\A(polybox|download|pdf|link|here|hier|qui|submit|abgabe|upload|[\W\d]{0,2})\z/i
@@ -30,26 +17,6 @@ SERIES_LABEL = /\A(serie|set|sheet|blatt|übung|uebung|exercise sheet|problem se
 MONTHS = { 'jan' => 1, 'feb' => 2, 'mar' => 3, 'apr' => 4, 'may' => 5, 'mai' => 5, 'jun' => 6, 'jul' => 7, 'aug' => 8,
            'sep' => 9, 'oct' => 10, 'okt' => 10, 'nov' => 11, 'dec' => 12, 'dez' => 12 }.freeze
 
-def http(url, method: 'GET', headers: {}, auth: nil, limit: 5)
-  uri = URI(url)
-  Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 15, read_timeout: 30) do |h|
-    req = (method == 'PROPFIND' ? Net::HTTP::Propfind : Net::HTTP::Get).new(uri)
-    req['User-Agent'] = UA
-    headers.each { |k, v| req[k] = v }
-    req.basic_auth(*auth) if auth
-    res = h.request(req)
-    if res.is_a?(Net::HTTPRedirection) && limit.positive?
-      return http(URI.join(url, res['location']).to_s, method: method, headers: headers, auth: auth, limit: limit - 1)
-    end
-    [res.code.to_i, (res.body || '').dup.force_encoding('UTF-8').scrub('?')]
-  end
-end
-
-ENT = { "auml" => "ä", "ouml" => "ö", "uuml" => "ü", "Auml" => "Ä", "Ouml" => "Ö", "Uuml" => "Ü", "szlig" => "ß", "eacute" => "é", "egrave" => "è", "agrave" => "à", "nbsp" => " ", "ndash" => "–", "mdash" => "—", "rsquo" => "’", "lsquo" => "‘", "laquo" => "«", "raquo" => "»", "ldquo" => "“", "rdquo" => "”", "hellip" => "…" }.freeze
-
-def clean(s)
-  CGI.unescapeHTML(s.to_s.gsub(/&([A-Za-z]+);/) { ENT[$1] || $& }).gsub(/[[:space:]]+/, ' ').strip
-end
 
 # ---------- Categorie ----------
 def category(text, url, heading, colhead)
@@ -227,35 +194,57 @@ rescue StandardError => e
   nil
 end
 
-# ---------- VVZ: modalità d esame e bonus ----------
-def vvz_info(id)
-  url = "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=#{id}&semkez=#{SRC["semkez"]}&ansicht=LEISTUNGSKONTROLLE&lang=en"
-  code, html = http(url)
-  unless code == 200
-    warn "  vvz #{id}: HTTP #{code}"
-    return nil
+# ---------- Proposta automatica della regola del bonus ----------
+# Riconosce le formulazioni più comuni (in tedesco e inglese). Il risultato è solo una proposta:
+# l'app la mostra come tale e chi usa l'app può correggerla.
+def bonus_guess(texts)
+  t = texts.join(' ')
+           .gsub(/\\(?:small|mathrm|text|mathbf)\{([^}]*)\}/, '\1')
+           .gsub(/\\cdot/, '·').gsub(/\\[()\[\],;]/, ' ').gsub(/\s+/, ' ')
+  return nil if t.strip.empty? || t !~ /bonus/i
+  num = ->(x) { x.to_s.tr(',', '.').to_f }
+  ok = ->(x) { x && (0.05..1).cover?(num.(x)) }
+  g = { source: t =~ /quiz|bonus[- ]?(exercise|aufgabe|übung)/i ? 'quiz' : 'series' }
+  value = t[/(?:bonus|notenbonus)[^.]{0,60}?\b(0[.,]\d{1,3})\b/i, 1] || t[/\b(0[.,]\d{1,3})\s*(?:grade|noten)/i, 1]
+  value = nil unless ok.(value)
+  cap = t[/max(?:imal|imum)?\w*\s+(?:\w+\s+){0,3}?(?:of\s+|von\s+|betr\S*\s+(?:somit\s+)?)?(0[.,]\d{1,3})\b/i, 1]
+  cap = nil unless ok.(cap)
+  rate = t[/\b(?:P|points?|punkte?)\s*[·*×x]\s*(0[.,]\d+)/i, 1] || t[/\b(0[.,]\d+)\s*[·*×x]\s*(?:P|points?|punkte?)\b/i, 1] ||
+         t[/\b(0[.,]\d+)\s*(?:grade points?\s*|notenpunkte?\s*)?(?:per|pro|for each|für jeden)\s+(?:point|punkt|quiz|exercise|aufgabe)/i, 1]
+  if (m = t.match(/min\s*\(\s*(0[.,]\d+)\s*[×x*·]\s*\w+\s*[,;]\s*(0[.,]\d+)\s*\)/i))
+    g.merge!(type: 'linear', rate: num.(m[1]), cap: num.(m[2]))
+  elsif rate && (cap || value)
+    g.merge!(type: 'linear', rate: num.(rate), cap: num.(cap || value))
+  elsif (m = t.match(/(\d{1,3})\s*(?:%|percent|prozent)\s*(?:of|der|aller)?\s*(?:the\s*)?(?:points|punkte|exercises|aufgaben)/i))
+    g.merge!(type: 'percent', pct: m[1].to_i)
+    g[:value] = num.(value) if value
+  elsif (m = t.match(/(\d{1,2})\s*(?:or more|oder mehr|\+|und mehr)?\s*(?:passed|bestandene|solved|gelöste)?\s*(quiz|quizze|quizzes|points|punkte|exercises|aufgaben)/i)) && value
+    g.merge!(type: t =~ /proportional|anteilm|anteilig/i ? 'prop' : 'threshold', need: m[1].to_i, value: num.(value))
+  else
+    g[:type] = 'unknown'
+    g[:cap] = num.(cap || value) if cap || value
   end
-  rows = {}
-  html.scan(%r{<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>}mi).each do |k, v|
-    rows[clean(k.gsub(/<[^>]+>/, " "))] = clean(v.gsub(/<br\s*\/?>/i, "\n").gsub(/<[^>]+>/, " "))
-  end
-  { url: url, mode: rows["Mode of examination"], type: rows["Type"], extra: rows["Additional information on mode of examination"] }
-rescue StandardError => e
-  warn "  vvz #{id}: #{e.message}"
-  nil
+  g
 end
 
 # ---------- Corso ----------
 def index_course(id, cfg, prev)
-  kind = SRC['semkez'].end_with?('W') ? 'HS' : 'FS'
-  year = SRC['year']
+  kind = SEMKEZ.end_with?('W') ? 'HS' : 'FS'
+  year = SEMKEZ.to_i
   seen = {}
   (prev['files'] || []).each { |f| seen[f['url']] = f['firstSeen'] }
   out = { pages: cfg['pages'], files: [], series: [], bonusText: [], ok: true, checked: NOW }
   bonus = []
   series = {}
-  cfg['pages'].each do |page|
-    code, html = http(page)
+cfg['pages'].each do |page|
+  if page =~ %r{polybox\.ethz\.ch/index\.php/s/}
+    (polybox_list(page) || []).each do |f|
+      out[:files] << { title: f[:name].sub(/\.[a-z0-9]+\z/i, ''), url: f[:url], cat: category(f[:name], f[:url], f[:dir], nil),
+                       folder: f[:dir].sub(%r{\A/}, ''), modified: f[:modified], login: false }
+    end
+    next
+  end
+  code, html = http(page)
     raise "HTTP #{code}" unless code == 200
     links, blocks, rows, submits = parse_page(html, page)
     bonus.concat(blocks.select { |b| b =~ /bonus/i && b.length.between?(40, 1500) })
@@ -315,29 +304,39 @@ def index_course(id, cfg, prev)
   end
   out[:bonusText] = bonus.uniq.first(3).map { |b| b[0, 800] }
   out[:files].each { |f| f[:firstSeen] = seen[f[:url]] || NOW }
-  if cfg["vvz"]
-    v = vvz_info(cfg["vvz"])
-    out[:exam] = v || prev["exam"]   # se il VVZ non risponde, tiene i dati precedenti
-  end
+  out[:exam] = cfg['exam']
+  out[:bonusGuess] = bonus_guess(out[:bonusText] + [cfg.dig('exam', 'extra')].compact)
   out
 rescue StandardError => e
   warn "  #{id}: #{e.message}"
-  (prev.empty? ? { pages: cfg['pages'], files: [], series: [], bonusText: [] } : prev).merge(ok: false, error: e.message, checked: NOW)
+  (prev.empty? ? { pages: cfg["pages"], files: [], series: [], bonusText: [], exam: cfg["exam"] } : JSON.parse(JSON.generate(prev), symbolize_names: true)).merge(ok: false, error: e.message, checked: NOW)
 end
 
-result = { generated: NOW, semkez: SRC['semkez'], courses: {} }
-SRC['courses'].each do |id, cfg|
-  warn "-> #{id}"
-  r = index_course(id, cfg, (PREV['courses'] || {})[id] || {})
-  result[:courses][id] = r
-  warn "   #{r[:files].size} file, #{r[:series].size} serie, #{r[:bonusText].size} testi bonus#{r[:ok] ? '' : ' (ERRORE)'}"
-end
+# ---------- Tutti i corsi del catalogo del semestre ----------
+# Il catalogo più recente in data/catalog/ (creato da indexer/discover.rb) dice quali corsi
+# esistono e dove sono i loro siti. Per ognuno scrive data/courses/<semkez>/<numero>.json.
+CATALOG_FILE = Dir[File.join(ROOT, 'data', 'catalog', '*.json')].max or abort('Nessun catalogo: esegui prima indexer/discover.rb')
+CATALOG = JSON.parse(File.read(CATALOG_FILE))
+SEMKEZ = CATALOG['semkez']
+OUTDIR = File.join(ROOT, 'data', 'courses', SEMKEZ)
+Dir.mkdir(File.join(ROOT, 'data', 'courses')) unless Dir.exist?(File.join(ROOT, 'data', 'courses'))
+Dir.mkdir(OUTDIR) unless Dir.exist?(OUTDIR)
+OLD = (JSON.parse(File.read(File.join(ROOT, 'data', 'index.json')))['courses'] rescue {}) # formato della 0.3
+ONLY = ARGV # facoltativo: numeri dei corsi da indicizzare (per provare)
 
-# Riscrive il file solo se qualcosa è cambiato (a parte gli orari di controllo).
-strip = ->(h) { JSON.parse(JSON.generate(h)).tap { |x| x.delete('generated'); (x['courses'] || {}).each_value { |c| c.delete('checked') } } }
-if PREV.empty? || strip.call(PREV) != strip.call(result)
-  File.write(OUT, JSON.pretty_generate(result) + "\n")
-  warn 'index.json aggiornato'
-else
-  warn 'nessuna modifica'
+strip = ->(h) { JSON.parse(JSON.generate(h)).tap { |x| x.delete('checked') } }
+changed = 0
+CATALOG['courses'].each do |c|
+  next unless ONLY.empty? || ONLY.include?(c['number'])
+  pages = c['pages'] || [c['site']].compact.reject { |u| u =~ /moodle|vvz\.ethz/ }
+  file = File.join(OUTDIR, "#{c['number']}.json")
+  prev = (JSON.parse(File.read(file)) rescue nil) || OLD[c['plan']] || {}
+  cfg = c.merge('pages' => pages)
+  r = index_course(c['number'], cfg, prev)
+  r[:number] = c['number']
+  warn "#{c['number']} #{c['title'][0, 40]}: #{r[:files].size} file, #{r[:series].size} serie#{r[:ok] == false ? ' (ERRORE)' : ''}"
+  next if !prev.empty? && strip.call(prev) == strip.call(r)
+  File.write(file, JSON.pretty_generate(r) + "\n")
+  changed += 1
 end
+warn "#{changed} file aggiornati in data/courses/#{SEMKEZ}/"

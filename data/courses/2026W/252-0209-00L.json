@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "http://www.kyng.inf.ethz.ch/courses/APC54/"
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "There will be an optional written midterm exam and a written final exam. Script or any other supplementary material for either exam is not permitted. Furthermore, we will hand out two special assignments (compulsory continuous performance assessment) whose solution (typeset in LaTeX) is due two weeks later and will be graded. The final grade is 20% midterm exam + 20% special assignments + 60% final exam OR if the result of the midterm exam does not improve the final grade or has not been sitted: 20% special assignments + 80% final exam"
+  },
+  "ok": false,
+  "error": "HTTP 404",
+  "checked": "2026-12-13T10:17:02Z",
+  "number": "252-0209-00L"
+}

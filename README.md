@@ -15,17 +15,24 @@ Nessuna dipendenza e nessun passo di build: sono solo file statici.
 | `js/app.js` | Logica dell'app |
 | `css/app.css` | Stile (chiaro e scuro) |
 | `sw.js` | Service worker: funzionamento offline e aggiornamenti |
-| `data/sources.json` | Pagine dei corsi (e ID VVZ) da leggere ogni semestre |
-| `data/index.json` | Elenco dei file e delle scadenze, generato da `indexer/index.rb` |
-| `.github/workflows/index.yml` | Esegue l'indicizzatore ogni 3 ore su GitHub Actions |
+| `data/programs.json` | Programmi di studio i cui corsi entrano nel catalogo (oggi: Mathematics Bachelor) |
+| `data/overrides.json` | Correzioni a mano per singoli corsi (ora di consegna, Moodle, abbinamenti) |
+| `data/catalog/<semkez>.json` | Catalogo del semestre dal VVZ: numero, docenti, sito, orario, esame (creato da `indexer/discover.rb`) |
+| `data/courses/<semkez>/<numero>.json` | File, serie e bonus di ogni corso (creati da `indexer/index.rb`) |
+| `.github/workflows/index.yml` | Esegue `indexer/index.rb` ogni 3 ore su GitHub Actions |
 
 I dati dell'utente restano solo nel browser (`localStorage`); in Impostazioni si esporta e importa un backup JSON.
 
 ## Nuovo semestre
-1. In `js/data.js` aggiungi in `HUB.DETAILS` una voce per il nuovo semestre (`'2027S'`, `'2027W'`, …) con numero VVZ,
-   `vvzId`, docenti, sito del corso, Moodle e orario.
-2. Aggiorna `data/sources.json` (pagine dei corsi e ID VVZ) e in `HUB.BONUS` le regole del bonus.
-3. Aggiorna in `HUB.ADMIN` le date ufficiali ETH (dalla pagina «Dates and Deadlines for Students» del calendario accademico).
+1. Crea il catalogo del nuovo semestre da un computer normale (il VVZ blocca i server di GitHub), per esempio per FS27:
+   ```bash
+   ruby indexer/discover.rb 2027S
+   ```
+   Lo script dice quali corsi del catalogo dell'app non ha trovato: se un corso è offerto ma con un titolo diverso,
+   aggiungi in `data/overrides.json` `"<numero>": { "plan": "<id>" }` e rilancialo.
+2. Fai commit e push: GitHub Actions legge subito i siti dei corsi, e poi ogni 3 ore.
+3. Aggiorna in `js/data.js` le date ufficiali ETH (`HUB.ADMIN`) e, se vuoi, le regole del bonus verificate a mano (`HUB.BONUS`);
+   per gli altri corsi l'app propone una regola ricavata dal testo del sito.
 4. Aumenta la versione in `js/app.js` (`VERSION`), in `sw.js` (`CACHE`) e nei `?v=` di `index.html`.
 
 ## Provare in locale

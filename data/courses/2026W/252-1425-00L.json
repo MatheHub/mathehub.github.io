@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "https://www.ti.inf.ethz.ch/ew/courses/Geo26/"
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": "oral 30 minutes",
+    "type": "session examination",
+    "extra": "60% final oral exam: 30 minutes oral exam with 30 minutes preparation time (no material allowed) plus two graded homework (20% each). The two mandatory graded homework (compulsory continuous performance assessments) will be released throughout the semester, at specific dates that will be announced. Each graded homework will have a deadline two weeks after the release. The solutions must be typeset in LaTeX (or similar)."
+  },
+  "bonusGuess": null,
+  "number": "252-1425-00L"
+}

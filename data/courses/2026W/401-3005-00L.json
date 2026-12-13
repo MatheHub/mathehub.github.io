@@ -1,0 +1,574 @@
+{
+  "pages": [
+    "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/"
+  ],
+  "files": [
+    {
+      "title": "assessment",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/assessment.pdf",
+      "cat": "other",
+      "section": "Mathematical Writing Fall 2026",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "policy regarding the use of AI in this course",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/ai_guidelines.pdf",
+      "cat": "other",
+      "section": "Mathematical Writing Fall 2026",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "paper by Erdös and Szemerédi",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/erdos_szemeredi.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "this one",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/latex_template.tex",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "guidelines for Paper 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_1.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "reviewing guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_2.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "these guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_3.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "these guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_4.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "reviewing guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_5.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "these guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_6.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "these guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_7.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "NEW these guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_8.pdf",
+      "cat": "series",
+      "section": "Writing assignments",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Organizational",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/info_math_writing_2026.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_01_better_writing.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_02_latex_intro.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 3",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_03_community_resources.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "AI in Math Writing",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/2026_09_30_gehrunger_ai.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 4",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_04_references.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 5",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_05_better_understanding.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_06_graphics.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 7",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_07_scrutinizing.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 8",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_08_student_papers.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Lecture 9",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_09_scientific_works.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Notes",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/2026_11_25_akka_outreach.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Link to Ch.0 study case",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-1151-00L/sc/LinAlg_Menny-Akka.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Slides",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/2026_12_02_steiner_ai_writing_teaching.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "AI-paper",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/steiner_paper_ai.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Human-paper",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/steiner_paper_human.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Slides",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/2026_12_09_martius_ai_writing_thinking.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Learning LaTeX in Overleaf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_09_23_A_latex_in_overleaf.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Improving math writing segments",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_09_23_B_writing_improvement.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Getting started on Paper 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_09_23_C_getting_started.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Exploring LaTeX math mode",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_10_07_A_latex_math_mode.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Avoiding common English mistakes",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_10_07_B_common_english_mistakes.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Giving constructive feedback",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_10_07_C_constructive_feedback.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Motivating using history",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_10_21_A_historical_motivation.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Writing abstract and introduction",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_10_21_B_abstract_and_introduction.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Customizing LaTeX environments",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_10_21_C_customizing_latex.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Developing better graphics",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_11_04_A_better_graphics.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Writing a BSc or MSc thesis",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_11_04_B_bsc_msc_theses.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Avoiding common mistakes",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_11_04_C_common_mistakes.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Developing better graphics (with code on Overleaf)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/common_mistakes.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Improving your document layout",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_11_18_A_latex_layout.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Applying to MSc and PhD programs",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_11_18_B_academic_application.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Participating in the online mathematics community",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_11_18_C_math_online.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Challenging objectivity in math writing",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_12_02_challenging_objectivity.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "AMS LaTeX documentation",
+      "url": "https://www.ams.org/arc/tex/amsmath/amsldoc.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "LaTeX symbol list",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/latex_symbols.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "BibLaTeX cheatsheet",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/biblatex_cheatsheet.pdf",
+      "cat": "series",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Beamer documentation",
+      "url": "https://tug.ctan.org/macros/latex/contrib/beamer/doc/beameruserguide.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "English style guide",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/eth_hk_english_style_guide_2026.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Johannes Schmitt's advice for giving seminar talks",
+      "url": "https://johannesschmitt.gitlab.io/mat016/Advice_for_seminar_talks.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Math Bsc regulations 2024",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/mathe_bsc_reglement_2024.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Will Merry's notes on math communication",
+      "url": "https://www2.math.ethz.ch/will-merry/files/Merry%20-%20Communication%20in%20Mathematics%20(2020).pdf",
+      "cat": "notes",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Scientific integrity guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/eth_integrity_guidelines.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Citation guidelines",
+      "url": "https://ethz.ch/content/dam/ethz/associates/ethlibrary-dam/documents/ETH_Zurich_Citation-Guidelines.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ETH guidelines",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/eth_ai_guidelines.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "flyer",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/eth_ai_flyer.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ETH declaration of originality",
+      "url": "https://ethz.ch/content/dam/ethz/main/education/rechtliches-abschluesse/leistungskontrollen/declaration-originality.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "transcript",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/serre_how_to_write_mathematics_badly_transcript.pdf",
+      "cat": "notes",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "1997 text by Rota",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/rota_ten_lessons.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "1994 text by Thurston",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/thurston_proof_and_progress.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "1987 report by Knuth, Larrabee and Roberts",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/knuth_etal_mathwriting.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "1970 text by Halmos",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/halmos_how_to_write.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Atiyah-Bott",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/classic/atiyah_bott_1997_yang_mills.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Borel-Serre",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/classic/borel_serre_1958_grothendieck_riemann_roch.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Nash",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/classic/nash_1951_noncooperative_games.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Whitney",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/classic/whitney_1943_even_fns.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Paper that received the MAA David P. Robbins writing award in 2011",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/texts/annotated_prize_paper.pdf",
+      "cat": "other",
+      "section": "References",
+      "login": false,
+      "firstSeen": "2026-12-13T10:17:02Z"
+    }
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T10:17:02Z",
+  "exam": {
+    "mode": null,
+    "type": "ungraded semester performance",
+    "extra": null
+  },
+  "bonusGuess": null,
+  "number": "401-3005-00L"
+}

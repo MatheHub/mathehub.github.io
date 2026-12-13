@@ -162,3 +162,4 @@ blockquote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--eth)
 .warn { color: #e8590c; }
 .card h4 { margin: 14px 0 4px; font-size: 15px; }
 .check.small { font-size: 14px; }
+.tag.guess { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }

@@ -1,4 +1,4 @@
-name: Aggiorna l'indice dei file
+name: Aggiorna i file dei corsi
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
   push:
     paths:
-      - 'data/sources.json'
+      - 'data/catalog/**'
       - 'indexer/**'
 
 permissions:
@@ -19,22 +19,23 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
-      - name: Indicizza i siti dei corsi
+      - name: Leggi i siti dei corsi
         run: ruby indexer/index.rb
       - name: Salva se è cambiato qualcosa
         run: |
-          if git diff --quiet -- data/index.json; then
+          git add data/courses
+          if git diff --cached --quiet; then
             echo "Nessuna novità."
             exit 0
           fi
           git config user.name "mathe-hub-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/index.json
-          git commit -m "Indice dei file aggiornato"
+          git commit -m "File dei corsi aggiornati"
+          git pull --rebase
           git push
