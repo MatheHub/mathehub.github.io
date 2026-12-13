@@ -9,7 +9,7 @@ require 'time'
 Encoding.default_external = 'UTF-8'
 ENV['TZ'] = 'Europe/Zurich'
 ROOT = File.expand_path('..', __dir__)
-UA = 'MatheHub-indexer/1.0 (+https://github.com/wsdvvkfjjs-code/mathe-hub)'
+UA = 'MatheHub-indexer/1.0 (+https://github.com/MatheHub/mathehub.github.io)'
 
 def http(url, method: 'GET', headers: {}, auth: nil, limit: 5, raw: false)
   uri = URI(url)

@@ -138,6 +138,34 @@ export async function handleAccount(req, env, url, json) {
   const body = async () => { try { return await req.json(); } catch (e) { return {}; } };
   const me = await whoami(env, req);
 
+  // Trasloco al nuovo indirizzo. Il vecchio sito deposita i dati (e, se c'è, l'account) sotto un codice
+  // casuale valido 10 minuti e usabile una volta sola; il nuovo sito lo ritira. La chiave Moodle non passa di qui.
+  if (path === '/move/put') {
+    if (!env.IS_OLD) return json({ error: 'origin' }, 403);
+    if (await limited(env, 'mv:' + ip, 30, 3600)) return json({ error: 'wait' }, 429);
+    const raw = await req.text();
+    if (raw.length > 400 * 1024) return json({ error: 'size' }, 413);
+    let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: 'json' }, 400); }
+    if (!b || typeof b.data !== 'object' || !b.data || Array.isArray(b.data)) return json({ error: 'data' }, 400);
+    const acc = b.acc && typeof b.acc === 'object' ? { rev: +b.acc.rev || 0, dirty: !!b.acc.dirty, mt: str(b.acc.mt, 40), admin: !!b.acc.admin } : null;
+    const rec = { data: b.data, acc: me ? acc : null, uid: me ? me.uid : null, moodle: !!b.moodle, push: !!b.push, tour: str(b.tour, 12) };
+    const code = b64u(rnd(18));
+    await env.SUBS.put('mv:' + hex(await sha256(code)), JSON.stringify(rec), { expirationTtl: 600 });
+    return json({ code });
+  }
+  if (path === '/move/take') {
+    if (env.IS_OLD) return json({ error: 'origin' }, 403);
+    if (await limited(env, 'mvt:' + ip, 30, 3600)) return json({ error: 'wait' }, 429);
+    const b = await body(), k = 'mv:' + hex(await sha256(str(b.code, 40)));
+    const rec = await env.SUBS.get(k, 'json');
+    if (!rec) return json({ error: 'code' }, 404);
+    await env.SUBS.delete(k);
+    const user = rec.uid && (await env.SUBS.get('user:' + rec.uid, 'json'));
+    const out = { data: rec.data, moodle: rec.moodle, push: rec.push, tour: rec.tour };
+    if (user) Object.assign(out, { token: await newSession(env, rec.uid), uid: rec.uid, name: user.name, acc: rec.acc });
+    return json(out);
+  }
+
   // Nuova passkey: per un account nuovo o (con sessione) in più per quello esistente.
   if (path === '/auth/reg/start') {
     if (await limited(env, 'reg:' + ip, 20, 3600)) return json({ error: 'wait' }, 429);

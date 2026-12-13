@@ -1,8 +1,9 @@
 /* Mathe Hub – logica dell'app (senza dipendenze esterne). */
 (function () {
   'use strict';
+  if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.1';
+  const VERSION = '0.9.2';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1287,6 +1288,18 @@
   }
 
   /* ---------- I miei corsi ---------- */
+  // Dopo il trasloco dal vecchio indirizzo: cosa resta da fare su questo telefono.
+  function movedCard() {
+    let mv; try { mv = JSON.parse(localStorage.getItem('mathehub.moved') || 'null'); } catch (e) { mv = null; }
+    if (!mv) return '';
+    const li = [];
+    if (!isStandalone() && (isIPhone || isIPad || isAndroid)) li.push(`${t('mv.home')} <a href="#/guide">${t('install.how')}</a>`);
+    if (mv.acc && AC) li.push(`${t('mv.passkey')}<br><button class="btn small" data-action="acc-addkey">${t('mv.passkeyBtn')}</button>`);
+    if (mv.moodle && !mOn()) li.push(`${t('mv.moodle')} <a href="#/settings#moodle">${t('mv.go')}</a>`);
+    if (mv.push) li.push(`${t('mv.push')} <a href="#/settings#notif">${t('mv.go')}</a>`);
+    return `<section class="card moved"><h3>${t('mv.title')}</h3><p>${t('mv.intro')}</p>${li.length ? `<ol>${li.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}
+      <button class="btn small ghost" data-action="moved-ok">${t('mv.ok')}</button></section>`;
+  }
   function viewCourses() {
     const list = S.active.map(course).filter(Boolean);
     const dayKey = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date().getDay()];
@@ -1294,7 +1307,7 @@
     const next = deadlines({ holidays: false }).filter((x) => x.date - new Date() < 8 * 864e5).slice(0, 5);
     const banner = (!isStandalone() && !S.installDismissed && (isIPhone || isIPad || isAndroid)) ?
       `<div class="card banner"><span>📲 ${t('install.banner')}</span><a href="#/guide">${t('install.how')}</a><button class="x" data-action="dismiss-install" aria-label="close">×</button></div>` : '';
-    layout(t('courses.title'), `${banner}
+    layout(t('courses.title'), `${movedCard()}${banner}
       <div class="hello"><b class="cap">${new Date().toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="muted small">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</span></div>
       ${['sat', 'sun'].includes(dayKey) ? '' : `<section class="card"><h3>${t('courses.today')} · ${t('day.' + dayKey)}</h3>
         ${today.length ? today.map(slotRow).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
@@ -1849,6 +1862,7 @@
         custom(id).group = { day: d.day, from: d.from, to: d.to, room: d.room.trim(), ta: d.ta.trim(), link: safeUrl(d.link.trim()), manual: true };
         if (H.GEDIT) delete H.GEDIT[id]; save(); keep(render); break;
       }
+      case 'moved-ok': localStorage.removeItem('mathehub.moved'); render(); break;
       case 'acc-create': accCreate(); break;
       case 'acc-login': accLogin(false); break;
       case 'acc-login-welcome': accLogin(true); break;

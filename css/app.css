@@ -294,3 +294,10 @@ blockquote { border-radius: 0; background: var(--tint); }
 .mv-bar { display: flex; gap: 4px; }
 .mv-bar i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
 .mv-bar i.on { background: var(--eth); }
+/* Trasloco */
+.moving { min-height: 70vh; display: grid; place-content: center; text-align: center; gap: 14px; font-size: 17px; color: var(--muted); }
+.spinner { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--eth); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.card.moved { border-color: var(--eth); background: var(--tint); }
+.card.moved ol { padding-left: 20px; margin: 8px 0 12px; }
+.card.moved li { margin-bottom: 8px; }

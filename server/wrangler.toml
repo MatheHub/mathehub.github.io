@@ -9,9 +9,11 @@ crons = ["*/15 * * * *"]
 
 [vars]
 ADMIN_UIDS = "2I5pvK1INXQ9guVrObAG3w"
-APP_ORIGIN = "https://wsdvvkfjjs-code.github.io"
-DATA_URL = "https://wsdvvkfjjs-code.github.io/mathe-hub/data"
-VAPID_SUBJECT = "https://wsdvvkfjjs-code.github.io/mathe-hub/"
+APP_ORIGIN = "https://mathehub.github.io"
+OLD_ORIGINS = "https://wsdvvkfjjs-code.github.io"
+APP_URL = "https://mathehub.github.io/"
+DATA_URL = "https://mathehub.github.io/data"
+VAPID_SUBJECT = "https://mathehub.github.io/"
 VAPID_PUBLIC = "BE-AnVVfPQiGZS3c_ALRFms7Ubf-AVyCDHnrqNOlvTwrwPBxjrRs43QeEiczxpNTPxxi9yg4y0dg85gZbvgCK98"
 
 [[kv_namespaces]]

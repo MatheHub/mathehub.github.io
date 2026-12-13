@@ -3,6 +3,8 @@
 Web app installabile (PWA) per il Bachelor in matematica all'ETH: corsi del semestre, materiale, serie, bonus,
 vecchi esami, video, pianificatore dei crediti e guida alla configurazione. Italiano, tedesco e inglese.
 
+**Indirizzo dell'app: https://mathehub.github.io/** (fino a dicembre 2026 era wsdvvkfjjs-code.github.io/mathe-hub, che ora rimanda qui portando con sé i dati: vedi `js/move.js` e le richieste `/move/*` del server).
+
 Nessuna dipendenza e nessun passo di build: sono solo file statici.
 
 ## Struttura

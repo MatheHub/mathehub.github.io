@@ -76,12 +76,16 @@ async function proxyFile(req, env, url) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // Trasloco: durante il passaggio al nuovo indirizzo il server accetta anche quello vecchio,
+    // con le sue passkey (ogni passkey vale solo per l'indirizzo su cui è stata creata).
+    const o = req.headers.get('Origin');
+    if (o && o !== env.APP_ORIGIN && String(env.OLD_ORIGINS || '').split(',').map((s) => s.trim()).includes(o)) env = Object.assign(Object.create(env), { APP_ORIGIN: o, IS_OLD: '1' });
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env) });
     if (req.method === 'GET' && url.pathname === '/') return json(env, { app: 'mathe-hub-push', key: env.VAPID_PUBLIC });
     if (req.method === 'GET' && url.pathname === '/f') return proxyFile(req, env, url);
-    if (/^\/(auth|me|sync|msg|admin)(\/|$)/.test(url.pathname)) {
+    if (/^\/(auth|me|sync|msg|admin|move)(\/|$)/.test(url.pathname)) {
       // Da un altro indirizzo: rifiuta, ma in modo che l'app possa leggere il motivo e dirlo.
-      if (req.headers.get('Origin') !== env.APP_ORIGIN) return new Response(JSON.stringify({ error: 'origin', app: env.APP_ORIGIN + '/mathe-hub/' }), { status: 403, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' } });
+      if (req.headers.get('Origin') !== env.APP_ORIGIN) return new Response(JSON.stringify({ error: 'origin', app: env.APP_URL || env.APP_ORIGIN }), { status: 403, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' } });
       return handleAccount(req, env, url, (d, st) => json(env, d, st));
     }
     if (req.method !== 'POST') return json(env, { error: 'method' }, 405);
