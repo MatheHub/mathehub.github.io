@@ -19,7 +19,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
@@ -27,9 +27,13 @@ jobs:
           ruby-version: '3.3'
       - name: Leggi i siti dei corsi
         run: ruby indexer/index.rb
+      - name: Strumento per leggere i PDF
+        run: sudo apt-get install -y -qq poppler-utils > /dev/null
+      - name: Testo dei PDF per la ricerca
+        run: ruby indexer/textindex.rb
       - name: Salva se è cambiato qualcosa
         run: |
-          git add data/courses
+          git add data/courses data/text
           if git diff --cached --quiet; then
             echo "Nessuna novità."
             exit 0
