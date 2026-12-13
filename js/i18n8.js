@@ -126,3 +126,37 @@ Object.assign(window.HUB.STRINGS.en, {
 Object.assign(window.HUB.STRINGS.it, { 'mv.oldLogin': 'Account creato prima del 13 dicembre 2026? Accedi da qui' });
 Object.assign(window.HUB.STRINGS.de, { 'mv.oldLogin': 'Konto vor dem 13. Dezember 2026 erstellt? Hier anmelden' });
 Object.assign(window.HUB.STRINGS.en, { 'mv.oldLogin': 'Account created before 13 December 2026? Sign in here' });
+
+/* Bonus FS27 (dal VVZ) */
+Object.assign(window.HUB.STRINGS.it, {
+  'bn.ana4': 'In ogni serie c\'è un esercizio bonus: in base a quanti ne risolvi correttamente ottieni fino a +0.125 per semestre, che con Analysis III fanno fino a +0.25 sul voto finale. Il valore di ogni esercizio è stimato come in Analysis III: controllalo sul sito del corso.',
+  'bn.topo': 'Brevi quiz durante circa un\'Übungsstunde su due: contano i 5 migliori, per un bonus fino a +0.25 sul voto finale.',
+  'bn.num2': 'Mid-term ed end-term durante il semestre (60 punti ciascuno, facoltativi, senza ripetizione): con almeno 80 punti in tutto +0.25, altrimenti nulla. Inserisci i punti nei due «quiz».',
+  'bn.msnl': 'Fino a +0.25 consegnando alcune soluzioni dei compiti; i dettagli saranno annunciati nel corso.',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'bn.ana4': 'In jeder Serie gibt es eine Bonusaufgabe: Je nach Anzahl richtig gelöster Aufgaben gibt es bis zu +0.125 pro Semester, zusammen mit Analysis III bis zu +0.25 auf die Endnote. Der Wert pro Aufgabe ist wie in Analysis III geschätzt: Prüfe ihn auf der Kurswebseite.',
+  'bn.topo': 'Kurze Quiz in etwa jeder zweiten Übungsstunde: Die 5 besten zählen, für einen Bonus von bis zu +0.25 auf die Endnote.',
+  'bn.num2': 'Mid-term und End-term während des Semesters (je 60 Punkte, freiwillig, ohne Wiederholung): mit mindestens 80 Punkten insgesamt +0.25, sonst nichts. Trage die Punkte in die zwei «Quiz» ein.',
+  'bn.msnl': 'Bis zu +0.25 durch Abgabe einiger Hausaufgaben; Details werden im Kurs bekanntgegeben.',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'bn.ana4': 'Every problem set has a bonus exercise: depending on how many you solve correctly you get up to +0.125 per semester, together with Analysis III up to +0.25 on the final grade. The value per exercise is estimated as in Analysis III: check it on the course site.',
+  'bn.topo': 'Short quizzes in about every second exercise class: the best 5 count, for a bonus of up to +0.25 on the final grade.',
+  'bn.num2': 'Mid-term and end-term during the semester (60 points each, optional, no repetition): with at least 80 points in total +0.25, otherwise nothing. Enter the points in the two «quizzes».',
+  'bn.msnl': 'Up to +0.25 by handing in a few homework solutions; details will be announced in the course.',
+});
+
+/* Nuovo semestre */
+Object.assign(window.HUB.STRINGS.it, {
+  'ns.confirm': 'Iniziare il {term} (semestre {n})? I corsi di adesso spariscono dalla pagina Corsi, ma le loro pagine, serie e punti restano salvati. Conviene farlo dopo gli esami.',
+  'ns.banner': 'È arrivato il {term}. Quando hai finito gli esami, passa al nuovo semestre: ti propongo i corsi giusti con orari e siti nuovi.',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'ns.confirm': '{term} beginnen (Semester {n})? Die jetzigen Kurse verschwinden von der Kursseite, ihre Seiten, Serien und Punkte bleiben aber gespeichert. Am besten nach den Prüfungen.',
+  'ns.banner': 'Das {term} ist da. Wenn du mit den Prüfungen fertig bist, wechsle ins neue Semester: Ich schlage dir die richtigen Kurse mit neuen Zeiten und Webseiten vor.',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'ns.confirm': 'Start {term} (semester {n})? Your current courses leave the Courses page, but their pages, series and points stay saved. Best done after your exams.',
+  'ns.banner': '{term} has arrived. When you are done with your exams, move to the new semester: you get the right courses with new times and sites.',
+});

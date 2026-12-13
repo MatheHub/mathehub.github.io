@@ -14,7 +14,7 @@ MAX_PAGES = 600
 MAX_NEW = (ENV['TEXT_MAX_NEW'] || 400).to_i # PDF nuovi per giro, per restare nei tempi
 abort 'pdftotext non trovato (sudo apt-get install poppler-utils)' unless system('which pdftotext > /dev/null')
 
-catalog = Dir[File.join(ROOT, 'data/catalog/*.json')].max or abort 'nessun catalogo'
+catalog = catalog_file
 semkez = File.basename(catalog, '.json')
 only = ARGV
 fresh = 0

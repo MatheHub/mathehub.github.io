@@ -334,7 +334,7 @@ end
 # ---------- Tutti i corsi del catalogo del semestre ----------
 # Il catalogo più recente in data/catalog/ (creato da indexer/discover.rb) dice quali corsi
 # esistono e dove sono i loro siti. Per ognuno scrive data/courses/<semkez>/<numero>.json.
-CATALOG_FILE = Dir[File.join(ROOT, 'data', 'catalog', '*.json')].max or abort('Nessun catalogo: esegui prima indexer/discover.rb')
+CATALOG_FILE = catalog_file
 CATALOG = JSON.parse(File.read(CATALOG_FILE))
 SEMKEZ = CATALOG['semkez']
 OUTDIR = File.join(ROOT, 'data', 'courses', SEMKEZ)
@@ -348,11 +348,24 @@ changed = 0
 CATALOG['courses'].each do |c|
   next unless ONLY.empty? || ONLY.include?(c['number'])
   pages = c['pages'] || [c['site']].compact.reject { |u| u =~ /moodle|vvz\.ethz/ }
+  # Sito dell'anno prima: si prova quello del semestre giusto (Metaphor), altrimenti si aspetta che esca.
+  waiting = false
+  pages = pages.map do |u|
+    next u unless stale_url?(u, SEMKEZ, c['number'])
+    cur = "https://metaphor.ethz.ch/x/#{SEMKEZ.to_i}/#{SEMKEZ.end_with?('W') ? 'hs' : 'fs'}/#{c['number']}/"
+    if u =~ /metaphor\.ethz\.ch/
+      code, body = (http(cur) rescue [0, ''])
+      next cur if code == 200 && body.size > 2000
+    end
+    waiting = true
+    nil
+  end.compact
   file = File.join(OUTDIR, "#{c['number']}.json")
   prev = (JSON.parse(File.read(file)) rescue nil) || OLD[c['plan']] || {}
   cfg = c.merge('pages' => pages)
   r = index_course(c['number'], cfg, prev)
   r[:number] = c['number']
+  r[:waiting] = true if waiting && pages.empty?
   warn "#{c['number']} #{c['title'][0, 40]}: #{r[:files].size} file, #{r[:series].size} serie#{r[:ok] == false ? ' (ERRORE)' : ''}"
   next if !prev.empty? && strip.call(prev) == strip.call(r)
   File.write(file, JSON.pretty_generate(r) + "\n")

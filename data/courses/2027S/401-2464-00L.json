@@ -1,0 +1,31 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T18:13:40Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "You will find a bonus exercise in every Series (Analysis III) or Problem Set (Analysis IV). Based on the number of correctly solved bonus exercises, you can earn a grade bonus of up to 0.125 for each semester, which can add up to a bonus of 0.25 for your final grade."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "quiz",
+    "type": "unknown",
+    "cap": 0.125
+  },
+  "number": "401-2464-00L",
+  "waiting": true
+}

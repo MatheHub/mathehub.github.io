@@ -26,11 +26,11 @@ jobs:
         with:
           ruby-version: '3.3'
       - name: Leggi i siti dei corsi
-        run: ruby indexer/index.rb
+        run: for f in $(ls data/catalog/*.json | sort | tail -2); do SEMKEZ=$(basename $f .json) ruby indexer/index.rb; done
       - name: Strumento per leggere i PDF
         run: sudo apt-get install -y -qq poppler-utils > /dev/null
       - name: Testo dei PDF per la ricerca
-        run: ruby indexer/textindex.rb
+        run: for f in $(ls data/catalog/*.json | sort | tail -2); do SEMKEZ=$(basename $f .json) ruby indexer/textindex.rb; done
       - name: Salva se è cambiato qualcosa
         run: |
           git add data/courses data/text

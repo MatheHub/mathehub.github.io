@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "http://lec.inf.ethz.ch/DA"
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T18:13:40Z",
+  "groups": [
+
+  ],
+  "exam": {
+    "mode": "written 150 minutes",
+    "type": "session examination",
+    "extra": "Die Prüfung findet voraussichtlich in hybrider Form (auf Papier und am Computer) statt."
+  },
+  "bonusGuess": null,
+  "number": "252-0002-00L"
+}

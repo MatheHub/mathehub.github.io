@@ -1,0 +1,1862 @@
+{
+  "semkez": "2027S",
+  "generated": "2026-12-13T18:13:39Z",
+  "courses": [
+    {
+      "number": "227-0432-00L",
+      "vvzId": 207509,
+      "title": "Learning, Classification and Compression",
+      "ects": 4.0,
+      "lecturers": "E. Riegler",
+      "site": "https://www.mins.ee.ethz.ch/teaching/LCC/",
+      "schedule": [
+        [
+          "mon",
+          "10:15",
+          "12:00",
+          "ML F 38"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "251-0100-00L",
+      "vvzId": 208259,
+      "title": "Computer Science Colloquium",
+      "ects": 0.0,
+      "lecturers": "",
+      "site": null,
+      "titleDe": "Kolloquium für Informatik",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "no performance assessment",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "252-0002-00L",
+      "vvzId": 207934,
+      "title": "Data Structures and Algorithms",
+      "ects": 8.0,
+      "lecturers": "M. Fischer, F. Friedrich Wicker",
+      "site": "http://lec.inf.ethz.ch/DA",
+      "titleDe": "Datenstrukturen & Algorithmen",
+      "schedule": [
+        [
+          "mon",
+          "10:15",
+          "12:00",
+          "HG G 3"
+        ],
+        [
+          "fri",
+          "08:15",
+          "10:00",
+          "HG G 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 150 minutes",
+        "type": "session examination",
+        "extra": "Die Prüfung findet voraussichtlich in hybrider Form (auf Papier und am Computer) statt."
+      },
+      "plan": "dna"
+    },
+    {
+      "number": "252-0211-00L",
+      "vvzId": 207763,
+      "title": "Information Security",
+      "ects": 8.0,
+      "lecturers": "K. Paterson, F. Tramèr",
+      "site": "https://infsec.ethz.ch/education/ss2025/infsec.html",
+      "schedule": [
+        [
+          "thu",
+          "14:15",
+          "16:00",
+          "HG E 7"
+        ],
+        [
+          "fri",
+          "14:15",
+          "16:00",
+          "HG E 7"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "252-0220-00L",
+      "vvzId": 208537,
+      "title": "Introduction to Machine Learning",
+      "ects": 8.0,
+      "lecturers": "A. Krause, C. Mendler-Dünner",
+      "site": "https://las.inf.ethz.ch/teaching/introml-s26",
+      "schedule": [
+        [
+          "tue",
+          "14:15",
+          "16:00",
+          "ETA F 5"
+        ],
+        [
+          "wed",
+          "14:15",
+          "16:00",
+          "ETA F 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "100% of the final grade is determined by the session examination. As a compulsory continuous performance assessment task, the project component of the course must be passed on it's own to take the exam. The practical projects are an integral part (60 hours of work, 2 credits) of the course. The project component is assessed on a pass/fail basis. Participation is mandatory. Failing the project results in a failing grade for the overall examination of Introduction to Machine Learning (252-0220-00L). Students who do not pass the project component are required to de-register from the exam and will otherwise be treated as a no show. Due to the number of registered students, the exam may be paper-based and will most likely take place on a Saturday."
+      },
+      "plan": null
+    },
+    {
+      "number": "252-0408-00L",
+      "vvzId": 208666,
+      "title": "Cryptographic Protocols",
+      "ects": 6.0,
+      "lecturers": "M. Hirt",
+      "site": "https://cp.inf.ethz.ch",
+      "schedule": [
+        [
+          "thu",
+          "10:15",
+          "12:00",
+          "HG D 1.1"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": "Mandatory quiz (pass/fail), tentatively scheduled for May 13 2027."
+      },
+      "plan": "crypto"
+    },
+    {
+      "number": "263-4203-00L",
+      "vvzId": 208395,
+      "title": "Geometry: Combinatorics and Algorithms",
+      "ects": 2.0,
+      "lecturers": "B. Gärtner, M. Hoffmann",
+      "site": "https://www.ti.inf.ethz.ch/ew/courses/GeoSem26/",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "263-4510-00L",
+      "vvzId": 209655,
+      "title": "Introduction to Topological Data Analysis",
+      "ects": 8.0,
+      "lecturers": "P. Schnider",
+      "site": "https://ti.inf.ethz.ch/ew/courses/TDA26/index.html",
+      "schedule": [
+        [
+          "tue",
+          "13:15",
+          "14:00",
+          "ML H 44"
+        ],
+        [
+          "fri",
+          "12:15",
+          "14:00",
+          "LFW C 5"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": "80% final oral exam: 30 minutes oral exam with 30 minutes preparation time (no material allowed) plus two graded homework (10% each). The two mandatory graded homework (compulsory continuous performance assessments) will be released throughout the semester, at specific dates that will be announced. Each graded homework will have a deadline two weeks after the release. The solutions must be typeset in LaTeX (or similar)."
+      },
+      "plan": null
+    },
+    {
+      "number": "263-4660-00L",
+      "vvzId": 208110,
+      "title": "Applied Cryptography",
+      "ects": 8.0,
+      "lecturers": "K. Paterson",
+      "site": "https://appliedcrypto.ethz.ch/education/current-courses/ss-2026.html",
+      "schedule": [
+        [
+          "mon",
+          "15:15",
+          "16:00",
+          "CAB G 61"
+        ],
+        [
+          "tue",
+          "16:15",
+          "18:00",
+          "CAB G 11"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "end-of-semester examination",
+        "extra": "- possible maximum of 0.25 bonus for 2 short exercise interviews - 30% mid-term exam (bonus, only if it improves the grade), - 70% final exam (at the end of the semester)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-1032-00L",
+      "vvzId": 207871,
+      "title": "Basic Structures",
+      "ects": 5.0,
+      "lecturers": "F. Ziltener",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-1032-00L",
+      "titleDe": "Grundstrukturen",
+      "schedule": [
+        [
+          "tue",
+          "14:15",
+          "16:00",
+          "HG G 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "gs"
+    },
+    {
+      "number": "401-1152-02L",
+      "vvzId": 209086,
+      "title": "Linear Algebra II",
+      "ects": 7.0,
+      "lecturers": "L. Halbeisen",
+      "site": "https://metaphor.ethz.ch/x/2025/hs/401-1151-00L/",
+      "titleDe": "Lineare Algebra II",
+      "schedule": [
+        [
+          "mon",
+          "08:15",
+          "10:00",
+          "ETA F 5"
+        ],
+        [
+          "wed",
+          "08:15",
+          "10:00",
+          "HG F 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 210 minutes",
+        "type": "session examination",
+        "extra": "Die während der beiden Semester angebotenen Lernelemente messen die aktive Teilnahme am Übungsbetrieb, was in mehreren Teilschritten mit bis zu 0.25 Notenpunkten benotet wird. Dieser Bonus von 0 bis 0.25 wird ungerundet zu der ungerundeten Note aus der Prüfung addiert; das Resultat wird zur Endnote gerundet. Im Prüfungsfach Lineare Algebra I und II wird die Mitarbeit wie folgt bewertet: Sie können im Laufe der beiden Semester Bonuspunkte sammeln. Bis zu 4 Bonuspunkte aus der Präsentation und dem vorxn-system aus dem ersten Semester; bis zu 5 Bonuspunkte aus den Quizfragen im ersten Semester; bis zu 5 Bonuspunkte aus der Präsentation und dem vorxn-system aus dem zweiten Semester; und bis zu 5 Bonuspunkte aus den Quizfragen im zweiten Semester. Nennen Sie die Summe dieser Punkte P. Die maximale Bonusnote von 0,25 wird vergeben, wenn P >= 16 ist. Die Bonusnote ist definiert durch min(0,25, P/16*0,25) und wird ohne Rundung zur ungerundeten Note der Abschlussprüfung addiert."
+      },
+      "oldSite": true,
+      "plan": "la2"
+    },
+    {
+      "number": "401-1262-07L",
+      "vvzId": 208861,
+      "title": "Analysis II: Several Variables",
+      "ects": 10.0,
+      "lecturers": "M. Einsiedler",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-1262-07L",
+      "titleDe": "Analysis II: mehrere Variablen",
+      "schedule": [
+        [
+          "wed",
+          "10:15",
+          "12:00",
+          "HG F 5"
+        ],
+        [
+          "thu",
+          "16:15",
+          "18:00",
+          "ETA F 5"
+        ],
+        [
+          "fri",
+          "10:15",
+          "12:00",
+          "HG F 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 150 minutes and 180 minutes",
+        "type": "session examination",
+        "extra": "Die Lernelemente (BYOD) der beiden Semesterkurse gelten auch für den Jahreskurs."
+      },
+      "oldSite": true,
+      "plan": "ana2"
+    },
+    {
+      "number": "401-2000-00L",
+      "vvzId": 209034,
+      "title": "Scientific Works in Mathematics",
+      "ects": 0.0,
+      "lecturers": "D. Possama&iuml;",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-2000-01L",
+      "vvzId": 208207,
+      "title": "Lunch Sessions - Thesis Basics for Mathematics Students",
+      "ects": 0.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "no performance assessment",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-2004-00L",
+      "vvzId": 208117,
+      "title": "Algebra II",
+      "ects": 6.0,
+      "lecturers": "S. Zerbes",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-2004-00L",
+      "schedule": [
+        [
+          "tue",
+          "09:15",
+          "10:00",
+          "HG G 5"
+        ],
+        [
+          "wed",
+          "14:15",
+          "16:00",
+          "HG F 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "alg2"
+    },
+    {
+      "number": "401-2334-00L",
+      "vvzId": 208405,
+      "title": "Mathematical Methods of Physics II",
+      "ects": 6.0,
+      "lecturers": "T. H. Willwacher",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-2334-00L/index.htm",
+      "titleDe": "Mathematische Methoden der Physik II",
+      "schedule": [
+        [
+          "tue",
+          "10:15",
+          "11:00",
+          "HG G 5"
+        ],
+        [
+          "thu",
+          "10:15",
+          "12:00",
+          "HG G 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "mmp2"
+    },
+    {
+      "number": "401-2374-24L",
+      "vvzId": 209234,
+      "title": "Dynamical Systems and Ergodic Theory",
+      "ects": 5.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "The exam is only offered in the examination session summer 2025 immediately following the course."
+      },
+      "plan": "dset"
+    },
+    {
+      "number": "401-2464-00L",
+      "vvzId": 208281,
+      "title": "Analysis IV (Fourier Theory and Hilbert Spaces)",
+      "ects": 6.0,
+      "lecturers": "F. Da Lio",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-2464-00L",
+      "schedule": [
+        [
+          "thu",
+          "13:15",
+          "14:00",
+          "HG E 1.2"
+        ],
+        [
+          "fri",
+          "10:15",
+          "12:00",
+          "HG G 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "You will find a bonus exercise in every Series (Analysis III) or Problem Set (Analysis IV). Based on the number of correctly solved bonus exercises, you can earn a grade bonus of up to 0.125 for each semester, which can add up to a bonus of 0.25 for your final grade."
+      },
+      "oldSite": true,
+      "plan": "ana4"
+    },
+    {
+      "number": "401-2534-00L",
+      "vvzId": 209597,
+      "title": "Geometry",
+      "ects": 6.0,
+      "lecturers": "C. Urech",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-2534-00L",
+      "titleDe": "Geometrie",
+      "schedule": [
+        [
+          "tue",
+          "11:15",
+          "12:00",
+          "HG D 3.2"
+        ],
+        [
+          "thu",
+          "08:15",
+          "10:00",
+          "HG G 5"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "geo"
+    },
+    {
+      "number": "401-2554-00L",
+      "vvzId": 207775,
+      "title": "Topology",
+      "ects": 7.0,
+      "lecturers": "A. Steiger",
+      "site": null,
+      "titleDe": "Topologie",
+      "schedule": [
+        [
+          "mon",
+          "13:15",
+          "14:00",
+          "HG F 3"
+        ],
+        [
+          "fri",
+          "08:15",
+          "10:00",
+          "HG G 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "Es werden Lernelemente in der Form von kurzen Quizzen während der Übungssessionen (in ca. jeder zweiten Übungssession) angeboten. Mit diesen können Sie sich einen Bonus von maximal 0.25 Notenpunkten zur Endnote erarbeiten. Für die Berechnung des Bonus zählen die 5 am besten absolvierten Quizze."
+      },
+      "plan": "topo"
+    },
+    {
+      "number": "401-2604-00L",
+      "vvzId": 207886,
+      "title": "Probability and Statistics",
+      "ects": 8.0,
+      "lecturers": "J. Ziegel",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-2604-00L",
+      "titleDe": "Wahrscheinlichkeit und Statistik",
+      "schedule": [
+        [
+          "mon",
+          "08:15",
+          "10:00",
+          "HG G 5"
+        ],
+        [
+          "thu",
+          "14:15",
+          "16:00",
+          "HG G 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "ws"
+    },
+    {
+      "number": "401-2654-00L",
+      "vvzId": 207821,
+      "title": "Numerical Analysis II",
+      "ects": 6.0,
+      "lecturers": "H. Ammari",
+      "site": "https://people.math.ethz.ch/~grsam/SS26/NAII/index.html",
+      "schedule": [
+        [
+          "mon",
+          "14:15",
+          "17:00",
+          "HG G 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "A mid-term (60 points) and an end-term exam (60 points) will be held during the teaching period on dates specified in the beginning of the semester. Both non-mandatory exams are without aids and test only standard knowledge and routine skills. Neither for the mid-term nor for the end-term exam will a repetition be offered. These two exams will be considered as learning tasks. The points gained in the mid-term (say x points) and end-term (say y points) exams give a bonus of 0.25 if x+y≥80 and 0 otherwise. The session exam comprises theoretical problems (to be solved on paper) as well as implementation problems (Python, to be executed on a computer that is provided by ETH)."
+      },
+      "plan": "num2"
+    },
+    {
+      "number": "401-2684-00L",
+      "vvzId": 207454,
+      "title": "Mathematics of Signals, Networks, and Learning",
+      "ects": 6.0,
+      "lecturers": "A. Sousa Bandeira",
+      "site": null,
+      "schedule": [
+        [
+          "fri",
+          "13:15",
+          "16:00",
+          "HG D 3.2"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "A bonus of up to 0.25 grade points can be achieved by the submission of a small number of homework solutions (more details to be announced in the course). (This is non-mandatory, and the maximum grade of 6 in the course unit can still be achieved by simply taking the final examination.)"
+      },
+      "plan": "msnl"
+    },
+    {
+      "number": "401-3000-76L",
+      "vvzId": 212379,
+      "title": "Illustrating Mathematics with a View toward Outreach",
+      "ects": 4.0,
+      "lecturers": "M. Akka Ginosar",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3002-12L",
+      "vvzId": 208353,
+      "title": "Algebraic Topology II",
+      "ects": 7.0,
+      "lecturers": "S. Seyfaddini",
+      "site": null,
+      "schedule": [
+        [
+          "mon",
+          "08:15",
+          "10:00",
+          "HG D 7.2"
+        ],
+        [
+          "wed",
+          "08:15",
+          "10:00",
+          "HG D 7.2"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "moodle": null,
+      "plan": "at2"
+    },
+    {
+      "number": "401-3005-00L",
+      "vvzId": 210059,
+      "title": "Mathematical Writing",
+      "ects": 4.0,
+      "lecturers": "C. Geldhauser",
+      "site": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/",
+      "schedule": [
+        [
+          "fri",
+          "12:15",
+          "14:00",
+          "HG D 1.1"
+        ]
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "mwrit"
+    },
+    {
+      "number": "401-3030-19L",
+      "vvzId": 211098,
+      "title": "The Axiom of Choice",
+      "ects": 4.0,
+      "lecturers": "L. Halbeisen",
+      "site": null,
+      "titleDe": "Das Auswahlaxiom",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3040-27L",
+      "vvzId": 211919,
+      "title": "Topics in Random Discrete Structures",
+      "ects": 4.0,
+      "lecturers": "R. M. Steiner",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3052-05L",
+      "vvzId": 207860,
+      "title": "Introduction to Graph Theory",
+      "ects": 5.0,
+      "lecturers": "B. Sudakov",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "The exams for the two course units 401-3052-10L (core course 4V+1U) and 401-3052-05L (elective course 2V+0.5U) take place simultaneously (3 hours)."
+      },
+      "plan": "igt"
+    },
+    {
+      "number": "401-3052-10L",
+      "vvzId": 207617,
+      "title": "Graph Theory",
+      "ects": 9.0,
+      "lecturers": "B. Sudakov",
+      "site": null,
+      "schedule": [
+        [
+          "wed",
+          "10:15",
+          "12:00",
+          "HG E 5"
+        ],
+        [
+          "thu",
+          "10:15",
+          "12:00",
+          "HG F 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "The exams for the two course units 401-3052-10L (core course 4V+1U) and 401-3052-05L (elective course 2V+0.5U) take place simultaneously (3 hours)."
+      },
+      "plan": "gt"
+    },
+    {
+      "number": "401-3056-00L",
+      "vvzId": 209066,
+      "title": "Finite Geometries I",
+      "ects": 4.0,
+      "lecturers": "N. Hungerbühler",
+      "site": "https://polybox.ethz.ch/index.php/s/IU311NAchcDM8GE",
+      "titleDe": "Endliche Geometrien I",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3058-00L",
+      "vvzId": 207883,
+      "title": "Combinatorics I",
+      "ects": 4.0,
+      "lecturers": "N. Hungerbühler",
+      "site": "https://polybox.ethz.ch/index.php/s/iKe2kXckHy8C5Es",
+      "titleDe": "Kombinatorik I",
+      "schedule": [
+        [
+          "wed",
+          "18:15",
+          "20:00",
+          "HG D 3.2"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": "komb1"
+    },
+    {
+      "number": "401-3090-25L",
+      "vvzId": 207440,
+      "title": "Mathematical Optimization Lab",
+      "ects": 5.0,
+      "lecturers": "G. Anegg, L. Puhlmann",
+      "site": null,
+      "schedule": [
+        [
+          "wed",
+          "14:15",
+          "17:00",
+          "HG G 1"
+        ]
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3110-27L",
+      "vvzId": 212020,
+      "title": "Historical Perspectives on Number Theory and Algebra",
+      "ects": 4.0,
+      "lecturers": "E. Kowalski",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3112-23L",
+      "vvzId": 207876,
+      "title": "Number Theory II: Introduction to Modular Forms",
+      "ects": 7.0,
+      "lecturers": "Ö. Imamoglu",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-3112-23L",
+      "schedule": [
+        [
+          "tue",
+          "10:15",
+          "12:00",
+          "HG D 7.2"
+        ],
+        [
+          "fri",
+          "10:15",
+          "12:00",
+          "HG E 1.1"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": "The exam is offered only in the two examination sessions just after the course."
+      },
+      "oldSite": true,
+      "plan": null
+    },
+    {
+      "number": "401-3113-73L",
+      "vvzId": 211118,
+      "title": "Additive Combinatorics and Applications",
+      "ects": 7.0,
+      "lecturers": "E. Kowalski",
+      "site": "https://metaphor.ethz.ch/x/2023/hs/401-3113-73L",
+      "schedule": [
+        [
+          "wed",
+          "14:15",
+          "16:00",
+          "HG E 5"
+        ],
+        [
+          "thu",
+          "16:15",
+          "18:00",
+          "HG F 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "Only offered in the two examination sessions just after the course (Winter 2024 and Summer 2024)."
+      },
+      "oldSite": true,
+      "plan": "addcomb"
+    },
+    {
+      "number": "401-3130-27L",
+      "vvzId": 212458,
+      "title": "The Serre-Problem on Projective Modules",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3146-12L",
+      "vvzId": 209209,
+      "title": "Algebraic Geometry",
+      "ects": 9.0,
+      "lecturers": "R. Pandharipande",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-3146-12L/",
+      "schedule": [
+        [
+          "mon",
+          "14:15",
+          "16:00",
+          "HG G 5"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": "The exam is offered only in the two examination sessions just after the course."
+      },
+      "oldSite": true,
+      "plan": "alggeo"
+    },
+    {
+      "number": "401-3200-27L",
+      "vvzId": 212081,
+      "title": "Reflection Groups and Related Topics",
+      "ects": 4.0,
+      "lecturers": "R. Suter",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3352-09L",
+      "vvzId": 208093,
+      "title": "An Introduction to Partial Differential Equations",
+      "ects": 6.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+        [
+          "wed",
+          "10:15",
+          "12:00",
+          "ML F 38"
+        ],
+        [
+          "thu",
+          "10:15",
+          "11:00",
+          "ML F 34"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": "Students who have got a definitive result for 401-3352-09S An Introduction to Partial Differential Equations (FS 2024) cannot register for the exam."
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3374-23L",
+      "vvzId": 209586,
+      "title": "Dynamical Systems and Ergodic Theory (University of Zurich)",
+      "ects": 9.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Registration modalities, date and venue of this performance assessment are specified solely by the UZH."
+      },
+      "plan": "dset"
+    },
+    {
+      "number": "401-3400-01L",
+      "vvzId": 209741,
+      "title": "Semester Paper",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "titleDe": "Semesterarbeit",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": "sempaper"
+    },
+    {
+      "number": "401-3462-00L",
+      "vvzId": 208879,
+      "title": "Functional Analysis II",
+      "ects": 9.0,
+      "lecturers": "T. Rivière",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-3462-00L",
+      "schedule": [
+        [
+          "mon",
+          "10:15",
+          "12:00",
+          "HG G 5"
+        ],
+        [
+          "thu",
+          "14:15",
+          "16:00",
+          "HG E 5"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "fa2"
+    },
+    {
+      "number": "401-3502-22L",
+      "vvzId": 207625,
+      "title": "Reading Course",
+      "ects": 2.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Es wird eine Prüfung stattfinden (üblicher Prüfungsmodus: mündlich 20 Minuten; erkundigen Sie sich beim Examinator/bei der Examinatorin über die Details!) / There will be an examination (usual mode of examination: oral 20 minutes; ask the examiner for details!)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3503-22L",
+      "vvzId": 209403,
+      "title": "Reading Course",
+      "ects": 3.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Es wird eine Prüfung stattfinden (üblicher Prüfungsmodus: mündlich 20 Minuten; erkundigen Sie sich beim Examinator/bei der Examinatorin über die Details!) / There will be an examination (usual mode of examination: oral 20 minutes; ask the examiner for details!)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3504-02L",
+      "vvzId": 209538,
+      "title": "Reading Course (No. 2)",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Es wird eine Prüfung stattfinden (üblicher Prüfungsmodus: mündlich 20 Minuten; erkundigen Sie sich beim Examinator/bei der Examinatorin über die Details!) / There will be an examination (usual mode of examination: oral 20 minutes; ask the examiner for details!)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3504-03L",
+      "vvzId": 209643,
+      "title": "Reading Course (No. 3)",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Es wird eine Prüfung stattfinden (üblicher Prüfungsmodus: mündlich 20 Minuten; erkundigen Sie sich beim Examinator/bei der Examinatorin über die Details!) / There will be an examination (usual mode of examination: oral 20 minutes; ask the examiner for details!)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3504-22L",
+      "vvzId": 208995,
+      "title": "Reading Course",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Es wird eine Prüfung stattfinden (üblicher Prüfungsmodus: mündlich 20 Minuten; erkundigen Sie sich beim Examinator/bei der Examinatorin über die Details!) / There will be an examination (usual mode of examination: oral 20 minutes; ask the examiner for details!)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3530-27L",
+      "vvzId": 211460,
+      "title": "Sub-Riemannian Geometry",
+      "ects": 4.0,
+      "lecturers": "M. Di Marco",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3532-08L",
+      "vvzId": 208470,
+      "title": "Differential Geometry II",
+      "ects": 9.0,
+      "lecturers": "U. Lang",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-3532-08L",
+      "schedule": [
+        [
+          "tue",
+          "08:15",
+          "10:00",
+          "HG D 1.1"
+        ],
+        [
+          "thu",
+          "08:15",
+          "10:00",
+          "HG D 1.1"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "dg2"
+    },
+    {
+      "number": "401-3550-27L",
+      "vvzId": 212460,
+      "title": "Student Seminar on de Rham Cohomology",
+      "ects": 4.0,
+      "lecturers": "A. Cannas da Silva",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3600-24L",
+      "vvzId": 207601,
+      "title": "Student Seminar in Probability Theory",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3602-00L",
+      "vvzId": 209177,
+      "title": "Applied Stochastic Processes",
+      "ects": 7.0,
+      "lecturers": "V. Tassion",
+      "site": "https://metaphor.ethz.ch/x/2025/fs/401-3602-00L/",
+      "schedule": [
+        [
+          "tue",
+          "10:15",
+          "13:00",
+          "ML H 44"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": "The exam is only offered in the Summer 2027 and Summer 2028 examination sessions, but not in the Winter 2028 examination session. Candidates for the Summer 2028 examination session may have to register the exam directly at the Examinations Office."
+      },
+      "oldSite": true,
+      "plan": "asp"
+    },
+    {
+      "number": "401-3620-24L",
+      "vvzId": 209220,
+      "title": "Student Seminar in Statistics: E-Values and Anytime-Valid Inference",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3620-27L",
+      "vvzId": 209195,
+      "title": "Student Seminar in Statistics: High-Dimensional Probability and Related Topics",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3627-00L",
+      "vvzId": 209812,
+      "title": "High-Dimensional Statistics",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": "written 60 minutes",
+        "type": "session examination",
+        "extra": "The examination of this course is only offered in the two examination sessions directly following the course."
+      },
+      "plan": "hdstat"
+    },
+    {
+      "number": "401-3629-00L",
+      "vvzId": 208241,
+      "title": "Quantitative Risk Management",
+      "ects": 4.0,
+      "lecturers": "P. Cheridito",
+      "site": "https://people.math.ethz.ch/~patrickc/qrm/",
+      "schedule": [
+        [
+          "thu",
+          "10:15",
+          "13:00",
+          "ML H 44"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": "qrm"
+    },
+    {
+      "number": "401-3632-00L",
+      "vvzId": 208779,
+      "title": "Computational Statistics",
+      "ects": 8.0,
+      "lecturers": "J. B. H. Koh",
+      "site": null,
+      "schedule": [
+        [
+          "thu",
+          "14:15",
+          "16:00",
+          "HG F 1"
+        ],
+        [
+          "fri",
+          "09:15",
+          "10:00",
+          "HG F 1"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "This is a computer exam. Some of the questions require the use of the statistical programming language R."
+      },
+      "plan": "cstat"
+    },
+    {
+      "number": "401-3642-00L",
+      "vvzId": 208216,
+      "title": "Brownian Motion and Stochastic Calculus",
+      "ects": 9.0,
+      "lecturers": "J. Teichmann",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-3642-00L",
+      "schedule": [
+        [
+          "tue",
+          "08:15",
+          "10:00",
+          "HG E 3"
+        ],
+        [
+          "thu",
+          "08:15",
+          "10:00",
+          "HG E 3"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "bm"
+    },
+    {
+      "number": "401-3652-00L",
+      "vvzId": 209073,
+      "title": "Numerical Methods for Hyperbolic Partial Differential Equations (University of Zurich)",
+      "ects": 10.0,
+      "lecturers": "S. Mishra",
+      "site": "https://studentservices.uzh.ch/uzh/anonym/vvz/?sap-language=EN&sap-ui-language=EN#/details/2025/004/SM/50781414",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": "Registration modalities, date and venue of this performance assessment are specified solely by the UZH."
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3888-00L",
+      "vvzId": 208544,
+      "title": "Introduction to Mathematical Finance",
+      "ects": 9.0,
+      "lecturers": "B. Acciaio",
+      "site": "https://metaphor.ethz.ch/x/2026/fs/401-3888-00L/",
+      "schedule": [
+        [
+          "thu",
+          "12:15",
+          "14:00",
+          "HG E 1.1"
+        ],
+        [
+          "fri",
+          "08:15",
+          "10:00",
+          "ML E 12"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "oldSite": true,
+      "plan": "imf"
+    },
+    {
+      "number": "401-3900-16L",
+      "vvzId": 208171,
+      "title": "Advanced Topics in Discrete Optimization",
+      "ects": 4.0,
+      "lecturers": "J. Blauth, M. Nägele",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3902-21L",
+      "vvzId": 208122,
+      "title": "Network & Integer Optimization",
+      "ects": 5.0,
+      "lecturers": "R. Zenklusen",
+      "site": null,
+      "schedule": [
+        [
+          "mon",
+          "12:15",
+          "14:00",
+          "HG G 5"
+        ],
+        [
+          "thu",
+          "13:15",
+          "14:00",
+          "HG G 5"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": "nio"
+    },
+    {
+      "number": "401-3902-25L",
+      "vvzId": 209671,
+      "title": "Discrete Optimization",
+      "ects": 9.0,
+      "lecturers": "R. Weismantel",
+      "site": null,
+      "schedule": [
+        [
+          "wed",
+          "10:15",
+          "12:00",
+          "HG E 1.1"
+        ],
+        [
+          "thu",
+          "10:15",
+          "12:00",
+          "HG E 1.1"
+        ]
+      ],
+      "exam": {
+        "mode": "written 120 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": "dopt"
+    },
+    {
+      "number": "401-3904-22L",
+      "vvzId": 208935,
+      "title": "Convex Optimization",
+      "ects": 5.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+        [
+          "mon",
+          "14:15",
+          "16:00",
+          "HG E 1.1"
+        ],
+        [
+          "thu",
+          "16:15",
+          "17:00",
+          "ML H 41.1"
+        ],
+        [
+          "fri",
+          "12:15",
+          "13:00",
+          "ML F 38"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "end-of-semester examination",
+        "extra": null
+      },
+      "plan": "convex"
+    },
+    {
+      "number": "401-3917-00L",
+      "vvzId": 208618,
+      "title": "Stochastic Loss Reserving Methods",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+        [
+          "wed",
+          "16:15",
+          "18:00",
+          "LFV E 41"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": "Language of examination: English or German / Prüfungssprache: Deutsch oder Englisch"
+      },
+      "plan": "slrm"
+    },
+    {
+      "number": "401-3920-27L",
+      "vvzId": 212199,
+      "title": "Probability and Applications",
+      "ects": 4.0,
+      "lecturers": "M. Schweizer",
+      "site": "https://metaphor.ethz.ch/x/2027/fs/401-3920-27L/",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3923-00L",
+      "vvzId": 207488,
+      "title": "Selected Topics in Life Insurance Mathematics",
+      "ects": 4.0,
+      "lecturers": "M. Koller",
+      "site": null,
+      "schedule": [
+        [
+          "fri",
+          "16:15",
+          "18:00",
+          "HG E 21"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": "Language of examination: English or German / Prüfungssprache: Deutsch oder Englisch"
+      },
+      "plan": "stlim"
+    },
+    {
+      "number": "401-3928-00L",
+      "vvzId": 209599,
+      "title": "Reinsurance Analytics",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+        [
+          "wed",
+          "10:15",
+          "12:00",
+          "HG E 3"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": "Language of examination: English or German / Prüfungssprache: Deutsch oder Englisch"
+      },
+      "plan": "reins"
+    },
+    {
+      "number": "401-3934-00L",
+      "vvzId": 207418,
+      "title": "Data Science for Actuaries",
+      "ects": 6.0,
+      "lecturers": "M. V. Wüthrich",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": "oral 30 minutes",
+        "type": "session examination",
+        "extra": "only in person exams (i.e. no remote exams)"
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3940-26L",
+      "vvzId": 209762,
+      "title": "Student Seminar on Mathematics of Data Science: Randomized Linear Algebra",
+      "ects": 4.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3940-27L",
+      "vvzId": 212501,
+      "title": "Student Seminar on Mathematics of Data Science: Asymptotic Convex Geometry",
+      "ects": 4.0,
+      "lecturers": "A. Sousa Bandeira",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-3958-00L",
+      "vvzId": 209076,
+      "title": "Economic and Market-Consistent Actuarial Valuation",
+      "ects": 5.0,
+      "lecturers": "M. V. Wüthrich",
+      "site": "https://people.math.ethz.ch/~wmario/Lecture/EMCAV.zip",
+      "schedule": [
+        [
+          "mon",
+          "15:15",
+          "18:00",
+          "HG D 16.2"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 20 minutes",
+        "type": "session examination",
+        "extra": "only in person exams (i.e. no remote exams)"
+      },
+      "plan": "emcav"
+    },
+    {
+      "number": "401-3990-10L",
+      "vvzId": 208252,
+      "title": "Bachelor's Thesis",
+      "ects": 8.0,
+      "lecturers": "",
+      "site": null,
+      "titleDe": "Bachelor-Arbeit",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "graded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-4490-27L",
+      "vvzId": 212258,
+      "title": "Varifolds and Allard Regularity Theory",
+      "ects": 4.0,
+      "lecturers": "J. Serra",
+      "site": null,
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "ungraded semester performance",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-5000-00L",
+      "vvzId": 208256,
+      "title": "Zurich Colloquium in Mathematics",
+      "ects": 0.0,
+      "lecturers": "",
+      "site": "https://math.ethz.ch/news-and-events/events/research-seminars/zurich-colloquium-in-mathematics.html",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "no performance assessment",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "401-5990-00L",
+      "vvzId": 208830,
+      "title": "Zurich Graduate Colloquium",
+      "ects": 0.0,
+      "lecturers": "",
+      "site": "https://www.math.uzh.ch/fs26/mat075",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "no performance assessment",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "402-0101-00L",
+      "vvzId": 207978,
+      "title": "The Zurich Physics Colloquium",
+      "ects": 0.0,
+      "lecturers": "",
+      "site": "http://www.colloquium.phys.ethz.ch/",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "no performance assessment",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "402-0204-00L",
+      "vvzId": 208060,
+      "title": "Electrodynamics",
+      "ects": 7.0,
+      "lecturers": "R. Renner",
+      "site": null,
+      "titleDe": "Elektrodynamik",
+      "schedule": [
+        [
+          "wed",
+          "09:45",
+          "11:30",
+          "HPH G 3"
+        ],
+        [
+          "fri",
+          "09:45",
+          "11:30",
+          "HPV G 4"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "Die Prüfung wird sowohl auf deutsch als auch auf englisch angeboten werden."
+      },
+      "plan": null
+    },
+    {
+      "number": "402-0206-00L",
+      "vvzId": 207504,
+      "title": "Quantum Mechanics II",
+      "ects": 8.0,
+      "lecturers": "",
+      "site": null,
+      "schedule": [
+        [
+          "tue",
+          "10:45",
+          "11:30",
+          "HPH G 3"
+        ],
+        [
+          "thu",
+          "09:45",
+          "11:30",
+          "HPH G 2"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "402-0800-00L",
+      "vvzId": 208743,
+      "title": "The Zurich Theoretical Physics Colloquium",
+      "ects": 0.0,
+      "lecturers": "J. Renes",
+      "site": "http://www.theorycolloquium.phys.ethz.ch/",
+      "schedule": [
+
+      ],
+      "exam": {
+        "mode": null,
+        "type": "no performance assessment",
+        "extra": null
+      },
+      "plan": null
+    },
+    {
+      "number": "402-0822-13L",
+      "vvzId": 211078,
+      "title": "Introduction to Integrability",
+      "ects": 6.0,
+      "lecturers": "N. Beisert",
+      "site": null,
+      "schedule": [
+        [
+          "tue",
+          "09:45",
+          "11:30",
+          "HIT J 52"
+        ]
+      ],
+      "exam": {
+        "mode": "oral 25 minutes",
+        "type": "session examination",
+        "extra": "Dauer mündliche Prüfung: 20 Minuten (5 Minuten Pause zwischen Prüfungen)"
+      },
+      "plan": null
+    },
+    {
+      "number": "402-1782-00L",
+      "vvzId": 208663,
+      "title": "Physics II",
+      "ects": 7.0,
+      "lecturers": "K. Ensslin",
+      "site": null,
+      "titleDe": "Physik II",
+      "schedule": [
+        [
+          "tue",
+          "08:45",
+          "10:30",
+          "HPH G 1"
+        ],
+        [
+          "thu",
+          "09:45",
+          "11:30",
+          "HPH G 1"
+        ]
+      ],
+      "exam": {
+        "mode": "written 180 minutes",
+        "type": "session examination",
+        "extra": "Durch Bearbeitung der Übungsserien kann ein Bonus von maximal 0.25 Notenpunkten erarbeitet werden. Pro Übungsaufgabe ist 1 Punkt möglich. Die im Semester erreichten Punkte werden in einen Notenbonus von 0 bis 0.25 umgerechnet und anschliessend ungerundet zu der ungerundeten Note aus der Prüfung addiert. Der erreichte Notenbonus verfällt, sobald die Vorlesung neu gelesen wird."
+      },
+      "plan": "phys2"
+    }
+  ]
+}

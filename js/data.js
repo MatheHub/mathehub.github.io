@@ -189,6 +189,7 @@ HUB.ADMIN = [
            threshold → con almeno `need` punti: +value
            prop      → +value con `need` punti, in proporzione se sono meno
            percent   → serve il pct% dei punti (ammissione, nessun bonus sul voto se value è vuoto)
+   best:   se c'è, contano solo i `best` risultati migliori (es. i 5 quiz migliori)
            unknown   → regola non pubblica
    quiz:   numero di quiz da creare e punti per quiz; seriesMax: punti massimi per serie. */
 HUB.BONUS = {
@@ -198,6 +199,13 @@ HUB.BONUS = {
     alg1: { source: 'quiz', type: 'prop', need: 10, value: 0.25, quiz: 13, quizMax: 1, note: 'bn.alg1' },
     theoinf: { source: 'both', type: 'percent', pct: 50, note: 'bn.theoinf' },
     num1: { source: 'series', type: 'unknown', cap: 0.25, note: 'bn.num1' },
+  },
+  // FS27, dal VVZ (13.12.2026): da ricontrollare sui siti dei corsi quando escono a febbraio.
+  '2027S': {
+    ana4: { source: 'quiz', type: 'linear', rate: 0.0125, cap: 0.125, quiz: 13, quizMax: 1, note: 'bn.ana4' },
+    topo: { source: 'quiz', type: 'prop', need: 5, value: 0.25, best: 5, quiz: 7, quizMax: 1, note: 'bn.topo' },
+    num2: { source: 'quiz', type: 'threshold', need: 80, value: 0.25, quiz: 2, quizMax: 60, note: 'bn.num2' },
+    msnl: { source: 'series', type: 'unknown', cap: 0.25, note: 'bn.msnl' },
   },
 };
 

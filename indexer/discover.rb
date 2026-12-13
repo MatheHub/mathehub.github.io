@@ -109,6 +109,13 @@ end
 end
 
 overrides = (JSON.parse(File.read(File.join(ROOT, 'data', 'overrides.json'))) rescue {})
+# Id Moodle più alto del semestre precedente (catalogo e dati dei corsi): i corsi nuovi hanno id più alti.
+PREV_MOODLE = begin
+  prev = Dir[File.join(ROOT, 'data', 'catalog', '*.json')].map { |f| File.basename(f, '.json') }.select { |k| k < SEMKEZ }.max
+  ids = prev ? (Dir[File.join(ROOT, 'data', 'courses', prev, '*.json')] + [File.join(ROOT, 'data', 'catalog', "#{prev}.json")])
+    .flat_map { |f| File.read(f).scan(%r{moodle-app\d*\.let\.ethz\.ch/course/view\.php\?id=(\d+)}).flatten.map(&:to_i) } : []
+  ids.max || 0
+end
 courses.each_value.with_index do |c, i|
   warn "  [#{i + 1}/#{courses.size}] #{c[:number]} #{c[:title]}"
   begin
@@ -132,6 +139,12 @@ courses.each_value.with_index do |c, i|
     end
   end
   c[:moodle] = c[:site] if c[:site].to_s =~ /moodle/
+  # Un corso Moodle più vecchio di tutti quelli del semestre prima è di un anno fa: meglio lasciarlo trovare all'app.
+  if (mid = c[:moodle].to_s[/[?&]id=(\d+)/, 1]) && mid.to_i < PREV_MOODLE
+    warn "    Moodle dell'anno prima (id #{mid}): tolto"
+    c[:moodle] = nil
+    c[:site] = nil if c[:site].to_s =~ /moodle/
+  end
   ov = overrides[c[:number]] || {}
   c.merge!(ov.transform_keys(&:to_sym))
   v = variants(c[:title]) | variants(c[:titleDe])

@@ -41,3 +41,24 @@ def polybox_dav(url)
   path = [q['path'].to_s, q['files']].join('/').squeeze('/').sub(%r{\A/}, '')
   ["https://polybox.ethz.ch/public.php/webdav/#{path.split('/').map { |p| URI.encode_www_form_component(p).gsub('+', '%20') }.join('/')}", [tok, '']]
 end
+
+# Semestre (semkez, es. 2027S) di cui si sta leggendo: SEMKEZ=2027S nell'ambiente, altrimenti il catalogo più recente.
+def catalog_file
+  f = ENV['SEMKEZ'] ? File.join(ROOT, 'data', 'catalog', "#{ENV['SEMKEZ']}.json") : Dir[File.join(ROOT, 'data', 'catalog', '*.json')].max
+  abort("Nessun catalogo #{ENV['SEMKEZ']}: esegui prima indexer/discover.rb") unless f && File.exist?(f)
+  f
+end
+
+# Il VVZ di un semestre nuovo spesso linka ancora il sito dell'anno prima (es. .../x/2026/fs/..., .../SS26/..., introml-s26).
+# Vero se nell'indirizzo c'è un anno precedente a quello del semestre (il numero del corso non conta).
+def stale_url?(url, semkez, number = nil)
+  return false unless url
+  y = semkez.to_i
+  path = url.sub(%r{\Ahttps?://}, '')
+  path = path.gsub(number, '') if number
+  path = path.gsub(number.sub(/L\z/, ''), '') if number
+  years = path.scan(/(?<!\d)(20\d\d)(?!\d)/).flatten.map(&:to_i)
+  years += path.scan(/(?:^|[^a-z0-9])(?:ss|fs|hs|ws|s|f|h)[-_]?(\d\d)(?![0-9])/i).flatten.map { |x| 2000 + x.to_i }
+  years += path.scan(/[a-z](2\d)(?=[\/_.\-]|\z)/i).flatten.map { |x| 2000 + x.to_i }
+  years.any? { |x| x < y }
+end

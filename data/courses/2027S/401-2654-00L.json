@@ -1,0 +1,32 @@
+{
+  "pages": [
+
+  ],
+  "files": [
+
+  ],
+  "series": [
+
+  ],
+  "bonusText": [
+
+  ],
+  "ok": true,
+  "checked": "2026-12-13T18:13:40Z",
+  "exam": {
+    "mode": "written 180 minutes",
+    "type": "session examination",
+    "extra": "A mid-term (60 points) and an end-term exam (60 points) will be held during the teaching period on dates specified in the beginning of the semester. Both non-mandatory exams are without aids and test only standard knowledge and routine skills. Neither for the mid-term nor for the end-term exam will a repetition be offered. These two exams will be considered as learning tasks. The points gained in the mid-term (say x points) and end-term (say y points) exams give a bonus of 0.25 if x+y≥80 and 0 otherwise. The session exam comprises theoretical problems (to be solved on paper) as well as implementation problems (Python, to be executed on a computer that is provided by ETH)."
+  },
+  "groups": [
+
+  ],
+  "bonusGuess": {
+    "source": "series",
+    "type": "threshold",
+    "need": 60,
+    "value": 0.25
+  },
+  "number": "401-2654-00L",
+  "waiting": true
+}

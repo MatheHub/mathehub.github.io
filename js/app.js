@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.4';
+  const VERSION = '0.9.5';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -44,7 +44,12 @@
   const isIPad = !isAndroid && (/iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
   const isIPhone = /iPhone|iPod/.test(ua);
   const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const term = () => H.currentTerm();
+  // Il semestre dei corsi che segui (S.term, es. 2026W): cambia solo con «Inizia un nuovo semestre»,
+  // così il materiale di HS resta durante la sessione d'esami anche se il calendario è già in FS.
+  const termOf = (sk) => ({ kind: /W$/.test(sk) ? 'HS' : 'FS', year: parseInt(sk, 10), semkez: sk });
+  const nextTerm = (sk) => (/W$/.test(sk) ? (parseInt(sk, 10) + 1) + 'S' : parseInt(sk, 10) + 'W');
+  if (!/^\d{4}[WS]$/.test(S.term || '')) S.term = H.currentTerm().semkez;
+  const term = () => termOf(S.term);
   const termLabel = () => { const x = term(); return t('term.' + x.kind, { y: x.year }); };
   migrate();
 
@@ -280,7 +285,8 @@
   const itemVal = (x) => (filled(x) ? num(x.got) : x.status === 'passed' ? (num(x.max) || 1) : 0);
   function bonusCalc(id) {
     const r = bonusRule(id), cu = custom(id);
-    const items = (r.source === 'quiz' ? [] : cu.series).concat(r.source === 'series' ? [] : cu.quiz.map((x) => Object.assign({ q: 1 }, x)));
+    let items = (r.source === 'quiz' ? [] : cu.series).concat(r.source === 'series' ? [] : cu.quiz.map((x) => Object.assign({ q: 1 }, x)));
+    if (num(r.best) > 0) items = items.filter((x) => filled(x) || x.status === 'passed' || x.status === 'failed').sort((a, b) => itemVal(b) - itemVal(a)).slice(0, num(r.best));
     const P = items.reduce((s, x) => s + itemVal(x), 0);
     const graded = items.filter((x) => filled(x) || x.status === 'passed' || x.status === 'failed');
     const M = graded.reduce((s, x) => s + (num(x.max) || (x.q ? 1 : 0)), 0);
@@ -1310,7 +1316,9 @@
     const next = deadlines({ holidays: false }).filter((x) => x.date - new Date() < 8 * 864e5).slice(0, 5);
     const banner = (!isStandalone() && !S.installDismissed && (isIPhone || isIPad || isAndroid)) ?
       `<div class="card banner"><span>📲 ${t('install.banner')}</span><a href="#/guide">${t('install.how')}</a><button class="x" data-action="dismiss-install" aria-label="close">×</button></div>` : '';
-    layout(t('courses.title'), `${movedCard()}${banner}
+    const cur = H.currentTerm(), nsCard = cur.semkez > S.term && S.onboarded ? `<section class="card moved"><p>${t('ns.banner', { term: t('term.' + cur.kind, { y: cur.year }) })}</p>
+      <button class="btn small" data-action="new-sem">${t('set.newSem')}</button></section>` : '';
+    layout(t('courses.title'), `${movedCard()}${nsCard}${banner}
       <div class="hello"><b class="cap">${new Date().toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="muted small">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</span></div>
       ${['sat', 'sun'].includes(dayKey) ? '' : `<section class="card"><h3>${t('courses.today')} · ${t('day.' + dayKey)}</h3>
         ${today.length ? today.map(slotRow).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
@@ -1839,7 +1847,12 @@
       case 'sip-add': { const d = formData('sipform'); if (!d.title.trim() || !num(d.ects)) return;
         S.sip.push({ id: uid(), title: d.title.trim(), ects: num(d.ects), planned: true, done: false }); save(); render(); break; }
       case 'sip-del': S.sip = S.sip.filter((c) => c.id !== id); save(); render(); break;
-      case 'new-sem': S.active = []; pick = null; save(); location.hash = '#/pick'; break;
+      case 'new-sem': {
+        const nt = nextTerm(S.term), wantEven = /S$/.test(nt);
+        const n = Math.min(6, S.semesterNo + ((S.semesterNo % 2 === 0) === wantEven ? 0 : 1));
+        if (!confirm(t('ns.confirm', { term: t('term.' + termOf(nt).kind, { y: termOf(nt).year }), n }))) return;
+        S.term = nt; S.semesterNo = n; S.active = []; pick = null; save(); location.hash = '#/pick'; loadIndex(); break;
+      }
       case 'export': exportBackup(); break;
       case 'reset': if (confirm(t('set.resetConfirm'))) { localStorage.removeItem(KEY); caches.delete(OCACHE); H.OFF = {}; localStorage.removeItem(OKEY); MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); S = defaults(); H.lang = S.lang; location.hash = '#/welcome/1'; render(); } break;
       case 'mfile': openMFile(el.dataset.m, +el.dataset.k); break;
