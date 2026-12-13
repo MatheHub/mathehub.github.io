@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.2';
+  const VERSION = '0.9.3';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1297,7 +1297,7 @@
     if (mv.acc && AC) li.push(`${t('mv.passkey')}<br><button class="btn small" data-action="acc-addkey">${t('mv.passkeyBtn')}</button>`);
     if (mv.moodle && !mOn()) li.push(`${t('mv.moodle')} <a href="#/settings#moodle">${t('mv.go')}</a>`);
     if (mv.push) li.push(`${t('mv.push')} <a href="#/settings#notif">${t('mv.go')}</a>`);
-    return `<section class="card moved"><h3>${t('mv.title')}</h3><p>${t('mv.intro')}</p>${li.length ? `<ol>${li.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}
+    return `<section class="card moved"><h3>${t('mv.title')}</h3><p>${t(li.length ? 'mv.intro' : 'mv.introDone')}</p>${li.length ? `<ol>${li.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''}
       <button class="btn small ghost" data-action="moved-ok">${t('mv.ok')}</button></section>`;
   }
   function viewCourses() {

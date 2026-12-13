@@ -106,16 +106,19 @@ Object.assign(window.HUB.STRINGS.en, {
 /* Trasloco su mathehub.github.io */
 Object.assign(window.HUB.STRINGS.it, {
   'mv.title': 'Benvenuto al nuovo indirizzo', 'mv.intro': 'Mathe Hub ora vive su mathehub.github.io. Corsi, serie, punti e impostazioni sono arrivati con te. Restano un paio di cose da fare su questo dispositivo:',
+  'mv.introDone': 'Mathe Hub ora vive su mathehub.github.io. Corsi, serie, punti e impostazioni sono arrivati con te: non devi fare altro.',
   'mv.home': 'Aggiungi l\'app alla schermata Home da qui e cancella la vecchia icona.', 'mv.passkey': 'Crea una passkey per il nuovo indirizzo: quella vecchia vale solo per l\'indirizzo precedente.', 'mv.passkeyBtn': 'Crea passkey',
   'mv.moodle': 'Ricollega Moodle: la chiave non lascia mai il telefono, quindi non è stata trasferita.', 'mv.push': 'Riattiva le notifiche.', 'mv.go': 'Vai', 'mv.ok': 'Fatto, chiudi',
 });
 Object.assign(window.HUB.STRINGS.de, {
   'mv.title': 'Willkommen an der neuen Adresse', 'mv.intro': 'Mathe Hub ist jetzt auf mathehub.github.io. Kurse, Serien, Punkte und Einstellungen sind mitgekommen. Auf diesem Gerät bleibt noch Folgendes:',
+  'mv.introDone': 'Mathe Hub ist jetzt auf mathehub.github.io. Kurse, Serien, Punkte und Einstellungen sind mitgekommen: Du musst nichts weiter tun.',
   'mv.home': 'Füge die App von hier zum Home-Bildschirm hinzu und lösche das alte Symbol.', 'mv.passkey': 'Erstelle einen Passkey für die neue Adresse: Der alte gilt nur für die frühere Adresse.', 'mv.passkeyBtn': 'Passkey erstellen',
   'mv.moodle': 'Verbinde Moodle neu: Der Schlüssel verlässt das Telefon nie und wurde deshalb nicht übertragen.', 'mv.push': 'Aktiviere die Mitteilungen wieder.', 'mv.go': 'Los', 'mv.ok': 'Erledigt, schliessen',
 });
 Object.assign(window.HUB.STRINGS.en, {
   'mv.title': 'Welcome to the new address', 'mv.intro': 'Mathe Hub now lives at mathehub.github.io. Your courses, series, points and settings came with you. A couple of things are left on this device:',
+  'mv.introDone': 'Mathe Hub now lives at mathehub.github.io. Your courses, series, points and settings came with you: nothing else to do.',
   'mv.home': 'Add the app to the Home Screen from here and delete the old icon.', 'mv.passkey': 'Create a passkey for the new address: the old one only works for the previous address.', 'mv.passkeyBtn': 'Create passkey',
   'mv.moodle': 'Reconnect Moodle: the key never leaves the phone, so it was not moved.', 'mv.push': 'Turn notifications back on.', 'mv.go': 'Go', 'mv.ok': 'Done, close',
 });
