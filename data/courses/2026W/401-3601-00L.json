@@ -5,11 +5,11 @@
   "files": [
     {
       "title": "Lecture notes",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/sc/week12.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/sc/week13.pdf",
       "cat": "notes",
       "section": "Lectures",
       "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
+      "firstSeen": "2026-12-14T17:00:38Z"
     },
     {
       "title": "Exercise sheet 1",
@@ -180,12 +180,28 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/ex/sol11.pdf",
+      "cat": "solutions",
+      "section": "Exercise sheets",
+      "login": false,
+      "firstSeen": "2026-12-14T17:00:38Z"
+    },
+    {
       "title": "Exercise sheet 12",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/ex/ex12.pdf",
       "cat": "series",
       "section": "Exercise sheets",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/ex/sol12.pdf",
+      "cat": "solutions",
+      "section": "Exercise sheets",
+      "login": false,
+      "firstSeen": "2026-12-14T17:00:38Z"
     },
     {
       "title": "Exercise sheet 13",
@@ -230,7 +246,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-14T17:00:38Z",
   "groups": [
     {
       "day": "tue",
