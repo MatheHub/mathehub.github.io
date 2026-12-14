@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.7';
+  const VERSION = '0.9.8';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -76,34 +76,34 @@
       const cu = custom(id);
       for (const s of cu.series) {
         const d = parseD(s.due);
-        if (!d || d < now || s.status === 'submitted' || s.status === 'corrected') continue;
+        if (!d || (!opts.past && (d < now || s.status === 'submitted' || s.status === 'corrected'))) continue;
         out.push({ type: 'series', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
       }
       if (bonusRule(id).source !== 'series') for (const s of cu.quiz) {
         const d = parseD(s.due);
-        if (!d || d < now || s.status !== 'todo') continue;
+        if (!d || (!opts.past && (d < now || s.status !== 'todo'))) continue;
         out.push({ type: 'quiz', date: d, time: true, title: `${c.title} – ${s.name}`, course: id, s });
       }
       const md = mdata(id);
       if (md) {
         for (const a of md.assigns) {
           const d = a.due ? new Date(a.due * 1000) : null;
-          if (!d || d < now || a.status === 'submitted' || (cu.series.length && seriesFor(cu, a.name))) continue;
+          if (!d || (!opts.past && (d < now || a.status === 'submitted')) || (cu.series.length && seriesFor(cu, a.name))) continue;
           out.push({ type: 'massign', date: d, time: true, title: `${c.title} – ${a.name}`, course: id, m: a });
         }
         if (!(bonusRule(id).source !== 'series' && cu.autoQuiz !== false)) for (const q of md.quizzes) {
           const d = q.close ? new Date(q.close * 1000) : null;
-          if (!d || d < now || q.best !== null) continue;
+          if (!d || (!opts.past && (d < now || q.best !== null))) continue;
           out.push({ type: 'mquiz', date: d, time: true, title: `${c.title} – ${q.name}`, course: id, m: q });
         }
       }
       const ed = cu.exam && parseD(cu.exam.date);
-      if (ed && ed >= now) out.push({ type: 'exam', date: ed, time: true, title: t('ex.event', { c: c.title }), course: id, room: cu.exam.room || '' });
+      if (ed && (opts.past || ed >= now)) out.push({ type: 'exam', date: ed, time: true, title: t('ex.event', { c: c.title }), course: id, room: cu.exam.room || '' });
     }
     if (opts.admin !== false) for (const a of H.ADMIN) {
       if (a.kind === 'holiday' && !opts.holidays) continue;
       const d = parseD(a.date), e = parseD(a.end || a.date);
-      if (e < now) continue;
+      if (!opts.past && e < now) continue;
       out.push({ type: 'admin', date: d, end: a.end ? e : null, title: t('adm.' + a.id), a });
     }
     return out.sort((x, y) => x.date - y.date);
@@ -1768,12 +1768,14 @@
       return `<a class="row" href="#/course/${c.id}#exam"><span class="ico">🎯</span><span class="grow"><span class="lbl">${esc(c.title)}</span>
         <span class="sub">${d ? fmtDate(d, true) + (e.room ? ' · ' + esc(e.room) : '') + (d >= startOfDay(new Date()) ? ' · <b>' + relDay(d) + '</b>' : '') : t('ex.missing')}</span></span><span class="chev">›</span></a>`;
     }).join('');
+    const cal = S.dlView === 'cal';
     layout(t('dl.title'), `
-      ${exams ? `<section class="card"><h3>${t('dl.exams')}</h3>${exams}<p class="muted small">${t('ex.hint')}</p></section>` : ''}
+      <div class="seg" style="--cc:var(--eth)"><button class="${cal ? '' : 'on'}" data-action="dl-view" data-v="list">📋 ${t('cal.list')}</button><button class="${cal ? 'on' : ''}" data-action="dl-view" data-v="cal">📅 ${t('cal.cal')}</button></div>
+      ${cal ? calendarHtml() : `${exams ? `<section class="card"><h3>${t('dl.exams')}</h3>${exams}<p class="muted small">${t('ex.hint')}</p></section>` : ''}
       <div class="card">
         <label class="check"><input type="checkbox" ${S.showAdmin ? 'checked' : ''} data-change="show-admin"> ${t('dl.showAdmin')}</label>
         ${S.showAdmin ? `<label class="check"><input type="checkbox" ${S.showHolidays ? 'checked' : ''} data-change="show-holidays"> ${t('dl.showHolidays')}</label>` : ''}</div>
-      ${months.length ? months.map(([m, xs]) => `<section class="card"><h3 class="cap">${esc(m)}</h3>${xs.map(dlRow).join('')}</section>`).join('') : `<p class="card muted">${t('dl.empty')}</p>`}
+      ${months.length ? months.map(([m, xs]) => `<section class="card"><h3 class="cap">${esc(m)}</h3>${xs.map(dlRow).join('')}</section>`).join('') : `<p class="card muted">${t('dl.empty')}</p>`}`}
       <section class="card"><h3>🔔 ${t('dl.cal')}</h3><p class="muted small">${t('dl.calText')}</p>
         <label class="field">${t('dl.remSeries')}<select data-change="rem-series">${REM_SERIES.map((k) => `<option value="${k}" ${S.remSeries === k ? 'selected' : ''}>${t('rem.' + k)}</option>`).join('')}</select></label>
         <label class="field">${t('dl.remAdmin')}<select data-change="rem-admin">${REM_ADMIN.map((k) => `<option value="${k}" ${S.remAdmin === k ? 'selected' : ''}>${t('rem.' + k)}</option>`).join('')}</select></label>
@@ -1831,6 +1833,7 @@
   /* ---------- Altro ---------- */
   function viewMore() {
     layout(t('more.title'), `<section class="card">
+      <a class="row" href="#/campus"><span class="ico">🧭</span><span class="grow lbl">${t('cam.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/search"><span class="ico">🔎</span><span class="grow lbl">${t('s.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/offline"><span class="ico">📥</span><span class="grow lbl">${t('o.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/links"><span class="ico">🔗</span><span class="grow lbl">${t('links.title')}</span><span class="chev">›</span></a>
@@ -1838,7 +1841,263 @@
       ${AC && AC.admin ? `<a class="row" href="#/inbox"><span class="ico">📥</span><span class="grow lbl">${t('msg.inbox')}</span><span class="chev">›</span></a>` : ''}
       <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
       <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
-      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more' });
+      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p>`, { tab: 'more' });
+  }
+
+  /* Calendario mensile: scadenze, quiz, esami, date ETH, vacanze e (a scelta) lezioni. */
+  const CALF = { work: true, exam: true, eth: true, hol: true, lec: false };
+  const calF = () => Object.assign({}, CALF, S.calF || {});
+  function calEvents(from, to) {
+    const F = calF(), byDay = {};
+    const add = (d, x) => { const k = ymd(d); (byDay[k] = byDay[k] || []).push(x); };
+    for (const x of deadlines({ admin: true, holidays: true, past: true })) {
+      const g = x.type === 'admin' ? (x.a.kind === 'holiday' ? 'hol' : 'eth') : x.type === 'exam' ? 'exam' : 'work';
+      if (!F[g]) continue;
+      x.g = g;
+      const end = x.end || x.date;
+      for (let d = startOfDay(x.date < from ? from : x.date); d <= end && d < to; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) add(d, x);
+    }
+    const L = H.LECTURES[S.term];
+    if (F.lec && L) {
+      const a = parseD(L[0]), b = parseD(L[1]), slots = weekSlots();
+      const hol = H.ADMIN.filter((h) => h.kind === 'holiday').map((h) => [parseD(h.date), parseD(h.end || h.date)]);
+      for (let d = new Date(Math.max(from, a)); d <= b && d < to; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+        if (hol.some(([p, q]) => d >= p && d <= q)) continue;
+        slots.filter((s) => s.day === dayKeyOf(d)).forEach((s) => add(d, Object.assign({ g: 'lec', slot: true }, s)));
+      }
+    }
+    return byDay;
+  }
+  function calDot(x) {
+    if (x.g === 'work' || x.g === 'lec') return `<i class="dot ${x.g}" style="--cc:${ccol(x.course)}"></i>`;
+    return `<i class="dot ${x.g} ${x.a && x.a.important ? 'imp' : ''}"></i>`;
+  }
+  function calendarHtml() {
+    const now = new Date(), [y, mo] = (H.CALM || ymd(now).slice(0, 7)).split('-').map(Number);
+    const first = new Date(y, mo - 1, 1), next = new Date(y, mo, 1);
+    const lead = (first.getDay() + 6) % 7, days = Math.round((next - first) / 864e5);
+    const ev = calEvents(first, next), today = ymd(now);
+    let sel = H.CALD && H.CALD.slice(0, 7) === ymd(first).slice(0, 7) ? H.CALD : (today.slice(0, 7) === ymd(first).slice(0, 7) ? today : null);
+    if (!sel) sel = Object.keys(ev).sort()[0] || ymd(first);
+    const F = calF();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push('<span class="cd pad"></span>');
+    for (let d = 1; d <= days; d++) {
+      const k = `${y}-${pad(mo)}-${pad(d)}`, xs = ev[k] || [];
+      const hol = xs.some((x) => x.g === 'hol'), exam = xs.some((x) => x.g === 'exam' || (x.g === 'eth' && x.a.kind === 'exam' && x.end));
+      const dots = xs.filter((x) => x.g !== 'hol' || !x.end).slice(0, 4).map(calDot).join('');
+      cells.push(`<button class="cd ${k === today ? 'today' : ''} ${k === sel ? 'sel' : ''} ${hol ? 'hol' : ''} ${exam ? 'ses' : ''} ${(lead + d - 1) % 7 > 4 ? 'we' : ''}" data-action="cal-day" data-d="${k}">
+        <b>${d}</b><span class="dots">${dots}</span></button>`);
+    }
+    const list = (ev[sel] || []).slice().sort((a, b) => (a.slot ? a.start : a.time ? pad(a.date.getHours()) + ':' + pad(a.date.getMinutes()) : '00:00')
+      .localeCompare(b.slot ? b.start : b.time ? pad(b.date.getHours()) + ':' + pad(b.date.getMinutes()) : '00:00'));
+    const selD = parseD(sel);
+    const wk = [1, 2, 3, 4, 5, 6, 7].map((i) => `<span>${t('wd.' + i)}</span>`).join('');
+    const chip = (k, i) => `<button class="chip ${F[k] ? 'on' : ''}" data-action="cal-f" data-k="${k}">${i} ${t('cal.f.' + k)}</button>`;
+    return `<div class="chips small">${chip('work', '📝')}${chip('exam', '🎯')}${chip('eth', '🏛️')}${chip('hol', '🌴')}${chip('lec', '🎓')}</div>
+      <section class="card cal">
+        <div class="calhead"><button class="x" data-action="cal-move" data-n="-1" aria-label="‹">‹</button>
+          <h3 class="cap">${first.toLocaleDateString(LOCALE(), { month: 'long', year: 'numeric' })}</h3>
+          <button class="x" data-action="cal-move" data-n="1" aria-label="›">›</button></div>
+        <div class="calgrid wk">${wk}</div><div class="calgrid">${cells.join('')}</div>
+        ${today.slice(0, 7) !== ymd(first).slice(0, 7) ? `<button class="btn ghost small" data-action="cal-today">${t('dl.today')}</button>` : ''}</section>
+      <section class="card"><h3 class="cap">${selD.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</h3>
+        ${list.length ? list.map((x) => x.slot ? slotRow(x, false) : dlRow(x)).join('') : `<p class="muted small">${t('cal.empty')}</p>`}</section>`;
+  }
+
+  /* ---------- Orientamento: edifici, piante (PolyMaps), biblioteche, spazi studio ---------- */
+  const PM = 'https://arcgis-prd-web.ethz.ch/portal/apps/indoors/index.html?appid=603556f36a91438f8418f5d28c98bc1e';
+  const pmLink = (src, field, id) => `${PM}&itemSourceKey=${src}&itemUniqueIdField=${field}&itemUniqueId=${encodeURIComponent(id)}`;
+  const pmBuilding = (code) => pmLink('Facilities', 'FACILITY_ID', 'ETH.' + code);
+  const pmFloor = (code, fl) => pmLink('Levels', 'LEVEL_ID', `ETH.${code}.${fl}`);
+  const pmRoom = (name) => pmLink('Units', 'NAME', name);
+  const GIS_UNITS = 'https://arcgis-prd-web.ethz.ch/server/rest/services/EGDB/Units/FeatureServer/3/query';
+  const ethBuilding = (code) => H.lang === 'de' ? `https://ethz.ch/staffnet/de/service/raeume-gebaeude/orientierung/gebaeude.html?args0=${code}`
+    : `https://ethz.ch/staffnet/en/service/rooms-and-buildings/building-orientation/gebaeude.html?args0=${code}`;
+  const sitePlan = (code) => `https://ethz.ch/content/dam/ethz/common/images/arealplaene/gebaeudeorientierung/${code}.svg`;
+  const directions = (b) => isIPhone ? `https://maps.apple.com/?daddr=${b.lat},${b.lon}&dirflg=r` : `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}&travelmode=transit`;
+  const AREAS = ['ZZ', 'ZH', 'ZO', 'X'];
+  const CAMHOME = { ZZ: [47.3768, 8.5487, 16], ZH: [47.4086, 8.5077, 16] }; // HG e HIL al centro
+
+  function loadCampus() {
+    if (H.CAMPUS || H.CAMPUS_P) return H.CAMPUS_P;
+    H.CAMPUS_P = fetch('data/campus.json').then((r) => r.json()).then((j) => {
+      j.by = {}; j.buildings.forEach((b) => { j.by[b.c] = b; });
+      H.CAMPUS = j; return j;
+    }).catch(() => { H.CAMPUS_P = null; return null; });
+    return H.CAMPUS_P;
+  }
+  const bldOf = (room) => (room || '').trim().split(/\s+/)[0].toUpperCase();
+  // «hge5», «HG e 1.1», «hg-g-3» → «HG E 5», usando i piani noti dell'edificio.
+  function normRoom(q) {
+    const C = H.CAMPUS; if (!C) return null;
+    const s = q.toUpperCase().replace(/[-_/]/g, ' ').replace(/\s+/g, ' ').trim();
+    const codes = Object.keys(C.by).filter((c) => s.replace(/ /g, '').startsWith(c)).sort((a, b) => b.length - a.length);
+    for (const code of codes) {
+      let rest = s.startsWith(code + ' ') ? s.slice(code.length + 1) : s.slice(code.length);
+      rest = rest.replace(/ /g, '');
+      const fl = (C.by[code].fl || []).filter((f) => rest.startsWith(f)).sort((a, b) => b.length - a.length)[0];
+      if (!fl) continue;
+      const num = rest.slice(fl.length);
+      if (/^\d+(\.\d+)?$/.test(num)) return `${code} ${fl} ${num}`;
+      if (!num) return `${code} ${fl}`;
+    }
+    return null;
+  }
+  const ROOMTYPES = ['Hörsaal', 'Seminarraum', 'Übungsraum', 'Computerraum', 'Bibliothek', 'Arbeitsplatz', 'Verpflegung', 'Büro', 'Sitzungszimmer', 'Labor', 'Aufenthaltsraum'];
+  const roomType = (u) => ROOMTYPES.includes(u) ? t('rt.' + ROOMTYPES.indexOf(u)) : (u || '');
+  // Aule da PolyMaps (servizio pubblico ETH, risponde anche al sito di Mathe Hub).
+  async function findRooms(prefix) {
+    const where = `NAME LIKE '${prefix.replace(/'/g, "''")}%'`;
+    const u = `${GIS_UNITS}?f=json&returnGeometry=false&outFields=NAME,USE_TYPE&orderByFields=NAME&resultRecordCount=40&where=${encodeURIComponent(where)}`;
+    const j = await fetch(u).then((r) => r.json());
+    const seen = new Set(), teach = ['Hörsaal', 'Seminarraum', 'Übungsraum', 'Computerraum', 'Bibliothek', 'Arbeitsplatz', 'Zeichensaal', 'Schulungsraum'];
+    const rank = (a) => a.NAME === prefix ? 0 : teach.includes(a.USE_TYPE) ? 1 : 2;
+    return (j.features || []).map((f) => f.attributes).filter((a) => a.NAME && !seen.has(a.NAME) && seen.add(a.NAME))
+      .filter((a) => !/^(Betriebsraum|Schrank|Gang|Treppe|Aufzug|Lager)$/.test(a.USE_TYPE || ''))
+      .sort((a, b) => rank(a) - rank(b) || a.NAME.localeCompare(b.NAME, 'de', { numeric: true })).slice(0, 10);
+  }
+
+  // Biblioteca aperta adesso? → [aperta, testo con l'orario di oggi]
+  function libNow(l) {
+    const d = new Date(), wd = d.getDay() || 7, hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const today = l.h.find(([a, b]) => wd >= a && wd <= b);
+    if (!today) return [false, t('cam.closedToday')];
+    const open = hm >= today[2] && hm < today[3];
+    return [open, (open ? t('cam.openUntil', { t: today[3] }) : hm < today[2] ? t('cam.opensAt', { t: today[2] }) : t('cam.closedNow'))];
+  }
+  const libHours = (l) => l.h.map(([a, b, f, u]) => `${t('wd.' + a)}${a !== b ? '–' + t('wd.' + b) : ''} ${f}–${u}`).join(', ');
+  function libRow(l) {
+    const [open, txt] = libNow(l);
+    return `<a class="row" href="#/campus/${bldOf(l.room)}"><span class="ico">📚</span><span class="grow"><span class="lbl">${t('lib.' + l.id)}</span>
+      <span class="sub">${esc(l.room)} · ${txt}</span></span><span class="tag ${open ? 'live' : ''}">${open ? t('cam.open') : t('cam.closed')}</span><span class="chev">›</span></a>`;
+  }
+  const bRow = (b, sub) => `<a class="row" href="#/campus/${encodeURIComponent(b.c)}"><span class="ico bcode">${esc(b.c)}</span><span class="grow"><span class="lbl">${esc(b.n || b.c)}</span>
+    <span class="sub">${esc(sub || `${b.a}, ${b.z} ${b.o}`)}</span></span><span class="chev">›</span></a>`;
+  const roomRow = (name, sub, ico) => `<a class="row link" href="${esc(pmRoom(name))}" target="_blank" rel="noopener"><span class="ico">${ico || '🚪'}</span>
+    <span class="grow"><span class="lbl">${esc(name)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="chev">↗</span></a>`;
+
+  function campusMarkers(C, area) {
+    const show = S.camShow || { b: true, lib: true, study: true };
+    const libB = new Set(H.LIBS.map((l) => bldOf(l.room))), studyB = new Set(C.spaces.filter((s) => s.k === 'study').map((s) => bldOf(s.r)));
+    return C.buildings.filter((b) => area === 'all' || b.ar === area).map((b) => {
+      const lib = libB.has(b.c), st = studyB.has(b.c);
+      if (!(show.b || (lib && show.lib) || (st && show.study))) return null;
+      return { id: b.c, lat: b.lat, lon: b.lon, label: esc(b.c), title: b.c + ' ' + b.n, minLabel: lib || st ? 15 : 17,
+        cls: lib && show.lib ? 'lib' : st && show.study ? 'study' : 'b' };
+    }).filter(Boolean);
+  }
+  function viewCampus(code) {
+    const C = H.CAMPUS;
+    if (!C) {
+      layout(t('cam.title'), `<p class="card muted">${t('m.loading')}</p>`, { tab: 'more', back: '#/more' });
+      loadCampus().then((j) => { if ((location.hash || '').startsWith('#/campus')) { if (j) render(); else layout(t('cam.title'), `<p class="card muted">${t('cam.offline')}</p>`, { tab: 'more', back: '#/more' }); } });
+      return;
+    }
+    if (code) return viewBuilding(code.toUpperCase());
+    const area = S.camArea || 'ZZ', show = S.camShow || { b: true, lib: true, study: true };
+    const inArea = (b) => area === 'all' || b.ar === area;
+    const libs = H.LIBS.filter((l) => { const b = C.by[bldOf(l.room)]; return b && inArea(b); });
+    const studyBy = {};
+    C.spaces.filter((s) => s.k === 'study').forEach((s) => { const b = C.by[bldOf(s.r)]; if (b && inArea(b)) (studyBy[b.c] = studyBy[b.c] || []).push(s.r); });
+    const chip = (k, on, attrs) => `<button class="chip ${on ? 'on' : ''}" ${attrs}>${k}</button>`;
+    layout(t('cam.title'), `
+      <div class="card"><input id="camq" type="search" inputmode="search" autocomplete="off" placeholder="${t('cam.ph')}" value="${esc(H.CAMQ || '')}">
+        <div id="camres"></div></div>
+      <div class="chips">${AREAS.map((a) => chip(t('cam.ar.' + a), area === a, `data-action="cam-area" data-a="${a}"`)).join('')}</div>
+      <div id="cmap" class="mapbox"></div>
+      <div class="chips small">${[['b', '🏛️'], ['lib', '📚'], ['study', '🪑']].map(([k, i]) => chip(`${i} ${t('cam.show.' + k)}`, show[k], `data-action="cam-show" data-k="${k}"`)).join('')}</div>
+      <div id="camsel"></div>
+      ${libs.length ? `<section class="card"><h3>📚 ${t('cam.libs')}</h3>${libs.map(libRow).join('')}
+        <p class="muted small">${t('cam.libHint')} <a href="${H.LIB_HOURS}" target="_blank" rel="noopener">${t('cam.special')} ↗</a></p></section>` : ''}
+      ${Object.keys(studyBy).length ? `<section class="card"><h3>🪑 ${t('cam.study')}</h3><p class="muted small">${t('cam.studyHint')}</p>
+        ${Object.keys(studyBy).sort().map((c) => `<details class="sub-d"><summary>${bRowLite(C.by[c], t('cam.nSpaces', { n: studyBy[c].length }))}</summary>
+          ${studyBy[c].map((r) => roomRow(r, '', '🪑')).join('')}<a class="small" href="#/campus/${c}">${t('cam.toBuilding', { c })} ›</a></details>`).join('')}</section>` : ''}
+      <section class="card"><h3>🏛️ ${t('cam.buildings')} (${C.buildings.filter(inArea).length})</h3>
+        <details><summary>${t('cam.allList')}</summary>${C.buildings.filter(inArea).map((b) => bRow(b)).join('')}</details></section>
+      ${linkRow(t('cam.polymaps'), PM, t('cam.polymapsD'), '🗺️')}
+      ${linkRow(t('cam.workspaces'), 'https://ethz.ch/students/' + (H.lang === 'de' ? 'de/campus/arbeitsplaetze-studierende.html' : 'en/campus/workspaces-for-students.html'), 'ethz.ch', '🪑')}
+      <p class="muted small center">${t('cam.source', { d: fmtDate(parseD(C.updated)) })}</p>`, { tab: 'more', back: '#/more' });
+
+    const el = document.getElementById('cmap'), V = H.CAMVIEW && H.CAMVIEW.area === area ? H.CAMVIEW : null;
+    const m = H.map(el, { lat: 47.3764, lon: 8.548, zoom: 16, markers: campusMarkers(C, area), onTap: (id) => camSelect(id, m),
+      onLocErr: () => alert(t('cam.locErr')) });
+    if (V) m.setView(V.lat, V.lon, V.zoom);
+    else if (CAMHOME[area]) m.setView(...CAMHOME[area]);
+    else m.fit(C.buildings.filter((b) => b.ar === area && b.c !== 'HNE'), 16);
+    H.CAMMAP = m; H.CAMVIEW = null;
+    const save = () => { H.CAMVIEW = Object.assign(m.view(), { area }); };
+    el.addEventListener('pointerup', save); el.addEventListener('wheel', save);
+    if (H.CAMSEL) camSelect(H.CAMSEL, m);
+    const inp = document.getElementById('camq'); let tm = null;
+    inp.addEventListener('input', () => { H.CAMQ = inp.value; clearTimeout(tm); tm = setTimeout(() => campusSearch(inp.value), 250); });
+    if (H.CAMQ) campusSearch(H.CAMQ);
+  }
+  const bRowLite = (b, sub) => `<span class="row"><span class="ico bcode">${esc(b.c)}</span><span class="grow"><span class="lbl">${esc(b.n || b.c)}</span><span class="sub">${esc(sub)}</span></span></span>`;
+  function camSelect(code, m) {
+    const C = H.CAMPUS, b = C && C.by[code], box = document.getElementById('camsel'); if (!b || !box) return;
+    H.CAMSEL = code;
+    const libs = H.LIBS.filter((l) => bldOf(l.room) === code);
+    box.innerHTML = `<section class="card selb"><button class="x" data-action="cam-unsel" aria-label="×">×</button>${bRow(b)}
+      ${libs.map(libRow).join('')}
+      <div class="btnrow">${b.pm ? `<a class="btn small" href="${esc(pmBuilding(code))}" target="_blank" rel="noopener">🗺️ ${t('cam.floors')}</a>` : ''}
+      <a class="btn small" href="${esc(directions(b))}" target="_blank" rel="noopener">🧭 ${t('cam.route')}</a></div></section>`;
+    if (m) m.setMarkers(campusMarkers(C, S.camArea || 'ZZ').map((x) => x.id === code ? Object.assign({}, x, { cls: x.cls + ' sel', big: true }) : x));
+  }
+  async function campusSearch(q) {
+    const box = document.getElementById('camres'), C = H.CAMPUS; if (!box || !C) return;
+    q = q.trim(); if (!q) { box.innerHTML = ''; return; }
+    const seq = (H.CAMSEQ = (H.CAMSEQ || 0) + 1);
+    const ql = q.toLowerCase(), Q = q.toUpperCase().replace(/\s+/g, ' ');
+    const room = normRoom(q);
+    // Edifici: codice esatto, poi codice che inizia così, poi nome / indirizzo / luogo.
+    const score = (b) => b.c === Q ? 0 : b.c.startsWith(Q) ? 1 : (b.n + ' ' + b.a + ' ' + b.o).toLowerCase().includes(ql) ? 2 : 9;
+    const bl = room && room.split(' ').length === 3 ? [] : C.buildings.map((b) => [score(b), b]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || a[1].c.localeCompare(b[1].c)).slice(0, 8).map(([, b]) => b);
+    const libKw = /bibl|libr|lese|lern|stud|silent|ruhig|bücher|buch/i.test(q);
+    const libName = (l) => ['it', 'de', 'en'].map((lg) => (H.STRINGS[lg]['lib.' + l.id] || '')).join(' ').toLowerCase();
+    const libs = H.LIBS.filter((l) => libKw || libName(l).includes(ql) || ql.startsWith(l.id) || l.room.toLowerCase().startsWith(ql));
+    const head = (txt) => `<h4>${txt}</h4>`;
+    let html = '';
+    if (room) html += head(t('cam.rooms')) + `<div id="camrooms">${roomRow(room, t('cam.openPm'))}</div>`;
+    if (libs.length) html += head(t('cam.libs')) + libs.map(libRow).join('');
+    if (bl.length) html += head(t('cam.buildings')) + bl.map((b) => bRow(b)).join('');
+    if (!html) html = `<p class="muted small">${t('cam.none')}</p>`;
+    box.innerHTML = html;
+    if (room) {
+      try {
+        const list = await findRooms(room);
+        const rb = document.getElementById('camrooms');
+        if (seq !== H.CAMSEQ || !rb) return;
+        rb.innerHTML = list.length ? list.map((u) => roomRow(u.NAME, roomType(u.USE_TYPE))).join('') : `<p class="muted small">${t('cam.noRoom', { r: esc(room) })}</p>${roomRow(room, t('cam.openPm'))}`;
+      } catch (e) { /* offline: resta il link diretto */ }
+    }
+  }
+
+  function viewBuilding(code) {
+    const C = H.CAMPUS, b = C.by[code];
+    if (!b) { layout(code, `<p class="card muted">${t('cam.unknown')}</p>`, { tab: 'more', back: '#/campus' }); return; }
+    const libs = H.LIBS.filter((l) => bldOf(l.room) === code);
+    const spaces = C.spaces.filter((s) => bldOf(s.r) === code && s.k === 'study');
+    const fl = b.fl || [];
+    layout(code, `
+      <section class="card"><h3>${esc(b.n || code)}</h3><p class="muted">${esc(b.a)}, ${esc(b.z)} ${esc(b.o)}</p>
+        <div id="bmap" class="mapbox small"></div>
+        <div class="btnrow"><a class="btn small" href="${esc(directions(b))}" target="_blank" rel="noopener">🧭 ${t('cam.route')}</a>
+        <a class="btn small" href="${esc(sitePlan(code))}" target="_blank" rel="noopener">📍 ${t('cam.siteplan')}</a></div></section>
+      ${b.pm ? `<section class="card"><h3>🗺️ ${t('cam.floors')}</h3><p class="muted small">${t('cam.floorsHint')}</p>
+        <a class="btn primary" href="${esc(pmBuilding(code))}" target="_blank" rel="noopener">${t('cam.openBuilding', { c: esc(code) })}</a>
+        ${fl.length ? `<div class="chips">${fl.map((f) => `<a class="chip" href="${esc(pmFloor(code, f))}" target="_blank" rel="noopener">${esc(f)}</a>`).join('')}</div>` : ''}
+        <form id="roomform" class="roomgo" onsubmit="return false">
+          ${fl.length ? `<select name="fl">${fl.map((f) => `<option ${f === 'E' ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>` : ''}
+          <input name="nr" inputmode="decimal" placeholder="${t('cam.roomNr')}" autocomplete="off">
+          <button class="btn small" data-action="cam-room" data-b="${esc(code)}">${t('cam.find')}</button></form></section>` : ''}
+      ${libs.length ? `<section class="card"><h3>📚 ${t('cam.libs')}</h3>${libs.map((l) => `${libRow(l).replace(/href="#\/campus\/[^"]*"/, `href="${esc(pmRoom(l.room))}" target="_blank" rel="noopener"`)}
+        <p class="muted small">${libHours(l)} · ${t('lib.' + l.id + '.d')} <a href="${esc(l.url)}" target="_blank" rel="noopener">${t('cam.web')} ↗</a></p>`).join('')}</section>` : ''}
+      ${spaces.length ? `<section class="card"><h3>🪑 ${t('cam.study')}</h3><p class="muted small">${t('cam.studyHint')}</p>${spaces.map((s) => roomRow(s.r, '', '🪑')).join('')}</section>` : ''}
+      <section class="card">${b.isc ? `<p class="small">🛎️ ${t('cam.isc')}: <b>${esc(b.isc)}</b></p>` : ''}
+        ${linkRow(t('cam.ethPage'), ethBuilding(code), 'ethz.ch', 'ℹ️')}</section>`, { tab: 'more', back: '#/campus' });
+    H.map(document.getElementById('bmap'), { lat: b.lat, lon: b.lon, zoom: 17, markers: [{ id: code, lat: b.lat, lon: b.lon, label: esc(code), cls: 'sel', big: true }],
+      onLocErr: () => alert(t('cam.locErr')) });
   }
 
   /* ---------- Link utili ---------- */
@@ -1874,7 +2133,7 @@
       ${moodleCard()}
       ${pushCard()}
       <button class="btn ghost danger" data-action="reset">${t('set.reset')}</button>
-      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}</p>`, { tab: 'more', back: '#/more' });
+      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p>`, { tab: 'more', back: '#/more' });
   }
 
   async function exportBackup() {
@@ -1972,6 +2231,19 @@
         if (!confirm(t('ns.confirm', { term: t('term.' + termOf(nt).kind, { y: termOf(nt).year }), n }))) return;
         S.term = nt; S.semesterNo = n; S.active = []; pick = null; save(); location.hash = '#/pick'; loadIndex(); break;
       }
+      case 'dl-view': S.dlView = el.dataset.v; save(); keep(render); break;
+      case 'cal-f': S.calF = calF(); S.calF[el.dataset.k] = !S.calF[el.dataset.k]; save(); keep(render); break;
+      case 'cal-move': { const [y, m] = (H.CALM || ymd(new Date()).slice(0, 7)).split('-').map(Number), d = new Date(y, m - 1 + +el.dataset.n, 1);
+        H.CALM = ymd(d).slice(0, 7); H.CALD = null; keep(render); return; }
+      case 'cal-today': H.CALM = null; H.CALD = null; keep(render); return;
+      case 'cal-day': H.CALD = el.dataset.d; keep(render); return;
+      case 'cam-area': S.camArea = el.dataset.a; H.CAMSEL = null; H.CAMVIEW = null; save(); keep(render); return;
+      case 'cam-show': S.camShow = Object.assign({ b: true, lib: true, study: true }, S.camShow); S.camShow[el.dataset.k] = !S.camShow[el.dataset.k];
+        save(); if (H.CAMMAP) H.CAMVIEW = Object.assign(H.CAMMAP.view(), { area: S.camArea || 'ZZ' }); keep(render); return;
+      case 'cam-unsel': H.CAMSEL = null; { const b = document.getElementById('camsel'); if (b) b.innerHTML = ''; }
+        if (H.CAMMAP && H.CAMPUS) H.CAMMAP.setMarkers(campusMarkers(H.CAMPUS, S.camArea || 'ZZ')); return;
+      case 'cam-room': { const d = formData('roomform'), nr = (d.nr || '').trim().replace(/\s+/g, ''); if (!nr) return;
+        window.open(pmRoom(`${el.dataset.b} ${d.fl ? d.fl + ' ' : ''}${nr}`), '_blank', 'noopener'); return; }
       case 'export': exportBackup(); break;
       case 'reset': if (confirm(t('set.resetConfirm'))) { localStorage.removeItem(KEY); caches.delete(OCACHE); H.OFF = {}; localStorage.removeItem(OKEY); MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); S = defaults(); H.lang = S.lang; location.hash = '#/welcome/1'; render(); } break;
       case 'mfile': openMFile(el.dataset.m, +el.dataset.k); break;
@@ -2092,6 +2364,7 @@
       case 'deadlines': return viewDeadlines();
       case 'more': return viewMore();
       case 'links': return viewLinks();
+      case 'campus': return viewCampus(decodeURIComponent(arg || ''));
       case 'guide': return viewGuide();
       case 'settings': return viewSettings();
       case 'search': return viewSearch();

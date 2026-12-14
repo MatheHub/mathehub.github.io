@@ -45,6 +45,12 @@
     bulb: 'M3 12h1 M12 3v1 M20 12h1 M5.6 5.6l.7.7 M18.4 5.6l-.7.7 M9 16a5 5 0 1 1 6 0 3.5 3.5 0 0 0-1 3 2 2 0 0 1-4 0 3.5 3.5 0 0 0-1-3 M9.7 17h4.6',
     mail: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 7l9 6 9-6',
     check: 'M5 12l5 5L20 7',
+    compass: C(9) + ' M8.5 15.5l2-5.5 5-2-2 5.5z',
+    map: 'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z M9 4v13 M15 7v13',
+    seat: 'M5 11a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3H5z M6 14v6 M18 14v6 M7 9V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4',
+    door: 'M14 12v.01 M3 21h18 M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+    pin: C(3, 12, 11) + ' M17.7 16.7l-4.3 4.3a2 2 0 0 1-2.8 0l-4.3-4.3a8 8 0 1 1 11.4 0z',
+    info: C(9) + ' M12 8v.01 M11 12h1v4h1',
   };
   const EMO = {
     '📚': 'book', '🗓': 'calendar', '📅': 'calendar', '⏰': 'clock', '🎓': 'school', '☰': 'menu', '🔎': 'search', '📥': 'inbox',
@@ -53,6 +59,7 @@
     '⚠': 'alert', '⚡': 'bolt', '🗂': 'folders', '🏛': 'building', '🎬': 'video', '🌐': 'world', '🔑': 'key', '📁': 'folder',
     '🔄': 'refresh', '🗑': 'trash', '📲': 'phone', '📐': 'ruler', '🌴': 'sun', '👥': 'users', '🧑': 'user', '📤': 'share',
     '💡': 'bulb', '✉': 'mail', '🆕': 'dot',
+    '🧭': 'compass', '🗺': 'map', '🪑': 'seat', '🚪': 'door', '📍': 'pin', 'ℹ': 'info', '🛎': 'bell', '📋': 'list',
   };
   const svg = (name) => name === 'dot'
     ? '<svg class="ic ic-dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>'

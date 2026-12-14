@@ -213,3 +213,20 @@ HUB.BONUS = {
    Vuoti finché il server non è pubblicato: l'app mostra «in arrivo». */
 window.HUB.PUSH_URL = 'https://mathe-hub-push.wsdvvkfjjs.workers.dev';
 window.HUB.PUSH_KEY = 'BE-AnVVfPQiGZS3c_ALRFms7Ubf-AVyCDHnrqNOlvTwrwPBxjrRs43QeEiczxpNTPxxi9yg4y0dg85gZbvgCK98';
+
+/* Biblioteche ETH per la pagina «Orientamento» (siti ufficiali, 14.12.2026).
+   h: [primo giorno, ultimo giorno (1 = lunedì … 7 = domenica), apre, chiude]. Orari normali, senza festivi.
+   Nomi e note tradotti in i18n9.js (lib.<id>, lib.<id>.d). */
+HUB.LIBS = [
+  { id: 'main', room: 'HG H 30.1', h: [[1, 5, '08:00', '22:00'], [6, 7, '09:00', '17:00']], url: 'https://library.ethz.ch/en/about-us-and-locations/locations-and-opening-hours/reading-room.html' },
+  { id: 'math', room: 'HG G 7', h: [[1, 5, '08:00', '20:00']], url: 'https://math.ethz.ch/library.html' },
+  { id: 'phys', room: 'HIT E 12', h: [[1, 5, '09:00', '19:00']], url: 'https://www.phys.ethz.ch/services/physics-library.html' },
+  { id: 'infk', room: 'CAB G 41', h: [[1, 5, '08:00', '19:00']], url: 'https://ethz.ch/content/specialinterest/infk/computer-science-library/en.html' },
+  { id: 'green', room: 'CHN H 43', h: [[1, 5, '07:00', '21:00']], url: 'https://library.ethz.ch/en/about-us-and-locations/locations-and-opening-hours/green-library.html' },
+  { id: 'gess', room: 'IFW B 35', h: [[1, 5, '07:00', '20:30']], url: 'https://library.ethz.ch/en/about-us-and-locations/locations-and-opening-hours/gess-library.html' },
+  { id: 'bau', room: 'HIL E 2', h: [[1, 5, '08:00', '21:00']], url: 'https://library.ethz.ch/en/about-us-and-locations/locations-and-opening-hours/architecture-and-civil-engineering-library.html' },
+];
+HUB.LIB_HOURS = 'https://library.ethz.ch/en/about-us-and-locations/locations-and-opening-hours/special-opening-hours.html';
+
+/* Periodo delle lezioni per semestre (per mostrare le lezioni nel calendario). */
+HUB.LECTURES = { '2026W': ['2026-09-14', '2026-12-18'], '2027S': ['2027-02-22', '2027-06-04'] };
