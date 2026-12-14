@@ -1,11 +1,14 @@
 /* Mathe Hub – account con passkey, sincronizzazione tra dispositivi e messaggi di supporto.
-   - Nessuna password né email: si entra con una passkey (Face ID, Touch ID, impronta).
+   - Niente email: si entra con una passkey (Face ID, Touch ID, impronta), con un codice di 6 cifre
+     mostrato da un dispositivo già collegato, oppure con nome utente e password (facoltativa).
    - Il server conserva: la chiave pubblica della passkey, il nome scelto, i dati dell'app
      (semestre, corsi, serie, piano), i messaggi. Mai la chiave Moodle.
    Chiavi nel KV:
      user:<uid>  {name, created, creds:[credId]}        cred:<credId> {uid, jwk, alg, created, label}
      ses:<hash>  {uid, at} (scade da sola)               data:<uid>   {rev, at, data}
-     msg:<at>:<id> messaggio                             rl:<chiave>  contatore anti-abuso (scade) */
+     msg:<at>:<id> messaggio                             rl:<chiave>  contatore anti-abuso (scade)
+     un:<nome utente> uid                                lk:<codice>  {uid, used} codice di collegamento (5 minuti)
+     La password non è mai salvata: in user.pw ci sono solo sale e hash PBKDF2-SHA256. */
 import { b64u, ub64u, concat, sendPush } from './webpush.js';
 
 const enc = new TextEncoder();
@@ -132,6 +135,25 @@ export async function endpointKey(endpoint) {
   return 'sub:' + hex(await sha256(String(endpoint))).slice(0, 40);
 }
 
+/* ---------- Password (facoltativa) ---------- */
+const PW_ITER = 100000; // il massimo che permette WebCrypto nei Worker
+async function pwHash(password, salt, iter = PW_ITER) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, k, 256));
+}
+const normUser = (u) => str(u, 40).trim().toLowerCase();
+const okUser = (u) => /^[a-z0-9][a-z0-9._-]{2,29}$/.test(u);
+const okPw = (p) => typeof p === 'string' && p.length >= 8 && p.length <= 200;
+async function setPassword(env, uid, user, username, password) {
+  const salt = rnd(16);
+  if (user.pw && user.pw.u !== username) await env.SUBS.delete('un:' + user.pw.u);
+  user.pw = { u: username, s: b64u(salt), h: b64u(await pwHash(password, salt)), i: PW_ITER, at: Date.now() };
+  await env.SUBS.put('un:' + username, uid);
+  await env.SUBS.put('user:' + uid, JSON.stringify(user));
+}
+// Confronto a tempo costante.
+const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
+
 /* ---------- Richieste ---------- */
 export async function handleAccount(req, env, url, json) {
   const path = url.pathname, ip = req.headers.get('CF-Connecting-IP') || 'x';
@@ -227,6 +249,42 @@ export async function handleAccount(req, env, url, json) {
     } catch (e) { console.log('login rifiutato:', e.message, req.headers.get('User-Agent')); return json({ error: 'passkey', why: e.message }, 400); }
   }
 
+  // Account nuovo con nome utente e password (per chi non può o non vuole usare una passkey).
+  if (path === '/auth/pw/register') {
+    if (me) return json({ error: 'logged' }, 400);
+    if (await limited(env, 'reg:' + ip, 20, 3600)) return json({ error: 'wait' }, 429);
+    const b = await body(), u = normUser(b.user), name = str(b.name, 40).trim() || 'Mathe Hub';
+    if (!okUser(u)) return json({ error: 'user' }, 400);
+    if (!okPw(b.password)) return json({ error: 'password' }, 400);
+    if (await env.SUBS.get('un:' + u)) return json({ error: 'taken' }, 409);
+    const uid = b64u(rnd(16)), user = { name, created: Date.now(), creds: [] };
+    await setPassword(env, uid, user, u, b.password);
+    return json({ ok: true, token: await newSession(env, uid), uid, name, admin: isAdmin(env, uid) });
+  }
+  if (path === '/auth/pw/login') {
+    const b = await body(), u = normUser(b.user);
+    if (await limited(env, 'pwip:' + ip, 30, 3600) || await limited(env, 'pwu:' + u, 10, 3600)) return json({ error: 'wait' }, 429);
+    const uid = okUser(u) && (await env.SUBS.get('un:' + u));
+    const user = uid && (await env.SUBS.get('user:' + uid, 'json'));
+    // Anche se il nome non esiste si calcola un hash, così la risposta non dice quali nomi esistono.
+    const pw = user && user.pw && user.pw.u === u ? user.pw : { s: b64u(rnd(16)), h: '', i: PW_ITER };
+    const h = await pwHash(String(b.password || '').slice(0, 200), ub64u(pw.s), pw.i);
+    if (!pw.h || !same(h, ub64u(pw.h))) return json({ error: 'wrong' }, 401);
+    return json({ ok: true, token: await newSession(env, uid), uid, name: user.name, admin: isAdmin(env, uid) });
+  }
+  // Codice di collegamento: un dispositivo collegato lo chiede, l'altro lo scrive entro 5 minuti (una volta sola).
+  if (path === '/link/take') {
+    if (await limited(env, 'lkt:' + ip, 15, 3600) || await limited(env, 'lkg', 600, 3600)) return json({ error: 'wait' }, 429);
+    const b = await body(), code = String(b.code || '').replace(/\D/g, '');
+    if (code.length !== 6) return json({ error: 'code' }, 404);
+    const rec = await env.SUBS.get('lk:' + code, 'json');
+    if (!rec || rec.used) return json({ error: 'code' }, 404);
+    await env.SUBS.put('lk:' + code, JSON.stringify({ ...rec, used: Date.now() }), { expirationTtl: 300 });
+    const user = await env.SUBS.get('user:' + rec.uid, 'json');
+    if (!user) return json({ error: 'code' }, 404);
+    return json({ ok: true, token: await newSession(env, rec.uid), uid: rec.uid, name: user.name, admin: isAdmin(env, rec.uid) });
+  }
+
   // Messaggi: si possono mandare anche senza account (la «conversazione» è un codice casuale del dispositivo).
   if (path === '/msg' && req.method === 'POST') {
     const b = await body();
@@ -257,19 +315,53 @@ export async function handleAccount(req, env, url, json) {
   if (path === '/me' && req.method === 'GET') {
     const creds = [];
     for (const id of me.user.creds) { const c = await env.SUBS.get('cred:' + id, 'json'); if (c) creds.push({ id, created: c.created, label: c.label }); }
-    return json({ uid: me.uid, name: me.user.name, admin: isAdmin(env, me.uid), creds });
+    return json({ uid: me.uid, name: me.user.name, admin: isAdmin(env, me.uid), creds, user: me.user.pw ? me.user.pw.u : '' });
   }
   if (path === '/me/logout') { await env.SUBS.delete(me.key); return json({ ok: true }); }
   if (path === '/me/delete') {
     for (const id of me.user.creds) await env.SUBS.delete('cred:' + id);
+    if (me.user.pw) await env.SUBS.delete('un:' + me.user.pw.u);
     await env.SUBS.delete('data:' + me.uid); await env.SUBS.delete('user:' + me.uid); await env.SUBS.delete(me.key);
     return json({ ok: true });
   }
   if (path === '/me/passkey-del') {
     const b = await body(), id = str(b.id, 400);
-    if (!me.user.creds.includes(id) || me.user.creds.length < 2) return json({ error: 'last' }, 400);
+    if (!me.user.creds.includes(id) || (me.user.creds.length < 2 && !me.user.pw)) return json({ error: 'last' }, 400);
     me.user.creds = me.user.creds.filter((x) => x !== id);
     await env.SUBS.delete('cred:' + id); await env.SUBS.put('user:' + me.uid, JSON.stringify(me.user));
+    return json({ ok: true });
+  }
+
+  if (path === '/link/start') {
+    if (await limited(env, 'lks:' + me.uid, 20, 3600)) return json({ error: 'wait' }, 429);
+    let code;
+    for (let i = 0; i < 5 && !code; i++) {
+      const n = new Uint32Array(rnd(4).buffer)[0] % 1000000, c = String(n).padStart(6, '0');
+      if (!(await env.SUBS.get('lk:' + c))) code = c;
+    }
+    if (!code) return json({ error: 'busy' }, 503);
+    await env.SUBS.put('lk:' + code, JSON.stringify({ uid: me.uid, at: Date.now() }), { expirationTtl: 300 });
+    return json({ code, ttl: 300 });
+  }
+  if (path === '/link/status') {
+    const b = await body(), rec = await env.SUBS.get('lk:' + String(b.code || '').replace(/\D/g, ''), 'json');
+    return json({ used: !!(rec && rec.uid === me.uid && rec.used), alive: !!rec });
+  }
+  if (path === '/me/password') {
+    if (await limited(env, 'pws:' + me.uid, 20, 3600)) return json({ error: 'wait' }, 429);
+    const b = await body(), u = normUser(b.user || (me.user.pw && me.user.pw.u));
+    if (!okUser(u)) return json({ error: 'user' }, 400);
+    if (!okPw(b.password)) return json({ error: 'password' }, 400);
+    const owner = await env.SUBS.get('un:' + u);
+    if (owner && owner !== me.uid) return json({ error: 'taken' }, 409);
+    await setPassword(env, me.uid, me.user, u, b.password);
+    return json({ ok: true, user: u });
+  }
+  if (path === '/me/password-del') {
+    if (!me.user.pw) return json({ ok: true });
+    if (!me.user.creds.length) return json({ error: 'last' }, 400);
+    await env.SUBS.delete('un:' + me.user.pw.u); delete me.user.pw;
+    await env.SUBS.put('user:' + me.uid, JSON.stringify(me.user));
     return json({ ok: true });
   }
 

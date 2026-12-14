@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.6';
+  const VERSION = '0.9.7';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1089,9 +1089,9 @@
     keep(render);
   }
   // Accesso: se l'account ha già dei dati e anche questo dispositivo, si sceglie quali tenere.
-  async function accLogin(fromWelcome) {
+  async function accLogin(fromWelcome, how = passkeyLogin) {
     try {
-      startSession(await passkeyLogin());
+      startSession(await how());
       const [st, d] = await api('/sync');
       if (st === 200 && d.data) {
         const local = S.onboarded && S.active.length && !fromWelcome;
@@ -1099,8 +1099,95 @@
         else { AC.rev = d.rev; AC.dirty = true; AC.mt = Date.now(); saveAC(); await syncNow(); }
       } else { AC.dirty = true; AC.mt = Date.now(); saveAC(); await syncNow(); }
       if (fromWelcome) location.hash = S.onboarded ? '#/courses' : '#/welcome/2';
-    } catch (e) { passErr(e); }
+    } catch (e) { if (e && e.alt) { altErr(e); return; } passErr(e); } // con un errore di codice o password il modulo resta compilato
     keep(render);
+  }
+  // Accesso e account senza passkey: codice di collegamento e password.
+  const altFail = (st, r) => { const e = new Error(st === 429 ? 'wait' : (r && r.error) || 'net-' + st); e.alt = true; throw e; };
+  const altErr = (e) => alert(t({ wait: 'acc.wait', wrong: 'acc.pwWrong', code: 'acc.codeBad', taken: 'acc.taken', user: 'acc.userBad', password: 'acc.pwBad', last: 'acc.pwLast' }[e.message] || 'acc.err'));
+  async function codeLogin() {
+    const el = document.getElementById('lkcode'), code = ((el && el.value) || '').replace(/\D/g, '');
+    if (code.length !== 6) { const e = new Error('code'); e.alt = true; throw e; }
+    const [st, r] = await api('/link/take', { code });
+    if (st !== 200) altFail(st, r);
+    return r;
+  }
+  async function pwLogin() {
+    const d = formData('pwlogin');
+    if (!d.user || !d.password) { const e = new Error('wrong'); e.alt = true; throw e; }
+    const [st, r] = await api('/auth/pw/login', { user: d.user, password: d.password });
+    if (st !== 200) altFail(st, r);
+    return r;
+  }
+  async function pwRegister() {
+    const d = formData('pwnew');
+    if (!(d.name || '').trim()) { document.querySelector('#pwnew [name=name]').focus(); return; }
+    try {
+      const [st, r] = await api('/auth/pw/register', { name: d.name.trim(), user: d.user, password: d.password });
+      if (st !== 200) altFail(st, r);
+      startSession(r); AC.dirty = true; AC.mt = Date.now(); saveAC(); await syncNow(); alert(t('acc.created'));
+      if (location.hash.startsWith('#/login')) location.hash = S.onboarded ? '#/courses' : '#/welcome/2';
+    } catch (e) { altErr(e); return; }
+    keep(render);
+  }
+  async function pwSet() {
+    const d = formData('pwset');
+    try {
+      const [st, r] = await api('/me/password', { user: d.user, password: d.password });
+      if (st !== 200) altFail(st, r);
+      H.ME = null; alert(t('acc.pwSaved', { u: r.user }));
+    } catch (e) { altErr(e); return; }
+    keep(render);
+  }
+  async function pwDel() {
+    if (!confirm(t('acc.pwDelQ'))) return;
+    const [st, r] = await api('/me/password-del', {}).catch(() => [0, {}]);
+    if (st !== 200) { altErr(Object.assign(new Error((r && r.error) || 'x'), { alt: true })); return; }
+    H.ME = null; keep(render);
+  }
+  // Codice per collegare un altro dispositivo: valido 5 minuti, si vede quando è stato usato.
+  async function linkStart() {
+    const [st, r] = await api('/link/start', {}).catch(() => [0, {}]);
+    if (st !== 200) { alert(t(st === 429 ? 'acc.wait' : 'acc.err')); return; }
+    H.LINK = { code: r.code, exp: Date.now() + r.ttl * 1000, used: false };
+    clearInterval(H.LINKT);
+    let n = 0;
+    H.LINKT = setInterval(async () => {
+      const L = H.LINK, el = document.getElementById('lktime');
+      if (!L || !el || Date.now() > L.exp) { clearInterval(H.LINKT); if (L && Date.now() > L.exp) { H.LINK = null; if (el) keep(render); } return; }
+      const sec = Math.ceil((L.exp - Date.now()) / 1000);
+      el.textContent = t('acc.linkLeft', { t: Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') });
+      if (++n % 3 === 0) {
+        const [s2, d] = await api('/link/status', { code: L.code }).catch(() => [0, {}]);
+        if (s2 === 200 && d.used) { clearInterval(H.LINKT); L.used = true; keep(render); }
+      }
+    }, 1000);
+    keep(render);
+  }
+  function altWays(w) {
+    return `<details class="alt"><summary>🔢 ${t('acc.codeHave')}</summary>
+        <p class="muted small">${t('acc.codeHow')}</p>
+        <input id="lkcode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" class="code">
+        <button class="btn primary" data-action="acc-code" data-w="${w ? 1 : ''}">${t('acc.enter')}</button></details>
+      <details class="alt"><summary>🔒 ${t('acc.pwLogin')}</summary>
+        <form id="pwlogin" class="stack" onsubmit="return false">
+          <input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${t('acc.user')}">
+          <input name="password" type="password" autocomplete="current-password" placeholder="${t('acc.pw')}">
+          <button class="btn primary" data-action="acc-pwlogin" data-w="${w ? 1 : ''}">${t('acc.enter')}</button></form></details>
+      <details class="alt"><summary>✳️ ${t('acc.pwCreate')}</summary>
+        <form id="pwnew" class="stack" onsubmit="return false">
+          <p class="muted small">${t('acc.pwCreateText')}</p>
+          <input name="name" maxlength="40" autocomplete="nickname" placeholder="${t('acc.nameShort')}">
+          <input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="${t('acc.userNew')}">
+          <input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="${t('acc.pwNew')}">
+          <button class="btn primary" data-action="acc-pwnew">${t('acc.pwCreateBtn')}</button></form></details>`;
+  }
+  function viewLogin() {
+    layout(t('acc.loginTitle'), `<section class="card"><p class="muted small">${t('acc.loginText')}</p>
+      ${canPasskey() ? (prefetchLogin(), `<button class="btn primary" data-action="acc-login-welcome">🔑 ${t('acc.login')}</button>`) : ''}
+      ${altWays(true)}
+      <p class="small"><a href="${OLD_LOGIN}">${t('mv.oldLogin')}</a></p></section>`,
+      S.onboarded ? { back: '#/settings', tab: 'more' } : { noTabs: true, back: '#/welcome/1' });
   }
   async function accAddPasskey() { try { await passkeyCreate(''); alert(t('acc.added')); H.ME = null; } catch (e) { passErr(e); } keep(render); }
   async function accLogout() { if (!confirm(t('acc.logoutQ'))) return; await syncNow(); await api('/me/logout', {}).catch(() => {}); AC = null; saveAC(); keep(render); }
@@ -1118,24 +1205,38 @@
     if (st === 200) { H.ME = d; AC.admin = d.admin; AC.name = d.name; saveAC(); if (location.hash.startsWith('#/settings')) keep(render); }
   }
   function accountCard() {
-    if (!canPasskey()) return `<section class="card" id="account"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.unsupported')}</p></section>`;
-    if (!AC) prefetchLogin();
+    if (!H.PUSH_URL) return `<section class="card" id="account"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.unsupported')}</p></section>`;
+    if (!AC && canPasskey()) prefetchLogin();
     if (!AC) return `<section class="card" id="account"><h3>${t('acc.title')}</h3><p class="muted small">${t('acc.text')}</p>
-      <label class="field">${t('acc.name')}<input id="accname" maxlength="40" autocomplete="nickname" placeholder="${t('acc.namePh')}"></label>
+      ${canPasskey() ? `<label class="field">${t('acc.name')}<input id="accname" maxlength="40" autocomplete="nickname" placeholder="${t('acc.namePh')}"></label>
       <button class="btn primary" data-action="acc-create">${t('acc.create')}</button>
-      <button class="btn" data-action="acc-login">${t('acc.login')}</button>
+      <button class="btn" data-action="acc-login">${t('acc.login')}</button>` : `<p class="muted small">${t('acc.noPasskey')}</p>`}
+      <h4>${t('acc.otherWays')}</h4>${altWays(false)}
       <p class="small"><a href="${OLD_LOGIN}">${t('mv.oldLogin')}</a></p>
-      <p class="muted small">${t('acc.privacy')}</p></section>`;
+      <p class="muted small">${t('acc.privacy2')}</p></section>`;
     if (!H.ME) loadMe();
-    const creds = (H.ME && H.ME.creds) || [];
+    const creds = (H.ME && H.ME.creds) || [], uname = H.ME && H.ME.user, L = H.LINK && Date.now() < H.LINK.exp ? H.LINK : null;
     return `<section class="card" id="account"><h3>${t('acc.title')}</h3>
       <p>${t('acc.as', { n: esc(AC.name) })}</p>
       <p class="muted small">${H.syncing ? t('acc.syncing') : AC.dirty ? t('acc.pending') : AC.last ? t('acc.synced', { when: fmtDate(new Date(AC.last), true) }) : ''}</p>
       <button class="btn small" data-action="acc-sync">${t('acc.syncNow')}</button>
       ${creds.length ? `<h4>${t('acc.passkeys')}</h4>${creds.map((c) => `<div class="row"><span class="ico">🔑</span><span class="grow"><span class="lbl">${esc(c.label || t('acc.passkey'))}</span>
-        <span class="sub">${fmtDate(new Date(c.created))}</span></span>${creds.length > 1 ? `<button class="x" data-action="acc-pkdel" data-id="${esc(c.id)}" aria-label="${t('common.delete')}">×</button>` : ''}</div>`).join('')}` : ''}
-      <button class="btn" data-action="acc-addkey">${t('acc.addKey')}</button>
-      <p class="muted small">${t('acc.addKeyHint')}</p>
+        <span class="sub">${fmtDate(new Date(c.created))}</span></span>${creds.length > 1 || uname ? `<button class="x" data-action="acc-pkdel" data-id="${esc(c.id)}" aria-label="${t('common.delete')}">×</button>` : ''}</div>`).join('')}` : ''}
+      ${canPasskey() ? `<button class="btn" data-action="acc-addkey">${t('acc.addKey')}</button>
+      <p class="muted small">${t('acc.addKeyHint2')}</p>` : ''}
+      <h4>${t('acc.linkTitle')}</h4>
+      ${L ? (L.used ? `<p class="lkdone">✓ ${t('acc.linkUsed')}</p>` : `<div class="lkcode" aria-label="${L.code}">${L.code.slice(0, 3)} ${L.code.slice(3)}</div>
+        <p class="muted small center" id="lktime">${t('acc.linkLeft', { t: '5:00' })}</p><p class="muted small">${t('acc.linkThere')}</p>`)
+        : `<p class="muted small">${t('acc.linkText')}</p>`}
+      ${L && !L.used ? '' : `<button class="btn" data-action="acc-link">🔢 ${t('acc.linkBtn')}</button>`}
+      <h4>${t('acc.pwTitle')}</h4>
+      ${H.ME ? `<p class="muted small">${uname ? t('acc.pwIs', { u: esc(uname) }) : t('acc.pwNone')}</p>
+      <details class="alt"><summary>${t(uname ? 'acc.pwChange' : 'acc.pwSetBtn')}</summary>
+        <form id="pwset" class="stack" onsubmit="return false">
+          <input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" value="${esc(uname || '')}" placeholder="${t('acc.userNew')}">
+          <input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="${t('acc.pwNew')}">
+          <button class="btn primary" data-action="acc-pwset">${t('common.save')}</button></form></details>
+      ${uname && creds.length ? `<button class="btn ghost small" data-action="acc-pwdel">${t('acc.pwDel')}</button>` : ''}` : ''}
       ${AC.admin ? `<a class="btn" href="#/inbox">${t('msg.inbox')}</a>` : ''}
       <button class="btn ghost" data-action="acc-logout">${t('acc.logout')}</button>
       <button class="btn ghost danger" data-action="acc-delete">${t('acc.delete')}</button></section>`;
@@ -1262,7 +1363,7 @@
         <div class="card hero"><div class="logo">∑</div><p>${t('ob.welcome.text')}</p></div>
         <label class="field">${t('ob.lang')}${langSelect()}</label>
         <a class="btn primary" href="#/welcome/2">${t('common.next')}</a>
-        ${canPasskey() ? (prefetchLogin(), '') : ''}${canPasskey() ? `<button class="btn" data-action="acc-login-welcome">${t('acc.haveAccount')}</button><p class="small center"><a href="${OLD_LOGIN}">${t('mv.oldLogin')}</a></p>` : ''}
+        ${canPasskey() ? (prefetchLogin(), '') : ''}${H.PUSH_URL ? `<a class="btn" href="#/login">${t('acc.haveAccount')}</a>` : ''}
         <label class="btn ghost file">${t('ob.import')}<input type="file" accept="application/json,.json" data-change="import"></label>`, { noTabs: true });
     } else if (step === 2) {
       layout(t('ob.sem.title'), `${steps(2)}<p class="muted">${t('ob.sem.text')}</p>
@@ -1902,6 +2003,12 @@
       case 'acc-login-welcome': accLogin(true); break;
       case 'acc-sync': AC.dirty = AC.dirty || false; syncNow().then(() => keep(render)); keep(render); break;
       case 'acc-addkey': accAddPasskey(); break;
+      case 'acc-code': accLogin(!!el.dataset.w, codeLogin); break;
+      case 'acc-pwlogin': accLogin(!!el.dataset.w, pwLogin); break;
+      case 'acc-pwnew': pwRegister(); break;
+      case 'acc-pwset': pwSet(); break;
+      case 'acc-pwdel': pwDel(); break;
+      case 'acc-link': linkStart(); break;
       case 'acc-pkdel': if (confirm(t('acc.pkdelQ'))) api('/me/passkey-del', { id }).then(() => { H.ME = null; keep(render); }); break;
       case 'acc-logout': accLogout(); break;
       case 'acc-delete': accDelete(); break;
@@ -1991,6 +2098,7 @@
       case 'offline': return viewOffline();
       case 'contact': return viewContact(decodeURIComponent(arg || ''));
       case 'inbox': return viewInbox();
+      case 'login': return viewLogin();
       default: return viewCourses();
     }
   }

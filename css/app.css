@@ -307,3 +307,14 @@ blockquote { border-radius: 0; background: var(--tint); }
 .card.upd h3 { margin-top: 0; }
 .card.upd .btn.block { width: 100%; margin: 6px 0 10px; }
 .card.upd a.small { display: inline-block; }
+
+/* 0.9.7: accesso con codice o password */
+details.alt { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+details.alt > summary { cursor: pointer; font-weight: 600; }
+details.alt[open] > summary { margin-bottom: 8px; }
+details.alt .btn { margin-top: 6px; }
+input.code { font-size: 1.6rem; letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums; }
+.lkcode { font-size: 2.4rem; font-weight: 700; letter-spacing: .12em; text-align: center; font-variant-numeric: tabular-nums;
+  padding: 12px; margin: 8px 0 4px; border-radius: 12px; background: var(--tint); color: var(--eth); }
+.lkdone { font-weight: 600; color: var(--ok, #2e7d32); }
+.center { text-align: center; }
