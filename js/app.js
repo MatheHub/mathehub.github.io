@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.5';
+  const VERSION = '0.9.6';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1171,6 +1171,20 @@
           || `<p class="muted small">${t(m.done ? 'msg.doneNoReply' : 'msg.waiting')}</p>`}</div>`).join('')}</section>` : ''}`,
       { tab: 'more', back: cid ? '#/course/' + encodeURIComponent(cid) : '#/more' });
   }
+  async function sendUpdReq(btn, id) {
+    const c = course(id), cu = custom(id), ix = idx(id);
+    if (!c || !confirm(t('upd.confirm', { c: c.title }))) return;
+    const info = [t('upd.msg', { c: c.title }), c.site ? t('upd.site', { u: c.site }) : t('upd.noSite'),
+      t('upd.state', { f: ix ? ix.files.length : 0, s: cu.series.length, d: ix && ix.checked ? fmtDate(new Date(ix.checked), true) : '–' }),
+      `${term().semkez} · v${VERSION}`].join('\n');
+    const sub = await pushSub().catch(() => null);
+    btn.disabled = true;
+    const [st] = await api('/msg', { thread: thread(), kind: 'course', courseId: id, course: c.title + (c.number ? ' (' + c.number + ')' : ''),
+      text: info, contact: '', lang: H.lang, ver: VERSION, endpoint: sub ? sub.endpoint : '' }).catch(() => [0]);
+    btn.disabled = false;
+    if (st !== 200) { alert(t(st === 429 ? 'msg.wait' : 'msg.err')); return; }
+    cu.updReq = Date.now(); save(); loadMsgs(true); keep(render);
+  }
   async function sendMsg(btn) {
     const d = formData('msgform');
     if (!(d.text || '').trim()) { document.querySelector('#msgform textarea').reportValidity(); return; }
@@ -1461,9 +1475,13 @@
             <input name="label" placeholder="${t('c.linkLabel')}" required>
             <input name="url" type="url" inputmode="url" placeholder="${t('c.linkUrl')}" required>
             <button class="btn" data-action="link-add" data-id="${id}">${t('common.save')}</button></form></details></section>
-      <div data-pane="ov"><a class="btn ghost" href="#/contact/${encodeURIComponent(id)}">${t('msg.reportCourse')}</a>
-      <button class="btn ghost danger" data-action="course-remove" data-id="${id}">${t('c.removeCourse')}</button></div>`;
-    layout(c.title, tabs + `<div class="panes" data-tab="${tab}">${page}</div>`, { back: '#/courses', tab: 'courses', cc: ccol(id), mono: mono(c.title) });
+      <div data-pane="ov"><button class="btn ghost danger" data-action="course-remove" data-id="${id}">${t('c.removeCourse')}</button></div>`;
+    const ur = cu.updReq, urRecent = ur && Date.now() - ur < 864e5;
+    const updCard = `<section class="card upd"><h3>${t('upd.title')}</h3>
+      <p class="muted small">${urRecent ? t('upd.sent', { when: fmtDate(new Date(ur), true) }) : t('upd.text')}</p>
+      <button class="btn ${urRecent ? '' : 'primary'} block" data-action="upd-req" data-id="${id}" ${urRecent ? 'disabled' : ''}>🔄 ${t(urRecent ? 'upd.btnSent' : 'upd.btn')}</button>
+      <a class="small" href="#/contact/${encodeURIComponent(id)}">${t('upd.write')}</a></section>`;
+    layout(c.title, tabs + `<div class="panes" data-tab="${tab}">${page}</div>${updCard}`, { back: '#/courses', tab: 'courses', cc: ccol(id), mono: mono(c.title) });
     document.querySelectorAll('.panes > [data-pane]').forEach((el) => { if (el.dataset.pane !== tab) el.remove(); });
     if (!document.querySelector('.panes > *')) $main().insertAdjacentHTML('beforeend', `<p class="card muted">${t('c.tabEmpty')}</p>`);
   }
@@ -1888,6 +1906,7 @@
       case 'acc-logout': accLogout(); break;
       case 'acc-delete': accDelete(); break;
       case 'msg-send': sendMsg(el); break;
+      case 'upd-req': sendUpdReq(el, id); break;
       case 'msg-reply': case 'msg-done': case 'msg-del': case 'msg-pushme': inboxAct(a, id, el); break;
       case 'push-on': pushOn(); break;
       case 'push-off': pushOff(); break;

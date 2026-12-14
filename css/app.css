@@ -301,3 +301,9 @@ blockquote { border-radius: 0; background: var(--tint); }
 .card.moved { border-color: var(--eth); background: var(--tint); }
 .card.moved ol { padding-left: 20px; margin: 8px 0 12px; }
 .card.moved li { margin-bottom: 8px; }
+
+/* 0.9.6: richiesta di aggiornamento della pagina del corso */
+.card.upd { margin-top: 18px; border-style: dashed; text-align: center; }
+.card.upd h3 { margin-top: 0; }
+.card.upd .btn.block { width: 100%; margin: 6px 0 10px; }
+.card.upd a.small { display: inline-block; }

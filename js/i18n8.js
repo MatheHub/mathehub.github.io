@@ -160,3 +160,41 @@ Object.assign(window.HUB.STRINGS.en, {
   'ns.confirm': 'Start {term} (semester {n})? Your current courses leave the Courses page, but their pages, series and points stay saved. Best done after your exams.',
   'ns.banner': '{term} has arrived. When you are done with your exams, move to the new semester: you get the right courses with new times and sites.',
 });
+
+/* Richiesta di aggiornamento della pagina del corso */
+Object.assign(window.HUB.STRINGS.it, {
+  'upd.title': 'Manca qualcosa in questa pagina?',
+  'upd.text': 'Serie, soluzioni, file, orari o regole del bonus non aggiornati? Con un tocco mandi la richiesta: il sito del corso viene ricontrollato e la pagina sistemata. La risposta arriva in «Scrivi a Mathe Hub».',
+  'upd.btn': 'Chiedi di aggiornare la pagina',
+  'upd.btnSent': 'Richiesta inviata',
+  'upd.sent': 'Richiesta inviata ({when}). Riceverai la risposta in «Scrivi a Mathe Hub»; puoi rimandarla tra un giorno.',
+  'upd.write': 'Vuoi spiegare cosa manca? Scrivi un messaggio',
+  'upd.confirm': 'Mandare la richiesta di aggiornare la pagina di {c}?',
+  'upd.msg': '🔄 Richiesta di aggiornare la pagina del corso {c}.',
+  'upd.site': 'Sito: {u}', 'upd.noSite': 'Sito: nessuno nell\'app',
+  'upd.state': 'Nell\'app: {f} file, {s} serie · ultimo controllo del sito: {d}',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'upd.title': 'Fehlt etwas auf dieser Seite?',
+  'upd.text': 'Serien, Lösungen, Dateien, Zeiten oder Bonusregeln nicht aktuell? Mit einem Tipp schickst du die Anfrage: Die Kurswebseite wird neu geprüft und die Seite korrigiert. Die Antwort kommt in «Mathe Hub schreiben».',
+  'upd.btn': 'Aktualisierung der Seite anfragen',
+  'upd.btnSent': 'Anfrage gesendet',
+  'upd.sent': 'Anfrage gesendet ({when}). Die Antwort kommt in «Mathe Hub schreiben»; erneut senden kannst du in einem Tag.',
+  'upd.write': 'Willst du erklären, was fehlt? Schreib eine Nachricht',
+  'upd.confirm': 'Anfrage senden, die Seite von {c} zu aktualisieren?',
+  'upd.msg': '🔄 Anfrage, die Kursseite {c} zu aktualisieren.',
+  'upd.site': 'Webseite: {u}', 'upd.noSite': 'Webseite: keine in der App',
+  'upd.state': 'In der App: {f} Dateien, {s} Serien · letzte Prüfung der Webseite: {d}',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'upd.title': 'Something missing on this page?',
+  'upd.text': 'Series, solutions, files, times or bonus rules out of date? One tap sends the request: the course site gets checked again and the page fixed. The reply arrives in «Write to Mathe Hub».',
+  'upd.btn': 'Ask to update this page',
+  'upd.btnSent': 'Request sent',
+  'upd.sent': 'Request sent ({when}). The reply arrives in «Write to Mathe Hub»; you can send it again in a day.',
+  'upd.write': 'Want to explain what is missing? Write a message',
+  'upd.confirm': 'Send a request to update the page of {c}?',
+  'upd.msg': '🔄 Request to update the course page {c}.',
+  'upd.site': 'Site: {u}', 'upd.noSite': 'Site: none in the app',
+  'upd.state': 'In the app: {f} files, {s} series · last site check: {d}',
+});
