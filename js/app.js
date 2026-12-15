@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.9';
+  const VERSION = '0.9.10';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1848,7 +1848,7 @@
       ${AC && AC.admin ? `<a class="row" href="#/inbox"><span class="ico">📥</span><span class="grow lbl">${t('msg.inbox')}</span><span class="chev">›</span></a>` : ''}
       <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
       <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
-      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p>`, { tab: 'more' });
+      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p><p class="muted small center disc">${t('app.disc')}</p>`, { tab: 'more' });
   }
 
   /* Calendario mensile: scadenze, quiz, esami, date ETH, vacanze e (a scelta) lezioni. */
@@ -2138,7 +2138,7 @@
       ${moodleCard()}
       ${pushCard()}
       <button class="btn ghost danger" data-action="reset">${t('set.reset')}</button>
-      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p>`, { tab: 'more', back: '#/more' });
+      <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p><p class="muted small center disc">${t('app.disc')}</p>`, { tab: 'more', back: '#/more' });
   }
 
   async function exportBackup() {

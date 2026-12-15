@@ -121,3 +121,14 @@ Object.assign(window.HUB.STRINGS.en, {
   'm.noSafari': 'Safari doesn\'t open? Copy the address, open it in Safari and continue there.',
   'm.paste': 'Paste and connect', 'm.pasteErr': 'Can\'t read the clipboard: long-press in the field and choose «Paste».',
 });
+
+/* Testi 0.9.10: nota legale in fondo ad «Altro» e «Impostazioni». */
+Object.assign(window.HUB.STRINGS.it, {
+  'app.disc': 'Progetto privato e non ufficiale, senza alcun legame con ETH Zurigo o altre istituzioni. Solo per uso personale e privato. Le informazioni possono essere incomplete o non aggiornate: fanno fede le fonti ufficiali.',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'app.disc': 'Privates, inoffizielles Projekt: nicht mit der ETH Zürich oder anderen Institutionen verbunden oder von ihnen genehmigt. Nur für den persönlichen, privaten Gebrauch. Angaben können unvollständig oder veraltet sein: Massgebend sind die offiziellen Quellen.',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'app.disc': 'Private, unofficial project: not affiliated with or endorsed by ETH Zurich or any other institution. For personal, private use only. Information may be incomplete or out of date: the official sources prevail.',
+});
