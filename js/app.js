@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.8';
+  const VERSION = '0.9.9';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -656,16 +656,23 @@
       await moodleSync(true);
     } catch (e) { MT = null; saveMT(); H.MERR = e.code === 'invalidtoken' ? 'invalidtoken' : 'net'; keep(render); }
   }
+  // Indirizzo per farsi dare la chiave da Moodle (lo stesso finché l'app resta aperta: può servire copiarlo).
+  const mLaunch = () => H.MLAUNCH || (H.MLAUNCH = `${MOODLE}/admin/tool/mobile/launch.php?service=moodle_mobile_app&passport=${Math.floor(Math.random() * 1e9)}&urlscheme=moodlemobile&confirmed=1`);
   function moodleCard() {
-    const st = H.MD.synced ? parseD(H.MD.synced) : null;
+    const st = H.MD.synced ? parseD(H.MD.synced) : null, launch = mLaunch(), iosApp = (isIPhone || isIPad) && isStandalone();
     if (!mOn() || MT.bad) return `<section class="card" id="moodle"><h3>🎓 Moodle</h3>
       ${MT && MT.bad ? `<p class="warn small">${t('m.bad')}</p>` : ''}${H.MERR === 'format' ? `<p class="warn small">${t('m.format')}</p>` : H.MERR === 'invalidtoken' ? `<p class="warn small">${t('m.invalid')}</p>` : H.MERR === 'net' ? `<p class="warn small">${t('m.net')}</p>` : ''}
       <p class="small">${t('m.intro')}</p>
-      <ol class="small"><li>${t('m.s1')}</li><li>${t('m.s2')}</li><li>${t('m.s3')}</li><li>${t('m.s4')}</li></ol>
-      ${linkRow(t('m.keys'), `${MOODLE}/admin/tool/mobile/launch.php?service=moodle_mobile_app&passport=${Math.floor(Math.random() * 1e9)}&urlscheme=moodlemobile&confirmed=1`, 'moodle-app2.let.ethz.ch', '🔑')}
+      ${iosApp ? `<ol class="small"><li>${t('m.i1')}</li><li>${t('m.s2')}</li><li>${t('m.s3')}</li><li>${t('m.i4')}</li></ol>
+      <a class="row link" href="x-safari-${esc(launch)}"><span class="ico">🧭</span><span class="grow"><span class="lbl">${t('m.safari')}</span><span class="sub">moodle-app2.let.ethz.ch</span></span><span class="chev">›</span></a>
+      <p class="muted small">${t('m.noSafari')} <button type="button" class="linkbtn" data-action="m-copyurl">📋 ${t('m.copyUrl')}</button></p>
+      ${H.MCOPIED ? `<p class="small ok">✅ ${t('m.copied')}</p>` : ''}`
+      : `<ol class="small"><li>${t('m.s1')}</li><li>${t('m.s2')}</li><li>${t('m.s3')}</li><li>${t('m.s4')}</li></ol>
+      ${linkRow(t('m.keys'), launch, 'moodle-app2.let.ethz.ch', '🔑')}`}
       <form id="moodleform" class="stack" onsubmit="return false">
         <input name="token" type="password" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('m.ph')}" required>
-        <button class="btn primary" data-action="moodle-connect">${t('m.connect')}</button></form>
+        ${navigator.clipboard && navigator.clipboard.readText ? `<button type="button" class="btn primary" data-action="moodle-paste">📋 ${t('m.paste')}</button>` : ''}
+        <button class="btn ${navigator.clipboard && navigator.clipboard.readText ? '' : 'primary'}" data-action="moodle-connect">${t('m.connect')}</button></form>
       <p class="muted small">🔒 ${t('m.safe')}</p></section>`;
     return `<section class="card" id="moodle"><h3>🎓 Moodle</h3>
       <p>✅ ${t('m.on', { n: esc(MT.name || '') })}</p>
@@ -2020,14 +2027,12 @@
       <p class="muted small center">${t('cam.source', { d: fmtDate(parseD(C.updated)) })}</p>`, { tab: 'more', back: '#/more' });
 
     const el = document.getElementById('cmap'), V = H.CAMVIEW && H.CAMVIEW.area === area ? H.CAMVIEW : null;
-    const m = H.map(el, { lat: 47.3764, lon: 8.548, zoom: 16, markers: campusMarkers(C, area), onTap: (id) => camSelect(id, m),
+    const m = H.map(el, { lat: 47.3764, lon: 8.548, zoom: 16, markers: campusMarkers(C, area), onTap: (id) => camSelect(id, m), onMove: () => { if (H.CAMMAP === m) H.CAMVIEW = Object.assign(m.view(), { area }); },
       onLocErr: () => alert(t('cam.locErr')) });
     if (V) m.setView(V.lat, V.lon, V.zoom);
     else if (CAMHOME[area]) m.setView(...CAMHOME[area]);
     else m.fit(C.buildings.filter((b) => b.ar === area && b.c !== 'HNE'), 16);
     H.CAMMAP = m; H.CAMVIEW = null;
-    const save = () => { H.CAMVIEW = Object.assign(m.view(), { area }); };
-    el.addEventListener('pointerup', save); el.addEventListener('wheel', save);
     if (H.CAMSEL) camSelect(H.CAMSEL, m);
     const inp = document.getElementById('camq'); let tm = null;
     inp.addEventListener('input', () => { H.CAMQ = inp.value; clearTimeout(tm); tm = setTimeout(() => campusSearch(inp.value), 250); });
@@ -2291,6 +2296,12 @@
       case 'push-off': pushOff(); break;
       case 'push-test': pushTest(); break;
       case 'moodle-sync': moodleSync(true); break;
+      case 'm-copyurl': navigator.clipboard.writeText(mLaunch()).then(() => { H.MCOPIED = true; keep(render); }, () => prompt(t('m.copyUrl'), mLaunch())); return;
+      case 'moodle-paste': navigator.clipboard.readText().then((txt) => {
+        const f = document.querySelector('#moodleform [name=token]'); if (f) f.value = txt || '';
+        if (!(txt || '').trim()) { alert(t('m.pasteErr')); return; }
+        el.disabled = true; el.textContent = '⏳'; moodleConnect(txt);
+      }, () => alert(t('m.pasteErr'))); return;
       case 'moodle-off': if (confirm(t('m.offConfirm'))) { MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); H.MERR = ''; render(); } break;
       case 'dismiss-install': S.installDismissed = true; save(); render(); break;
     }

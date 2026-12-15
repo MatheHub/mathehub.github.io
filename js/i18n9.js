@@ -98,3 +98,26 @@ Object.assign(window.HUB.STRINGS.en, {
   'lib.gess': 'GESS Library', 'lib.gess.d': 'staffed 9–17, «Open Library» before and after',
   'lib.bau': 'Architecture and Civil Engineering Library', 'lib.bau.d': 'with the language Self-Access Centre (SLZ)',
 });
+
+/* Testi 0.9.9: collegare Moodle dall'app installata su iPhone/iPad (la finestra interna non lascia copiare il link). */
+Object.assign(window.HUB.STRINGS.it, {
+  'm.i1': 'Tocca «Apri in Safari»: la pagina di Moodle si apre in Safari, dove il link si può copiare (nella finestra interna dell\'app no). Fai il login ETH.',
+  'm.i4': 'Torna nell\'app Mathe Hub e tocca «Incolla e collega» (o incolla il link nel campo).',
+  'm.safari': 'Apri in Safari', 'm.copyUrl': 'Copia l\'indirizzo', 'm.copied': 'Indirizzo copiato: aprilo in Safari, incollalo nella barra in alto e continua dal passo 2.',
+  'm.noSafari': 'Safari non si apre? Copia l\'indirizzo, aprilo in Safari e continua da lì.',
+  'm.paste': 'Incolla e collega', 'm.pasteErr': 'Non riesco a leggere gli appunti: tieni premuto nel campo e scegli «Incolla».',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'm.i1': 'Tippe auf «In Safari öffnen»: Die Moodle-Seite öffnet sich in Safari, wo man den Link kopieren kann (im internen Fenster der App nicht). Melde dich mit dem ETH-Login an.',
+  'm.i4': 'Geh zurück in die App Mathe Hub und tippe auf «Einfügen und verbinden» (oder füge den Link ins Feld ein).',
+  'm.safari': 'In Safari öffnen', 'm.copyUrl': 'Adresse kopieren', 'm.copied': 'Adresse kopiert: Öffne Safari, füge sie oben in die Adressleiste ein und mach bei Schritt 2 weiter.',
+  'm.noSafari': 'Safari öffnet sich nicht? Kopiere die Adresse, öffne sie in Safari und mach dort weiter.',
+  'm.paste': 'Einfügen und verbinden', 'm.pasteErr': 'Die Zwischenablage lässt sich nicht lesen: Halte im Feld gedrückt und wähle «Einsetzen».',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'm.i1': 'Tap «Open in Safari»: the Moodle page opens in Safari, where the link can be copied (not in the app\'s built-in window). Log in with your ETH account.',
+  'm.i4': 'Go back to the Mathe Hub app and tap «Paste and connect» (or paste the link into the field).',
+  'm.safari': 'Open in Safari', 'm.copyUrl': 'Copy the address', 'm.copied': 'Address copied: open Safari, paste it into the address bar and continue from step 2.',
+  'm.noSafari': 'Safari doesn\'t open? Copy the address, open it in Safari and continue there.',
+  'm.paste': 'Paste and connect', 'm.pasteErr': 'Can\'t read the clipboard: long-press in the field and choose «Paste».',
+});
