@@ -516,6 +516,14 @@
       "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
+      "title": "Serie 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-1151-00L/ex/Serie13.pdf",
+      "cat": "series",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
+    },
+    {
       "title": "Quiz 1",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-1151-00L/quiz/Quiz01.pdf",
       "cat": "other",
@@ -750,6 +758,12 @@
       "label": "Serie 12",
       "due": "2026-12-16T23:59",
       "file": "https://metaphor.ethz.ch/x/2026/hs/401-1151-00L/ex/Serie12.pdf"
+    },
+    {
+      "n": 13,
+      "label": "Serie 13",
+      "due": "2027-02-17T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-1151-00L/ex/Serie13.pdf"
     }
   ],
   "bonusText": [
@@ -757,7 +771,7 @@
     "Im Herbstemester wird \\(\\small{9}\\)-mal und im Frühlingssemester wird \\(\\small{8}\\)-mal ein Quiz durchgeführt. Jeder Quiz gibt \\(\\small{1}\\) Punkt und Sie können in jedem Semester bis zu \\(\\small{5}\\) Punkte aus den Quiz sammeln. Bezeichnet \\(\\small{P}\\) die Anzahl der Punkte, welche Sie in beiden Semestern gesamelt haben, also \\(\\small{0\\leq P\\leq 10}\\), so ist Ihr Notenbonus definiert durch \\(\\small{P\\cdot 0.025}\\), der maximale Notenbonus beträgt somit \\(\\small{0.25}\\). Ihr Notenbonus wird dann (ohne Rundung) zur ungerundeten Note Ihrer Schlussprüfung addiert."
   ],
   "ok": true,
-  "checked": "2026-12-14T07:54:41Z",
+  "checked": "2026-12-15T06:39:28Z",
   "groups": [
     {
       "day": "fri",

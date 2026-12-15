@@ -2151,16 +2151,6 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
-      "title": "Integrale zum Üben",
-      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Integrale+zum+%C3%9Cben.pdf",
-      "cat": "ta",
-      "section": "Übungsgruppen",
-      "folder": "Janis Wiederkehr",
-      "modified": "2026-12-13T10:43:48Z",
-      "login": false,
-      "firstSeen": "2026-12-13T14:15:01Z"
-    },
-    {
       "title": "Mathematische Symbole",
       "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=Mathematische+Symbole.pdf",
       "cat": "ta",
@@ -2289,6 +2279,26 @@
       "modified": "2026-12-09T16:40:14Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "ÜS 13 Pruefung HS24",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+13+Pruefung+HS24.pptx",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-12T18:31:28Z",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
+    },
+    {
+      "title": "ÜS 13 Prüfung HS24 (Musterlösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+13+Pr%C3%BCfung+HS24+%28Musterl%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2025-03-04T16:03:38Z",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
     },
     {
       "title": "ÜS 2 Dienstag",
@@ -2449,16 +2459,6 @@
       "modified": "2026-11-20T10:34:40Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
-    },
-    {
-      "title": "Integrale zum Üben (mit Lösung)",
-      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FNotizen+mit+L%C3%B6sungen&files=Integrale+zum+%C3%9Cben+%28mit+L%C3%B6sung%29.pdf",
-      "cat": "ta",
-      "section": "Übungsgruppen",
-      "folder": "Janis Wiederkehr / Notizen mit Lösungen",
-      "modified": "2026-12-13T10:44:19Z",
-      "login": false,
-      "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
       "title": "ÜS 1 Dienstag (mit Lösung)",
@@ -2821,6 +2821,46 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Extra Übungen (Analysis I)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FWeitere+Aufgaben&files=Extra+%C3%9Cbungen+%28Analysis+I%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Weitere Aufgaben",
+      "modified": "2026-12-11T13:15:42Z",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
+    },
+    {
+      "title": "Extra Übungen Sol (Analysis I)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FWeitere+Aufgaben&files=Extra+%C3%9Cbungen+Sol+%28Analysis+I%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Weitere Aufgaben",
+      "modified": "2026-12-11T13:15:42Z",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
+    },
+    {
+      "title": "Integrale zum Üben (mit Lösung)",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FWeitere+Aufgaben&files=Integrale+zum+%C3%9Cben+%28mit+L%C3%B6sung%29.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Weitere Aufgaben",
+      "modified": "2026-12-13T10:44:19Z",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
+    },
+    {
+      "title": "Integrale zum Üben",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2FWeitere+Aufgaben&files=Integrale+zum+%C3%9Cben.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr / Weitere Aufgaben",
+      "modified": "2026-12-13T10:43:48Z",
+      "login": false,
+      "firstSeen": "2026-12-15T06:39:28Z"
+    },
+    {
       "title": "1. Mengen, Funktionen, Relationen, Beweise",
       "url": "https://polybox.ethz.ch/index.php/s/yibxsXL5r5gTwBr/download?path=%2F&files=1.+Mengen%2C+Funktionen%2C+Relationen%2C+Beweise.pdf",
       "cat": "ta",
@@ -3108,7 +3148,7 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-14T17:00:38Z",
+  "checked": "2026-12-15T06:39:28Z",
   "groups": [
     {
       "day": "tue",
