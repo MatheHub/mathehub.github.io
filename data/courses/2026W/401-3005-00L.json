@@ -92,7 +92,7 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
-      "title": "NEW these guidelines",
+      "title": "these guidelines",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assignments/paper_8.pdf",
       "cat": "series",
       "section": "Writing assignments",
@@ -372,6 +372,94 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "The Brouwer Fixed Point Theorem",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Brouwer_Panna_Schnitzer.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "From Grids to Games: The Brouwer Fixed Point Theorem",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Brouwer_Sofia_Ottoboni.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Brouwer’s Fixed-Point Theorem",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Brouwer_Tarek_Souissi.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Not Burnside’s Lemma -- Counting Orbits with Group Actions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Burnside_Fabian_Schmid.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "(Not) Burnside's Lemma and Its Applications in Chemistry",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Burnside_Julian_Gebal.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Cauchy’s Integral Formula",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Cauchy_Anonymous1.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Cauchy's Integral Formula: History, Proof, and Applications",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Cauchy_Anonymous2.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Cauchy’s Integral Formula",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Cauchy_Nicolas_Jaekel.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "The Gaussian Function and Integral",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Gauss_Anonymous.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Lagrange’s Theorem",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Lagrange_Ana_Torre.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Turning a Needle in No Area -- An Introduction to the Kakeya Conjecture",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/models/Paper_6_Wang_Lise_Hemery.pdf",
+      "cat": "other",
+      "section": "Assistance",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
       "title": "AMS LaTeX documentation",
       "url": "https://www.ams.org/arc/tex/amsmath/amsldoc.pdf",
       "cat": "other",
@@ -563,7 +651,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-16T04:19:53Z",
   "groups": [
 
   ],

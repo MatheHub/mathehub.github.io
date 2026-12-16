@@ -896,7 +896,7 @@
       "cat": "ta",
       "section": "Übungsgruppen",
       "folder": "David Dvoretsky",
-      "modified": "2026-12-12T13:08:52Z",
+      "modified": "2026-12-15T12:52:01Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
     },
@@ -1109,6 +1109,16 @@
       "modified": "2026-12-10T09:27:10Z",
       "login": false,
       "firstSeen": "2026-12-14T17:00:38Z"
+    },
+    {
+      "title": "Michaels",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2FExtras&files=Michaels.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Extras",
+      "modified": "2026-11-14T12:51:27Z",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
     },
     {
       "title": "Serie01_Aufgabe_6b",
@@ -1461,6 +1471,26 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "12_Differentialgleichungen_Lösung",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=12_Differentialgleichungen_L%C3%B6sung.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-12-15T09:53:08Z",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "13_Uneigentliche Integrale_Taylor_Epsilon Beweise",
+      "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=13_Uneigentliche+Integrale_Taylor_Epsilon+Beweise.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Felix Zechner / Übungen",
+      "modified": "2026-12-15T09:51:17Z",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
       "title": "1_Funktionen_Grundbegriffe_Lösung",
       "url": "https://polybox.ethz.ch/index.php/s/FqrY46mC4DEssRK/download?path=%2F%C3%9Cbungen&files=1_Funktionen_Grundbegriffe_L%C3%B6sung.pdf",
       "cat": "ta",
@@ -1796,7 +1826,7 @@
       "cat": "ta",
       "section": "Übungsgruppen",
       "folder": "Toprak Erakay",
-      "modified": "2024-01-20T13:05:53Z",
+      "modified": "2026-12-15T14:39:58Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
     },
@@ -2011,12 +2041,32 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Exercises_Last_Week_AnalysisI",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=Exercises_Last_Week_AnalysisI.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
+      "modified": "2026-12-15T11:44:33Z",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
+      "title": "Formelsammlung-Analysis1",
+      "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=Formelsammlung-Analysis1.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
+      "modified": "2026-12-15T14:39:00Z",
+      "login": false,
+      "firstSeen": "2026-12-16T04:19:53Z"
+    },
+    {
       "title": "TippszurPruefungsvorbereitung",
       "url": "https://polybox.ethz.ch/index.php/s/LggbtScYgpNKEqe/download?path=%2FPruefungsvorbereitung&files=TippszurPruefungsvorbereitung.md",
       "cat": "ta",
       "section": "Übungsgruppen",
       "folder": "Mattis Franz Harling / Pruefungsvorbereitung",
-      "modified": "2026-12-09T11:34:55Z",
+      "modified": "2026-12-15T15:24:58Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
     },
@@ -2971,22 +3021,12 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
-      "title": "Analysis_1_jhassler_english",
-      "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2F&files=Analysis_1_jhassler_english.pdf",
-      "cat": "ta",
-      "section": "Übungsgruppen",
-      "folder": "Jonas Hassler",
-      "modified": "2026-11-30T09:45:26Z",
-      "login": false,
-      "firstSeen": "2026-12-13T10:17:02Z"
-    },
-    {
       "title": "Analysis_1_jhassler_german",
       "url": "https://polybox.ethz.ch/index.php/s/os7nLoP3YpZrEtb/download?path=%2F&files=Analysis_1_jhassler_german.pdf",
       "cat": "ta",
       "section": "Übungsgruppen",
       "folder": "Jonas Hassler",
-      "modified": "2026-11-30T09:45:20Z",
+      "modified": "2026-12-15T14:44:59Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
     },
@@ -3148,7 +3188,7 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-15T06:39:28Z",
+  "checked": "2026-12-16T04:19:53Z",
   "groups": [
     {
       "day": "tue",
