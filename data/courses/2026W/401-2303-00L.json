@@ -694,6 +694,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Übung 1.12.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+1.12.2026.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "L. Guatibonza Merino",
+      "modified": "2026-12-16T10:57:54Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
       "title": "Übung 13.10.2026",
       "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+13.10.2026.pdf",
       "cat": "ta",
@@ -702,6 +712,16 @@
       "modified": "2026-10-20T11:15:19Z",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
+    },
+    {
+      "title": "Übung 15.12.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+15.12.2026.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "L. Guatibonza Merino",
+      "modified": "2026-12-16T11:00:04Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
     },
     {
       "title": "Übung 17.11.2026",
@@ -744,6 +764,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Übung 27.10.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+27.10.2026.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "L. Guatibonza Merino",
+      "modified": "2026-12-16T11:01:09Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
       "title": "Übung 29.09.2026",
       "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+29.09.2026.pdf",
       "cat": "ta",
@@ -762,6 +792,26 @@
       "modified": "2026-11-24T14:31:21Z",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
+    },
+    {
+      "title": "Übung 30.09.2025 (last year's notes on Möbiustransformationen)",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+30.09.2025+%28last+year%27s+notes+on+M%C3%B6biustransformationen%29.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "L. Guatibonza Merino",
+      "modified": "2026-12-16T10:59:20Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
+      "title": "Übung 8.12.2026",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FL.+Guatibonza+Merino&files=%C3%9Cbung+8.12.2026.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "L. Guatibonza Merino",
+      "modified": "2026-12-16T10:58:00Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
     },
     {
       "title": "Woche_2",
@@ -1172,6 +1222,16 @@
       "modified": "2026-12-09T12:26:02Z",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
+    },
+    {
+      "title": "Hints S12",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni%2FHints&files=Hints+S12.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "A. Compagnoni/Hints",
+      "modified": "2026-12-16T10:13:12Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
     },
     {
       "title": "Hints S2",
@@ -1602,7 +1662,7 @@
     "Problem sets will be uploaded on Wednesdays after the week's lectures and will be due the Friday (2.00pm) of the following week. Upload your solutions before the corresponding deadline using the SAM-up tool (please ensure your solutions are uploaded into the correct file). In each problem set there will be two starred exercises, each of which can provide up to 1 point. Points will be awarded by the TAs in case of correct solutions or of significant work. At the end of the semester, students who gained a sufficient amount of points (8+) will be eligible for a bonus on the final grade of the exam, up to 0.25. Please ensure your submitted work is legible!"
   ],
   "ok": true,
-  "checked": "2026-12-16T04:19:53Z",
+  "checked": "2026-12-16T17:14:27Z",
   "groups": [
     {
       "day": "tue",

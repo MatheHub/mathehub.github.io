@@ -204,6 +204,14 @@
       "section": "Exercise Sheets",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solution 12",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3913-01L/ex/Solution12.pdf",
+      "cat": "solutions",
+      "section": "Exercise Sheets",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
     }
   ],
   "series": [
@@ -287,15 +295,16 @@
     {
       "n": 12,
       "label": "Exercise sheet 12",
-      "due": "2026-12-09T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3913-01L/ex/Series12.pdf"
+      "due": "2026-12-16T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3913-01L/ex/Series12.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3913-01L/ex/Solution12.pdf"
     }
   ],
   "bonusText": [
 
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-16T17:14:27Z",
   "groups": [
 
   ],

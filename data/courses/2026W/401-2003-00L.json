@@ -276,6 +276,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "13: modules, algebras",
+      "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=13%3A+modules%2C+algebras.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Marvin Ernst",
+      "modified": "2026-12-16T16:56:54Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
       "title": "1: ideals, ring homomorphisms",
       "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=1%3A+ideals%2C+ring+homomorphisms.pdf",
       "cat": "ta",
@@ -286,14 +296,14 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
-      "title": "2: unit group, subrings, integral domains, field of fraction, category theory",
-      "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=2%3A+unit+group%2C+subrings%2C+integral+domains%2C+field+of+fraction%2C+category+theory.pdf",
+      "title": "2: unit group, subrings, integral domains, field of fractions, category theory",
+      "url": "https://polybox.ethz.ch/index.php/s/wEJ3HSQyQdwtmXw/download?path=%2F&files=2%3A+unit+group%2C+subrings%2C+integral+domains%2C+field+of+fractions%2C+category+theory.pdf",
       "cat": "ta",
       "section": "Weekly material and assignments",
       "folder": "Marvin Ernst",
       "modified": "2026-09-30T19:29:22Z",
       "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
+      "firstSeen": "2026-12-16T17:14:27Z"
     },
     {
       "title": "3: ring of polynomials, quotient rings",
@@ -382,16 +392,6 @@
       "section": "Weekly material and assignments",
       "folder": "Marvin Ernst",
       "modified": "2026-11-11T16:59:41Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "Geometric-Intuition-Exercise-3",
-      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2F&files=Geometric-Intuition-Exercise-3.md",
-      "cat": "ta",
-      "section": "Weekly material and assignments",
-      "folder": "Pacifico Rodriguez",
-      "modified": "2026-09-22T08:17:12Z",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
     },
@@ -634,6 +634,46 @@
       "modified": "2026-11-19T11:44:27Z",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
+    },
+    {
+      "title": "Geometric-Intuition-Exercise-3",
+      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FOther-Material&files=Geometric-Intuition-Exercise-3.md",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Pacifico Rodriguez / Other-Material",
+      "modified": "2026-09-22T08:17:12Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
+      "title": "Where-I-found-the-pdf-modules-over-PID",
+      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FOther-Material&files=Where-I-found-the-pdf-modules-over-PID.md",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Pacifico Rodriguez / Other-Material",
+      "modified": "2026-12-16T13:42:30Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
+      "title": "list-of-exercises",
+      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FOther-Material&files=list-of-exercises.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Pacifico Rodriguez / Other-Material",
+      "modified": "2026-12-16T12:55:17Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
+    },
+    {
+      "title": "modules-over-PID",
+      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FOther-Material&files=modules-over-PID.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Pacifico Rodriguez / Other-Material",
+      "modified": "2026-12-16T09:55:00Z",
+      "login": false,
+      "firstSeen": "2026-12-16T17:14:27Z"
     },
     {
       "title": "tips-assignemnt-10",
@@ -1253,7 +1293,7 @@
     "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
   ],
   "ok": true,
-  "checked": "2026-12-16T04:19:53Z",
+  "checked": "2026-12-16T17:14:27Z",
   "groups": [
     {
       "day": "wed",
