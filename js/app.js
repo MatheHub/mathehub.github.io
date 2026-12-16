@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.11';
+  const VERSION = '0.9.12';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -224,6 +224,7 @@
   function markVisit(id) {
     if (!course(id)) return;
     const cu = custom(id), ix = idx(id);
+    if (S.wrc && S.wrc.term === S.term) S.wrc.cv[id] = (S.wrc.cv[id] || 0) + 1;
     cu.prevSeen = cu.lastSeen || '';
     cu.lastSeen = new Date().toISOString();
     if (ix) { cu.bonusPrev = cu.bonusSeen || ''; cu.bonusSeen = siteBonusHash(ix); }
@@ -1442,7 +1443,7 @@
       `<div class="card banner"><span>📲 ${t('install.banner')}</span><a href="#/guide">${t('install.how')}</a><button class="x" data-action="dismiss-install" aria-label="close">×</button></div>` : '';
     const cur = H.currentTerm(), nsCard = cur.semkez > S.term && S.onboarded ? `<section class="card moved"><p>${t('ns.banner', { term: t('term.' + cur.kind, { y: cur.year }) })}</p>
       <button class="btn small" data-action="new-sem">${t('set.newSem')}</button></section>` : '';
-    layout(t('courses.title'), `${movedCard()}${nsCard}${banner}
+    layout(t('courses.title'), `${movedCard()}${wrapCard()}${nsCard}${banner}
       <div class="hello"><b class="cap">${new Date().toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="muted small">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</span></div>
       ${['sat', 'sun'].includes(dayKey) ? '' : `<section class="card"><h3>${t('courses.today')} · ${t('day.' + dayKey)}</h3>
         ${today.length ? today.map(slotRow).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
@@ -1842,6 +1843,7 @@
   /* ---------- Altro ---------- */
   function viewMore() {
     layout(t('more.title'), `<section class="card">
+      ${wrapOpen() ? `<a class="row" href="#/wrapped"><span class="ico">🎉</span><span class="grow lbl">${t('wr.more')} · ${esc(term().kind + ' ' + term().year)}</span><span class="chev">›</span></a>` : ''}
       <a class="row" href="#/campus"><span class="ico">🧭</span><span class="grow lbl">${t('cam.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/search"><span class="ico">🔎</span><span class="grow lbl">${t('s.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/offline"><span class="ico">📥</span><span class="grow lbl">${t('o.title')}</span><span class="chev">›</span></a>
@@ -1851,6 +1853,155 @@
       <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
       <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
       <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p><p class="muted small center disc">${t('app.disc')}</p>`, { tab: 'more' });
+  }
+
+  /* ---------- Semester Wrapped: il semestre in numeri, dall'ultimo giorno di lezione ----------
+     Usa solo dati già sul telefono: corsi, orario, serie, bonus, piano dei crediti e un contatore dei giorni d'uso. */
+  const lecPeriod = () => (H.LECTURES || {})[S.term] || null;
+  const wrapOpen = () => { const p = lecPeriod(); return !!p && S.active.length > 0 && ymd(new Date()) >= p[1]; };
+  function wrapCount() {
+    const d = ymd(new Date()); let w = S.wrc;
+    if (!w || w.term !== S.term) w = S.wrc = { term: S.term, days: 0, last: '', cv: {} };
+    if (w.last !== d) { w.days++; w.last = d; save(); }
+  }
+  const lecHours = (a, b) => { const m = (x) => +x.slice(0, 2) * 60 + +x.slice(3, 5); return Math.max(1, Math.round((m(b) - m(a) + 15) / 60)); };
+  function wrapStats() {
+    const p = lecPeriod(), list = S.active.map(course).filter(Boolean), now = new Date();
+    const st = { term: termLabel(), short: term().kind + ' ' + term().year, courses: list, ects: list.reduce((s, c) => s + num(c.ects), 0) };
+    // Orario: ore di lezione ed esercitazione su tutte le settimane del semestre
+    const occ = {}; DAYS.forEach((d) => (occ[d] = 0));
+    if (p) for (let d = parseD(p[0]), e = parseD(p[1]); d <= e; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) { const k = dayKeyOf(d); if (k in occ) occ[k]++; }
+    const perDay = {}, perB = {}, rooms = new Set(); let hours = 0;
+    weekSlots().forEach((x) => {
+      if (!x.start || !x.end) return;
+      const h = lecHours(x.start, x.end), n = h * (occ[x.day] || 0); hours += n; perDay[x.day] = (perDay[x.day] || 0) + h;
+      const r = String(x.room || '').trim(); if (r) { rooms.add(r.toUpperCase()); const b = r.split(/\s+/)[0].toUpperCase(); perB[b] = (perB[b] || 0) + n; }
+    });
+    const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0];
+    st.hours = hours; st.rooms = rooms.size;
+    const bd = top(perDay); if (bd) st.day = { k: bd[0], h: bd[1] };
+    const bb = top(perB); if (bb && hours && /^[A-Z]{1,4}$/.test(bb[0])) st.home = { b: bb[0], pct: Math.round((100 * bb[1]) / hours) };
+    // Serie: quelle già scadute (o senza data), risolte o consegnate, e i punti delle serie corrette
+    let tot = 0, solved = 0, got = 0, max = 0, quiz = 0; const per = [];
+    S.active.forEach((id) => {
+      const cu = custom(id); let g = 0, m = 0;
+      cu.series.forEach((x) => {
+        if (x.due && parseD(x.due) > now) return;
+        tot++; if (['done', 'submitted', 'corrected'].includes(x.status) || filled(x)) solved++;
+        if (filled(x) && num(x.max)) { g += num(x.got); m += num(x.max); }
+      });
+      quiz += (cu.quiz || []).filter((x) => x.status === 'passed').length;
+      got += g; max += m; if (m >= 4) per.push({ id, pct: g / m });
+    });
+    Object.assign(st, { tot, solved, got: Math.round(got * 10) / 10, quiz });
+    const best = per.sort((a, b) => b.pct - a.pct)[0]; if (best && per.length > 1) st.best = { c: course(best.id), pct: Math.round(best.pct * 100) };
+    st.bonus = S.active.map((id) => ({ c: course(id), b: bonusCalc(id).bonus })).filter((x) => x.c && x.b > 0);
+    // Crediti: quelli fatti e quelli dopo gli esami di questo semestre
+    const r = calc(), now2 = r.items.filter((c) => c.planned && !c.done && c.sem === S.semesterNo).reduce((s, c) => s + c.ects, 0);
+    st.cr = { done: r.total.done, after: r.total.done + now2, total: H.TOTAL_MIN };
+    // Uso dell'app (contato da questa versione in poi)
+    const w = S.wrc && S.wrc.term === S.term ? S.wrc : null;
+    if (w && w.days >= 3) { st.days = w.days; const f = top(w.cv || {}); if (f && course(f[0])) st.fav = course(f[0]); }
+    const sess = H.ADMIN.find((a) => /^session/.test(a.id) && a.date >= ymd(now));
+    if (sess) st.sess = parseD(sess.date);
+    return st;
+  }
+  const wn = (n) => `<b class="wr-n" data-n="${n}">${n}</b>`;
+  function wrapSlides(st) {
+    const sl = [], ttl = (c) => esc(c.title.replace(/\s*\(.*\)\s*$/, ''));
+    sl.push(['s0', `<p class="wr-k">${esc(st.term)}</p><h2 class="wr-h">${t('wr.s0.h')}</h2><p class="wr-p">${t('wr.s0.p', { n: S.semesterNo })}</p><p class="wr-tap">${t('wr.tap')}</p>`]);
+    sl.push(['s1', `<p class="wr-k">${t('wr.s1.k')}</p><div class="wr-big">${wn(st.courses.length)}</div><p class="wr-l">${t(st.courses.length === 1 ? 'wr.s1.l1' : 'wr.s1.l')}</p>
+      <div class="wr-chips">${st.courses.map((c) => `<span style="--cc:${ccol(c.id)}"><i>${esc(mono(c.title))}</i>${ttl(c)}</span>`).join('')}</div>
+      ${st.ects ? `<p class="wr-p">${t('wr.s1.p', { n: st.ects })}</p>` : ''}`]);
+    if (st.hours) sl.push(['s2', `<p class="wr-k">${t('wr.s2.k')}</p><div class="wr-big">${wn(st.hours)}</div><p class="wr-l">${t('wr.s2.l')}</p>
+      ${st.rooms ? `<p class="wr-p">${t('wr.s2.rooms', { n: st.rooms })}</p>` : ''}${st.day ? `<p class="wr-p">${t('wr.s2.day', { d: t('day.' + st.day.k), h: st.day.h })}</p>` : ''}`]);
+    if (st.home) sl.push(['s3', `<p class="wr-k">${t('wr.s3.k')}</p><div class="wr-big wr-b">${esc(st.home.b)}</div><p class="wr-l">${t('wr.s3.l', { p: st.home.pct })}</p>
+      <p class="wr-p">${t('wr.s3.p')}</p>`]);
+    if (st.tot) sl.push(['s4', `<p class="wr-k">${t('wr.s4.k')}</p><div class="wr-big">${wn(st.solved)}<small>/${st.tot}</small></div><p class="wr-l">${t('wr.s4.l')}</p>
+      ${st.got ? `<p class="wr-p">${t('wr.s4.pts', { n: st.got.toLocaleString(LOCALE()) })}</p>` : ''}${st.quiz ? `<p class="wr-p">${t('wr.s4.quiz', { n: st.quiz })}</p>` : ''}
+      ${st.best ? `<p class="wr-p">${t('wr.s4.best', { c: ttl(st.best.c), p: st.best.pct })}</p>` : ''}`]);
+    if (st.bonus.length) sl.push(['s5', `<p class="wr-k">${t('wr.s5.k')}</p><div class="wr-big">${wn(st.bonus.length)}</div><p class="wr-l">${t(st.bonus.length === 1 ? 'wr.s5.l1' : 'wr.s5.l')}</p>
+      <div class="wr-list">${st.bonus.map((x) => `<p><b>+${x.b.toLocaleString(LOCALE(), { maximumFractionDigits: 3 })}</b> ${ttl(x.c)}</p>`).join('')}</div>`]);
+    if (st.days) sl.push(['s6', `<p class="wr-k">${t('wr.s6.k')}</p><div class="wr-big">${wn(st.days)}</div><p class="wr-l">${t('wr.s6.l')}</p>
+      ${st.fav ? `<p class="wr-p">${t('wr.s6.fav', { c: ttl(st.fav) })}</p>` : ''}`]);
+    const pct = Math.min(100, Math.round((100 * st.cr.after) / st.cr.total));
+    if (st.cr.after) sl.push(['s7', `<p class="wr-k">${t('wr.s7.k')}</p><div class="wr-big">${wn(st.cr.after)}<small>/${st.cr.total}</small></div>
+      <p class="wr-l">${t(st.cr.after > st.cr.done ? 'wr.s7.after' : 'wr.s7.done')}</p>
+      <div class="wr-bar"><i style="width:${pct}%"></i></div><p class="wr-p">${t('wr.s7.p', { p: pct })}</p>`]);
+    sl.push(['s8', `<p class="wr-k">${esc(st.term)}</p><h2 class="wr-h">${t('wr.s8.h')}</h2>
+      ${st.sess ? `<p class="wr-p">${t('wr.s8.sess', { d: st.sess.toLocaleDateString(LOCALE(), { day: 'numeric', month: 'long' }) })}</p>` : ''}
+      <div class="wr-btns"><button class="wr-share" data-w="share">${t('wr.share')}</button><button class="wr-close" data-w="close">${t('wr.close')}</button></div>`]);
+    return sl;
+  }
+  // Immagine 1080×1920 da condividere (storie, chat)
+  function wrapImage(st) {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+    const g = c.getContext('2d'), F = (w, s) => `${w} ${s}px -apple-system, system-ui, "Segoe UI", Roboto, sans-serif`;
+    const gr = g.createLinearGradient(0, 0, 1080, 1920); gr.addColorStop(0, '#2c6fd1'); gr.addColorStop(0.55, '#3b3fb5'); gr.addColorStop(1, '#7a2fa8');
+    g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.arc(950, 260, 330, 0, 7); g.fill(); g.beginPath(); g.arc(120, 1700, 380, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+    g.font = F(600, 40); g.globalAlpha = 0.8; g.fillText(st.term.toUpperCase(), 90, 200); g.globalAlpha = 1;
+    g.font = F(800, 96); g.fillText(t('wr.img.h'), 90, 310);
+    const rows = [[st.courses.length, t(st.courses.length === 1 ? 'wr.s1.l1' : 'wr.s1.l') + (st.ects ? ` · ${st.ects} ECTS` : '')]];
+    if (st.hours) rows.push([st.hours, t('wr.s2.l')]);
+    if (st.tot) rows.push([`${st.solved}/${st.tot}`, t('wr.s4.l')]);
+    if (st.home) rows.push([st.home.b, t('wr.s3.k')]);
+    if (st.bonus.length) rows.push([st.bonus.length, t(st.bonus.length === 1 ? 'wr.s5.l1' : 'wr.s5.l')]);
+    if (st.cr.after) rows.push([`${st.cr.after}/${st.cr.total}`, t(st.cr.after > st.cr.done ? 'wr.s7.after' : 'wr.s7.done')]);
+    let y = 520;
+    rows.slice(0, 6).forEach(([n, l]) => {
+      g.font = F(800, 120); g.fillText(String(n), 90, y);
+      g.font = F(500, 42); g.globalAlpha = 0.85; wrapText(g, l, 90, y + 62, 900, 50); g.globalAlpha = 1; y += 215;
+    });
+    g.font = F(700, 46); g.fillText('Mathe Hub', 90, 1800); g.font = F(500, 36); g.globalAlpha = 0.75; g.fillText('mathehub.github.io', 90, 1850); g.globalAlpha = 1;
+    return new Promise((res) => c.toBlob(res, 'image/png'));
+  }
+  function wrapText(g, s, x, y, w, lh) {
+    let line = '';
+    for (const word of s.split(' ')) { const tr = line ? line + ' ' + word : word; if (g.measureText(tr).width > w && line) { g.fillText(line, x, y); y += lh; line = word; } else line = tr; }
+    if (line) g.fillText(line, x, y);
+  }
+  async function wrapShare(st) {
+    const blob = await wrapImage(st); if (!blob) return;
+    const file = new File([blob], `mathehub-${S.term}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  function openWrapped() {
+    if (document.getElementById('wr')) return;
+    const st = wrapStats(), sl = wrapSlides(st);
+    if (!(S.wrSeen || {})[S.term]) { S.wrSeen = Object.assign({}, S.wrSeen, { [S.term]: 1 }); save(); }
+    const el = document.createElement('div'); el.id = 'wr'; el.className = 'wr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', t('wr.more'));
+    el.innerHTML = `<div class="wr-bars">${sl.map(() => '<i><b></b></i>').join('')}</div><button class="wr-x" data-w="close" aria-label="${t('wr.close')}">×</button><div class="wr-s"></div>`;
+    document.body.appendChild(el); document.documentElement.classList.add('wr-on');
+    let i = -1, timer = null;
+    const show = (k) => {
+      if (k < 0) k = 0; if (k >= sl.length) return;
+      i = k; clearTimeout(timer);
+      el.className = 'wr wr-' + sl[i][0]; el.querySelector('.wr-s').innerHTML = `<div class="wr-in">${sl[i][1]}</div>`;
+      el.querySelectorAll('.wr-bars i').forEach((b, j) => { b.className = j < i ? 'done' : j === i ? 'run' : ''; });
+      el.querySelectorAll('.wr-n').forEach((n) => {
+        const to = +n.dataset.n, t0 = performance.now();
+        const step = (now) => { const u = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - u, 3); n.textContent = Math.round(to * e); if (u < 1) requestAnimationFrame(step); };
+        n.textContent = '0'; requestAnimationFrame(step);
+      });
+      if (i < sl.length - 1) timer = setTimeout(() => show(i + 1), 6500);
+    };
+    const close = () => { clearTimeout(timer); location.hash = H.WRBACK || '#/courses'; };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-w]');
+      if (b) { e.stopPropagation(); if (b.dataset.w === 'close') close(); else if (b.dataset.w === 'share') wrapShare(st); return; }
+      show(e.clientX < window.innerWidth * 0.3 ? i - 1 : i + 1);
+    });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    show(0);
+  }
+  function wrapCard() {
+    if (!wrapOpen() || (S.wrSeen || {})[S.term]) return '';
+    return `<section class="card wrcard"><button class="x" data-action="wr-dismiss" aria-label="close">×</button>
+      <b>${t('wr.card.h', { term: H.lang === 'de' ? termLabel() : termLabel().charAt(0).toLowerCase() + termLabel().slice(1) })}</b><p>${t('wr.card.p')}</p><a class="btn small" href="#/wrapped">${t('wr.card.go')}</a></section>`;
   }
 
   /* Calendario mensile: scadenze, quiz, esami, date ETH, vacanze e (a scelta) lezioni. */
@@ -2306,6 +2457,7 @@
       }, () => alert(t('m.pasteErr'))); return;
       case 'moodle-off': if (confirm(t('m.offConfirm'))) { MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); H.MERR = ''; render(); } break;
       case 'dismiss-install': S.installDismissed = true; save(); render(); break;
+      case 'wr-dismiss': S.wrSeen = Object.assign({}, S.wrSeen, { [S.term]: 1 }); save(); render(); break;
     }
   });
 
@@ -2368,7 +2520,9 @@
     document.documentElement.lang = H.lang;
     const [, route, arg] = (location.hash || '').split('/');
     if (!S.onboarded && route !== 'welcome' && route !== 'guide') { location.hash = '#/welcome/1'; return; }
+    if (route !== 'wrapped') { const w = document.getElementById('wr'); if (w) { w.remove(); document.documentElement.classList.remove('wr-on'); } H.WRBACK = location.hash; }
     switch (route) {
+      case 'wrapped': viewCourses(); return openWrapped();
       case 'welcome': return viewWelcome(arg);
       case 'course': return viewCourse(decodeURIComponent((arg || '').split('#')[0]));
       case 'pick': return viewPick();
@@ -2389,10 +2543,11 @@
     }
   }
   window.addEventListener('hashchange', () => { visitFromHash(); render(); const a = location.hash.split('#')[2]; const el = a && document.getElementById(a); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); });
+  if (S.onboarded) wrapCount();
   if (S.active.map(syncSeries).some(Boolean)) save(); visitFromHash(); render();
   loadIndex(); moodleSync(); pushSync(false); syncNow(); loadMsgs();
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') { loadIndex(); moodleSync(); pushSync(false); syncNow(); loadMsgs(); }
+    if (document.visibilityState === 'visible') { if (S.onboarded) wrapCount(); loadIndex(); moodleSync(); pushSync(false); syncNow(); loadMsgs(); }
     else if (AC && AC.dirty) { clearTimeout(H.syncT); syncNow({ keep: true }); } // l'app va in secondo piano: salva subito sull'account
   });
   // Tocco su una notifica: il service worker chiede di aprire la pagina giusta.
