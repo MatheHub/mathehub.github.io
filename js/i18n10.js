@@ -44,3 +44,7 @@ Object.assign(window.HUB.STRINGS.en, {
   'wr.s8.h': 'Good luck with your exams!', 'wr.s8.sess': 'The session starts on {d}. You\'ve got this.',
   'wr.img.h': 'My semester',
 });
+/* 0.9.13: link al VVZ nel pianificatore. */
+Object.assign(window.HUB.STRINGS.it, { 'pl.intro': 'Spunta «Fatto» per i corsi superati e «Piano» per quelli che vuoi seguire. «Piano» comprende anche i corsi fatti. Tocca il nome di un corso per aprirlo nel VVZ.' });
+Object.assign(window.HUB.STRINGS.de, { 'pl.intro': 'Hake «Erledigt» für bestandene Kurse und «Plan» für Kurse an, die du belegen willst. «Plan» enthält auch die erledigten Kurse. Tippe auf einen Kursnamen, um ihn im VVZ zu öffnen.' });
+Object.assign(window.HUB.STRINGS.en, { 'pl.intro': 'Tick «Done» for courses you have passed and «Plan» for those you intend to take. «Plan» includes the courses you have done. Tap a course name to open it in the VVZ.' });

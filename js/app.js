@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.12';
+  const VERSION = '0.9.13';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1627,8 +1627,28 @@
     return ['plan', t('pl.stPlanned')];
   }
 
+  // Pianificatore: ogni corso porta alla sua pagina nel VVZ. L'id viene dai cataloghi di questo semestre e del
+  // prossimo (data/catalog/); per i corsi che non ci sono, una ricerca per titolo nel semestre in cui si tengono.
+  function vvzMap() {
+    const m = {};
+    [H.CATALOG, H.CATNEXT].forEach((cat) => { if (cat && cat.courses) cat.courses.forEach((x) => { if (x.plan && x.vvzId && !m[x.plan]) m[x.plan] = [cat.semkez, x.vvzId]; }); });
+    return m;
+  }
+  async function loadNextCatalog() {
+    const sk = nextTerm(S.term); if (H.CATNEXT !== undefined && (!H.CATNEXT || H.CATNEXT.semkez === sk)) return;
+    H.CATNEXT = null; const c = await getJSON(`data/catalog/${sk}.json`);
+    if (c && c.courses) { H.CATNEXT = c; if (location.hash.startsWith('#/planner')) keep(render); }
+  }
+  function planVvz(c, m) {
+    const lang = H.lang === 'de' ? 'de' : 'en', hit = m[c.id];
+    if (hit) return `https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=${hit[1]}&semkez=${hit[0]}&ansicht=LEHRVERANSTALTUNGEN&lang=${lang}`;
+    const hs = c.sem % 2 === 1, cur = term(); let sk = S.term;
+    if ((cur.kind === 'HS') !== hs) sk = H.CATNEXT ? nextTerm(S.term) : (hs ? (cur.year - 1) + 'W' : cur.year + 'S');
+    return `https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lang=${lang}&search=on&semkez=${sk}&seite=0&lerneinheitstitel=${encodeURIComponent(c.title.replace(/\s*\(.*\)$/, ''))}`;
+  }
   function viewPlanner() {
-    const r = calc(), rows = [];
+    loadNextCatalog();
+    const r = calc(), rows = [], vm = vvzMap();
     H.CATEGORIES.forEach((k) => { if (k.min) rows.push([t('cat.' + k.id), k.min, r.cat[k.id], status(k.min, r.cat[k.id], k.minCourses)]); });
     H.COMBINED.forEach((k) => {
       const x = k.of.reduce((a, id) => ({ done: a.done + r.cat[id].done, planned: a.planned + r.cat[id].planned }), { done: 0, planned: 0 });
@@ -1662,7 +1682,7 @@
           ${list.map((c) => `<div class="plrow ${c.done ? 'is-done' : c.planned ? 'is-plan' : ''}">
             <input type="checkbox" ${c.done ? 'checked' : ''} data-change="pl-check" data-id="${c.id}" data-f="done" aria-label="${t('pl.done')}">
             <input type="checkbox" ${c.planned ? 'checked' : ''} ${c.done ? 'disabled' : ''} data-change="pl-check" data-id="${c.id}" data-f="planned" aria-label="${t('pl.planned')}">
-            <span class="grow">${esc(c.title)} <span class="tag">${c.ects}</span>${c.extra ? ` <button class="x" data-action="pl-del" data-id="${c.id}" aria-label="${t('common.delete')}">×</button>` : ''}</span>${semSel(c)}</div>`).join('')}</div>`).join('')}
+            <span class="grow"><a class="pllink" href="${esc(planVvz(c, vm))}" target="_blank" rel="noopener">${esc(c.title)}</a> <span class="tag">${c.ects}</span>${c.extra ? ` <button class="x" data-action="pl-del" data-id="${c.id}" aria-label="${t('common.delete')}">×</button>` : ''}</span>${semSel(c)}</div>`).join('')}</div>`).join('')}
         <details class="card"><summary>+ ${t('pl.addCourse')}</summary>
           <form id="plform" class="stack" onsubmit="return false">
             <input name="title" placeholder="${t('pick.customTitle')}" required>

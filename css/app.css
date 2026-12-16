@@ -427,3 +427,5 @@ p.ok { color: var(--ok); }
 .wr-share { background: #fff; color: #3b3fb5; }
 .wr-close { background: rgba(255,255,255,.18); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .wr-in, .wr-in > *, .wr-bar i { animation: none; } }
+.pllink { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.pllink:hover, .pllink:active { text-decoration-color: currentColor; }
