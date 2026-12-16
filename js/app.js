@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.10';
+  const VERSION = '0.9.11';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -1383,6 +1383,8 @@
         <button class="btn primary" data-action="pick-finish" data-next="#/welcome/4">${t('common.next')}</button>`, { noTabs: true, back: '#/welcome/2' });
     } else {
       S.onboarded = true; save();
+      // Prima configurazione finita: il tour guidato partirà da solo sulla pagina dei corsi.
+      if (!localStorage.getItem('mathehub.tour')) localStorage.setItem('mathehub.tourAuto', '1');
       layout(t('ob.done.title'), `${steps(4)}<div class="card hero"><div class="logo">✓</div><p>${t('ob.done.text')}</p></div>
         <a class="btn primary" href="#/guide">${t('ob.done.guide')}</a>
         <a class="btn ghost" href="#/courses">${t('ob.done.start')}</a>`, { noTabs: true });

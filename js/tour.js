@@ -95,8 +95,13 @@
   H.tourStart = (n) => { const o = document.querySelector('.tour-offer'); if (o) o.remove(); show(+n || 0); };
   addEventListener('resize', () => { if (box && i >= 0) show(i); });
 
-  // Dopo il primo avvio: proposta del tour sulla pagina dei corsi (una volta sola).
+  // Prima apertura in assoluto (configurazione appena finita): il tour parte da solo sulla pagina dei corsi, una volta sola.
+  // Per chi usava già l'app: solo la proposta del tour (una volta sola).
   function offer() {
+    if (localStorage.getItem('mathehub.tourAuto') && state().onboarded && /^#\/courses|^$|^#$/.test(location.hash) && document.querySelector('#main .card')) {
+      localStorage.removeItem('mathehub.tourAuto'); localStorage.setItem('mathehub.tour', 'auto');
+      setTimeout(() => { if (i < 0) H.tourStart(0); }, 600); return;
+    }
     if (localStorage.getItem('mathehub.tour') || !state().onboarded || !/^#\/courses|^$|^#$/.test(location.hash) || document.querySelector('.tour-offer')) return;
     const main = document.getElementById('main'); if (!main) return;
     main.insertAdjacentHTML('afterbegin', `<div class="card tour-offer"><p>${T().offer}</p><div class="btnrow">
