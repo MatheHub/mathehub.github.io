@@ -308,6 +308,22 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Problem Set",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/problem_sets/mock_competition_HS26.pdf",
+      "cat": "exams",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-17T19:45:05Z"
+    },
+    {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/solutions/sol_mock_competition_HS26.pdf",
+      "cat": "solutions",
+      "section": "Problem Sets",
+      "login": false,
+      "firstSeen": "2026-12-17T19:45:05Z"
+    },
+    {
       "title": "Fact Sheet",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-2020-26L/fact_sheet/fact_sheet.pdf",
       "cat": "series",
@@ -323,7 +339,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-17T19:45:05Z",
   "groups": [
 
   ],

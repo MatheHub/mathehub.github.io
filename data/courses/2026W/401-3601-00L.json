@@ -12,6 +12,14 @@
       "firstSeen": "2026-12-14T17:00:38Z"
     },
     {
+      "title": "Information sheet",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/exam_info.pdf",
+      "cat": "exams",
+      "section": "Exam Information",
+      "login": false,
+      "firstSeen": "2026-12-17T19:45:05Z"
+    },
+    {
       "title": "Exercise sheet 1",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/ex/ex1.pdf",
       "cat": "series",
@@ -246,7 +254,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-14T17:00:38Z",
+  "checked": "2026-12-17T19:45:05Z",
   "groups": [
     {
       "day": "tue",
