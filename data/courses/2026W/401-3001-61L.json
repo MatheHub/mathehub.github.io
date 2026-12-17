@@ -29,6 +29,14 @@
       "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
+      "title": "Summer 2016",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/FS16.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
       "title": "Winter 2019",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/Exam_AT-I_HS18.pdf",
       "cat": "exams",
@@ -45,12 +53,52 @@
       "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
+      "title": "Summer 2019",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/AT-I_SS19.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
       "title": "Winter 2021",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/HS20.pdf",
       "cat": "exams",
       "section": "Old exams",
       "login": false,
       "firstSeen": "2026-12-13T14:15:01Z"
+    },
+    {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/HS20_sol-part.pdf",
+      "cat": "solutions",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "Summer 2021",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/AT-I_HS20_repetition.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "Winter 2024",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/exam-HS24.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "Summer 2024",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/sc/exam-SS25-repetition.pdf",
+      "cat": "exams",
+      "section": "Old exams",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
     },
     {
       "title": "Problem set 1",
@@ -139,6 +187,14 @@
       "section": "Exercises",
       "login": false,
       "firstSeen": "2026-12-13T14:15:01Z"
+    },
+    {
+      "title": "Solution 6",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3001-61L/ex/Serie6/Sol/sol6.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
     }
   ],
   "series": [
@@ -148,7 +204,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-17T13:04:37Z",
   "groups": [
 
   ],

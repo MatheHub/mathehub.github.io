@@ -28,6 +28,22 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Sheet 1",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Sheet1.pdf",
+      "cat": "exams",
+      "section": "Practice questions for the exam",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "Sheet 2",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Sheet2.pdf",
+      "cat": "exams",
+      "section": "Practice questions for the exam",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
       "title": "",
       "url": "https://sam-up.math.ethz.ch",
       "cat": "submit",
@@ -1216,12 +1232,52 @@
       "firstSeen": "2026-12-13T14:14:00Z"
     },
     {
+      "title": "A14",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Solution12.pdf",
+      "cat": "solutions",
+      "section": "Weekly material and assignments",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
       "title": "this",
       "url": "http://www.math.uconn.edu/~kconrad/blurbs/galoistheory/algclosureshorter.pdf",
       "cat": "other",
       "section": "Weekly material and assignments",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
+    },
+    {
+      "title": "A13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Assignment13.pdf",
+      "cat": "series",
+      "section": "Weekly material and assignments",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "A14",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Solution13.pdf",
+      "cat": "solutions",
+      "section": "Weekly material and assignments",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "A14",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Assignment14.pdf",
+      "cat": "series",
+      "section": "Weekly material and assignments",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "S14",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2003-00L/ex/Solution14.pdf",
+      "cat": "solutions",
+      "section": "Weekly material and assignments",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
     }
   ],
   "series": [
@@ -1313,7 +1369,7 @@
     "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
   ],
   "ok": true,
-  "checked": "2026-12-17T00:05:18Z",
+  "checked": "2026-12-17T13:04:37Z",
   "groups": [
     {
       "day": "wed",

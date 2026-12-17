@@ -117,6 +117,14 @@
       "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
+      "title": "Lernblatt 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/Lernblatt_Ana1/AnalysisI_Lernblatt_Woche14.pdf",
+      "cat": "series",
+      "section": "Inhalt",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
       "title": "Serie 1",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/ex/Sheet1.pdf",
       "cat": "series",
@@ -430,6 +438,14 @@
     },
     {
       "title": "Extra Übungen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/ex/Exercises_Last_Week_AnalysisI.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "Lösungen Extra Übungen",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/ex/Sol_Last_Week_AnalysisI.pdf",
       "cat": "solutions",
       "section": "Übungsaufgaben",
@@ -3294,7 +3310,7 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-17T00:05:18Z",
+  "checked": "2026-12-17T13:04:37Z",
   "groups": [
     {
       "day": "tue",

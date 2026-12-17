@@ -11,8 +11,8 @@
   "bonusText": [
 
   ],
-  "ok": true,
-  "checked": "2026-12-13T19:09:28Z",
+  "ok": false,
+  "checked": "2026-12-17T13:04:37Z",
   "groups": [
 
   ],
@@ -22,5 +22,6 @@
     "extra": null
   },
   "bonusGuess": null,
-  "number": "402-0800-00L"
+  "number": "402-0800-00L",
+  "error": "Connection reset by peer"
 }

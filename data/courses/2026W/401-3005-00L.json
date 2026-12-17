@@ -236,6 +236,22 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Slides (Anegg)",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/2026_12_16_anegg_formalization.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
+      "title": "Lecture 10",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/slides/lecture_10_course_end.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-17T13:04:37Z"
+    },
+    {
       "title": "Learning LaTeX in Overleaf",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-3005-00L/assistance/2026_09_23_A_latex_in_overleaf.pdf",
       "cat": "other",
@@ -651,7 +667,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-16T04:19:53Z",
+  "checked": "2026-12-17T13:04:37Z",
   "groups": [
 
   ],
