@@ -430,7 +430,8 @@ p.ok { color: var(--ok); }
 .pllink { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .pllink:hover, .pllink:active { text-decoration-color: currentColor; }
 /* Notifiche per corso */
-.pcwrap { margin: 6px 0 10px; } .pcwrap summary { font-weight: 600; cursor: pointer; padding: 6px 0; }
+.pcwrap { margin: 6px 0 10px; } .pcwrap summary { font-weight: 600; cursor: pointer; padding: 10px 12px; color: var(--eth); background: var(--tint); border-radius: 10px; }
+.pcwrap[open] summary { margin-bottom: 8px; }
 .pcrow { padding: 10px 0 2px; border-top: 1px solid var(--line); } .pcrow b { display: block; font-size: 14px; margin-bottom: 6px; }
 .pcchips { margin-bottom: 4px; }
 .pcchips .chip:disabled { opacity: .4; cursor: default; }

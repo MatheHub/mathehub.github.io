@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.14';
+  const VERSION = '0.9.15';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -705,9 +705,13 @@
       <button class="chip ghost" data-action="pushc-all" data-id="${id}" data-v="${any ? 0 : 1}">${t(any ? 'push.pc.none' : 'push.pc.all')}</button></div>
       ${P.files && !hasTA ? (long ? `<p class="muted small">${t('push.pc.noGroup')}</p>` : `<a class="small" href="#/course/${id}#group">${t('push.pc.noGroup1')} ›</a>`) : ''}`;
   }
+  // Visibile appena le notifiche sono possibili su questo dispositivo, anche prima di attivarle.
+  const pushPossible = () => pushReady() && canPush() && !((isIPhone || isIPad) && !isStandalone());
   function pushCourseCard(id) {
-    if (!pushPrefs().on) return '';
-    return `<section class="card" data-pane="ov" id="cnotif"><h3>🔔 ${t('push.pc.course')}</h3>${pushCourseChips(id, true)}</section>`;
+    if (!pushPossible()) return '';
+    const on = pushPrefs().on;
+    return `<section class="card" data-pane="ov" id="cnotif"><h3>🔔 ${t('push.pc.course')}</h3>${pushCourseChips(id, true)}
+      ${on ? '' : `<a class="small" href="#/settings#notif">${t('push.pc.offNote')} ›</a>`}</section>`;
   }
   async function pushSub() {
     if (!canPush()) return null;
@@ -795,7 +799,7 @@
     return head + `${chk('files')}${chk('deadlines')}
       ${P.deadlines ? `<label class="field">${t('push.when')}<select data-change="push-pref" data-f="rem">${PREM.map((k) => `<option value="${k}" ${P.rem === k ? 'selected' : ''}>${t('push.r.' + k.replace('+', '_'))}</option>`).join('')}</select></label>` : ''}
       ${chk('exams')}
-      ${P.on && S.active.length ? `<details class="pcwrap" id="pcwrap"><summary>${t('push.pc.title')}</summary><p class="muted small">${t('push.pc.hint')}</p>
+      ${S.active.length ? `<details class="pcwrap" id="pcwrap"><summary>${t('push.pc.title')}</summary><p class="muted small">${t('push.pc.hint')}</p>
         ${S.active.map(course).filter(Boolean).map((c) => `<div class="pcrow"><b>${esc(c.title)}</b>${pushCourseChips(c.id)}</div>`).join('')}</details>` : ''}
       ${H.PERR ? `<p class="warn small">${t('push.err.' + H.PERR)}</p>` : ''}
       ${P.on ? `<p>✅ ${t('push.on')}</p><button class="btn" data-action="push-test">${t('push.test')}</button>
