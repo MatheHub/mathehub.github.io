@@ -397,6 +397,14 @@
       "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
+      "title": "Lösungen 12",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/ex/Sol_ExSheet12.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-17T00:05:18Z"
+    },
+    {
       "title": "Quiz 9",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/ex/Quiz9.pdf",
       "cat": "solutions",
@@ -419,6 +427,14 @@
       "section": "Übungsaufgaben",
       "login": false,
       "firstSeen": "2026-12-13T14:15:01Z"
+    },
+    {
+      "title": "Extra Übungen",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-1261-07L/ex/Sol_Last_Week_AnalysisI.pdf",
+      "cat": "solutions",
+      "section": "Übungsaufgaben",
+      "login": false,
+      "firstSeen": "2026-12-17T00:05:18Z"
     },
     {
       "title": "Analysis 1 Notes",
@@ -979,6 +995,16 @@
       "modified": "2026-12-12T09:41:23Z",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Probeprüfung - Analysis I HS 2026 - Lösungen",
+      "url": "https://polybox.ethz.ch/index.php/s/zFcE9KkBno525Y3/download?path=%2FProbepr%C3%BCfung&files=Probepr%C3%BCfung+-+Analysis+I+HS+2026+-+L%C3%B6sungen.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "David Dvoretsky / Probeprüfung",
+      "modified": "2026-12-16T22:33:21Z",
+      "login": false,
+      "firstSeen": "2026-12-17T00:05:18Z"
     },
     {
       "title": "Probeprüfung - Analysis I HS 2026",
@@ -3268,7 +3294,7 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-16T17:14:27Z",
+  "checked": "2026-12-17T00:05:18Z",
   "groups": [
     {
       "day": "tue",

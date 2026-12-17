@@ -436,6 +436,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "exercises-session-13",
+      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-13.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Pacifico Rodriguez / Exercises",
+      "modified": "2026-12-16T23:56:10Z",
+      "login": false,
+      "firstSeen": "2026-12-17T00:05:18Z"
+    },
+    {
       "title": "exercises-session-2",
       "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FExercises&files=exercises-session-2.pdf",
       "cat": "ta",
@@ -554,6 +564,16 @@
       "modified": "2026-12-09T18:08:35Z",
       "login": false,
       "firstSeen": "2026-12-12T09:38:19Z"
+    },
+    {
+      "title": "KN-13",
+      "url": "https://polybox.ethz.ch/index.php/s/BcnWBf9Hpbatrxb/download?path=%2FKnacknuss&files=KN-13.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Pacifico Rodriguez / Knacknuss",
+      "modified": "2026-12-16T23:56:34Z",
+      "login": false,
+      "firstSeen": "2026-12-17T00:05:18Z"
     },
     {
       "title": "KN-2",
@@ -1293,7 +1313,7 @@
     "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
   ],
   "ok": true,
-  "checked": "2026-12-16T17:14:27Z",
+  "checked": "2026-12-17T00:05:18Z",
   "groups": [
     {
       "day": "wed",
