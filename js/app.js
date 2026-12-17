@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.13';
+  const VERSION = '0.9.14';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -688,6 +688,27 @@
   const pushReady = () => !!(H.PUSH_URL && H.PUSH_KEY);
   const PREM = ['3h', '1d', '1d+3h'];
   const pushPrefs = () => Object.assign({ on: false, files: true, deadlines: true, exams: true, rem: '1d+3h' }, S.push || {});
+  // Preferenze per corso: scadenze, materiale del corso, materiale del proprio TA, esame.
+  const PCK = ['due', 'mat', 'ta', 'exam'];
+  const pushC = (id) => Object.assign({ due: true, mat: true, ta: true, exam: true }, (S.pushC || {})[id]);
+  // Dove carica il proprio TA: il token della cartella Polybox o la pagina del link del gruppo (come taFiles).
+  function taSpec(id) {
+    const g = custom(id).group; if (!g || !g.link) return null;
+    const tok = (g.link.match(/polybox\.ethz\.ch\/index\.php\/s\/([A-Za-z0-9]+)/) || [])[1];
+    return tok ? { tok } : { dir: g.link.replace(/[?#].*$/, '').replace(/[^/]*$/, '') };
+  }
+  function pushCourseChips(id, long) {
+    const P = pushPrefs(), pc = pushC(id), hasTA = !!taSpec(id);
+    const off = { due: !P.deadlines, mat: !P.files, ta: !P.files || !hasTA, exam: !P.exams };
+    const any = PCK.some((k) => pc[k] && !off[k]);
+    return `<div class="chips small pcchips">${PCK.map((k) => `<button class="chip ${pc[k] && !off[k] ? 'on' : ''}" ${off[k] ? 'disabled' : ''} data-action="pushc" data-id="${id}" data-k="${k}">${t('push.pc.' + k)}</button>`).join('')}
+      <button class="chip ghost" data-action="pushc-all" data-id="${id}" data-v="${any ? 0 : 1}">${t(any ? 'push.pc.none' : 'push.pc.all')}</button></div>
+      ${P.files && !hasTA ? (long ? `<p class="muted small">${t('push.pc.noGroup')}</p>` : `<a class="small" href="#/course/${id}#group">${t('push.pc.noGroup1')} ›</a>`) : ''}`;
+  }
+  function pushCourseCard(id) {
+    if (!pushPrefs().on) return '';
+    return `<section class="card" data-pane="ov" id="cnotif"><h3>🔔 ${t('push.pc.course')}</h3>${pushCourseChips(id, true)}</section>`;
+  }
   async function pushSub() {
     if (!canPush()) return null;
     const reg = await navigator.serviceWorker.getRegistration();
@@ -700,14 +721,14 @@
     for (const x of deadlines({ admin: true, holidays: false })) {
       const url = x.course ? `#/course/${x.course}` : '#/deadlines';
       if (x.type === 'exam') {
-        if (!P.exams) continue;
+        if (!P.exams || (x.course && !pushC(x.course).exam)) continue;
         [7 * 864e5, 864e5].forEach((o) => add(x.date - o, `🎯 ${x.title}`, `${fmtDate(x.date, true)}${x.room ? ' · ' + x.room : ''}`, url + '#exam', 'exam'));
       } else if (x.type === 'admin') {
         if (!P.exams || !(x.a.important || x.a.kind === 'exam' || x.a.kind === 'enrol')) continue;
         const d = new Date(x.date); d.setDate(d.getDate() - 1); d.setHours(9, 0, 0, 0);
         add(d.getTime(), `🏛️ ${x.title}`, x.end ? `${fmtDate(x.date)} – ${fmtDate(x.end)}` : fmtDate(x.date), url, 'admin');
       } else {
-        if (!P.deadlines) continue;
+        if (!P.deadlines || (x.course && !pushC(x.course).due)) continue;
         const icon = { quiz: '🧩', mquiz: '🧩', massign: '📤' }[x.type] || '📝';
         const offs = P.rem === '3h' ? [3 * 3600e3] : P.rem === '1d' ? [864e5] : [864e5, 3 * 3600e3];
         offs.forEach((o) => add(x.date - o, `${icon} ${x.title}`, t('push.due', { when: fmtDate(x.date, true) }), url, 'due'));
@@ -723,7 +744,8 @@
     const sub = await pushSub();
     if (!sub) { S.push = Object.assign(P, { on: false }); localStorage.setItem(KEY, JSON.stringify(S)); return; }
     const body = { sub: sub.toJSON(), lang: H.lang, semkez: term().semkez, prefs: { files: P.files },
-      courses: S.active.map(course).filter((c) => c && c.number).map((c) => ({ n: c.number, id: c.id, t: c.title })), rem: pushReminders() };
+      courses: S.active.map(course).filter((c) => c && c.number).map((c) => { const pc = pushC(c.id), ta = pc.ta ? taSpec(c.id) : null;
+        return Object.assign({ n: c.number, id: c.id, t: c.title, f: pc.mat ? 1 : 0 }, ta ? { ta } : {}); }), rem: pushReminders() };
     const txt = JSON.stringify(body), day = new Date().toDateString();
     let h = 0; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0;
     const sig = `${h}|${day}`;
@@ -773,6 +795,8 @@
     return head + `${chk('files')}${chk('deadlines')}
       ${P.deadlines ? `<label class="field">${t('push.when')}<select data-change="push-pref" data-f="rem">${PREM.map((k) => `<option value="${k}" ${P.rem === k ? 'selected' : ''}>${t('push.r.' + k.replace('+', '_'))}</option>`).join('')}</select></label>` : ''}
       ${chk('exams')}
+      ${P.on && S.active.length ? `<details class="pcwrap" id="pcwrap"><summary>${t('push.pc.title')}</summary><p class="muted small">${t('push.pc.hint')}</p>
+        ${S.active.map(course).filter(Boolean).map((c) => `<div class="pcrow"><b>${esc(c.title)}</b>${pushCourseChips(c.id)}</div>`).join('')}</details>` : ''}
       ${H.PERR ? `<p class="warn small">${t('push.err.' + H.PERR)}</p>` : ''}
       ${P.on ? `<p>✅ ${t('push.on')}</p><button class="btn" data-action="push-test">${t('push.test')}</button>
         <button class="btn ghost danger small" data-action="push-off">${t('push.off')}</button>`
@@ -1538,6 +1562,7 @@
     const page = `
       ${nx ? `<div class="nextdue" data-pane="ov"><span>${t('c.nextDue')}</span><b>${esc(nx.x.name)} · ${fmtDate(nx.d, true)}</b></div>` : ''}
       ${groupCard(id).replace('<section class="card"', '<section data-pane="ov" class="card"')}
+      ${pushCourseCard(id)}
       <section class="card" data-pane="ov"><h3>${t('c.info')}</h3>
         <dl class="kv">${c.number ? `<dt>${t('c.number')}</dt><dd>${esc(c.number)}</dd>` : ''}
           ${c.ects ? `<dt>${t('common.ects')}</dt><dd>${c.ects}</dd>` : ''}
@@ -2477,6 +2502,8 @@
       }, () => alert(t('m.pasteErr'))); return;
       case 'moodle-off': if (confirm(t('m.offConfirm'))) { MT = null; saveMT(); H.MD = {}; localStorage.removeItem(MDKEY); H.MERR = ''; render(); } break;
       case 'dismiss-install': S.installDismissed = true; save(); render(); break;
+      case 'pushc': { const pc = pushC(id); pc[el.dataset.k] = !pc[el.dataset.k]; S.pushC = Object.assign({}, S.pushC, { [id]: pc }); save(); keep(render); break; }
+      case 'pushc-all': { const v = el.dataset.v === '1'; S.pushC = Object.assign({}, S.pushC, { [id]: { due: v, mat: v, ta: v, exam: v } }); save(); keep(render); break; }
       case 'wr-dismiss': S.wrSeen = Object.assign({}, S.wrSeen, { [S.term]: 1 }); save(); render(); break;
     }
   });

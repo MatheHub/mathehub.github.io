@@ -8,9 +8,9 @@ import { handleAccount } from './account.js';
 
 const PUSH_HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 const TXT = {
-  it: { files: (n) => (n === 1 ? '1 file nuovo' : `${n} file nuovi`), test: 'Notifiche attive', testBody: 'Da ora Mathe Hub ti avvisa qui.' },
-  de: { files: (n) => (n === 1 ? '1 neue Datei' : `${n} neue Dateien`), test: 'Mitteilungen aktiv', testBody: 'Ab jetzt meldet sich Mathe Hub hier.' },
-  en: { files: (n) => (n === 1 ? '1 new file' : `${n} new files`), test: 'Notifications on', testBody: 'From now on Mathe Hub will notify you here.' },
+  it: { files: (n) => (n === 1 ? '1 file nuovo' : `${n} file nuovi`), taFiles: (n) => (n === 1 ? '1 file nuovo del tuo TA' : `${n} file nuovi del tuo TA`), test: 'Notifiche attive', testBody: 'Da ora Mathe Hub ti avvisa qui.' },
+  de: { files: (n) => (n === 1 ? '1 neue Datei' : `${n} neue Dateien`), taFiles: (n) => (n === 1 ? '1 neue Datei deiner Übungsleitung' : `${n} neue Dateien deiner Übungsleitung`), test: 'Mitteilungen aktiv', testBody: 'Ab jetzt meldet sich Mathe Hub hier.' },
+  en: { files: (n) => (n === 1 ? '1 new file' : `${n} new files`), taFiles: (n) => (n === 1 ? '1 new file from your TA' : `${n} new files from your TA`), test: 'Notifications on', testBody: 'From now on Mathe Hub will notify you here.' },
 };
 
 const cors = (env) => ({
@@ -26,6 +26,16 @@ async function subKey(endpoint) {
   return 'sub:' + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
 }
 const str = (s, n) => String(s ?? '').slice(0, n);
+// Cartella del proprio TA (token Polybox o pagina del gruppo): solo i file del TA scelto danno un avviso.
+function cleanTA(x) {
+  if (!x) return null;
+  if (/^[A-Za-z0-9]{5,40}$/.test(x.tok || '')) return { tok: x.tok };
+  try { const u = new URL(x.dir); if (u.protocol === 'https:' && /(^|\.)ethz\.ch$/.test(u.hostname)) return { dir: str(u.href, 300) }; } catch (e) { /* non valido */ }
+  return null;
+}
+const taMatch = (ta, url) => !!ta && (ta.tok ? url.includes('/s/' + ta.tok) : url.startsWith(ta.dir));
+// Per ogni corso: il materiale del corso se c.f (vecchie app: sempre), quello dei TA solo dal proprio TA.
+const wantFile = (c, f) => (f.cat === 'ta' ? taMatch(c.ta, f.url) : c.f !== 0);
 
 // Controlla e ripulisce quello che arriva dall'app: niente altro viene salvato.
 function cleanSub(b) {
@@ -40,7 +50,10 @@ function cleanSub(b) {
     semkez: /^\d{4}[WS]$/.test(b.semkez) ? b.semkez : '',
     prefs: { files: !!(b.prefs && b.prefs.files) },
     courses: (Array.isArray(b.courses) ? b.courses : []).slice(0, 30)
-      .filter((c) => /^[\d-]+L?$/.test(c.n || '')).map((c) => ({ n: str(c.n, 20), id: str(c.id, 40), t: str(c.t, 120) })),
+      .filter((c) => /^[\d-]+L?$/.test(c.n || '')).map((c) => {
+        const ta = cleanTA(c.ta);
+        return Object.assign({ n: str(c.n, 20), id: str(c.id, 40), t: str(c.t, 120), f: c.f === 0 || c.f === false ? 0 : 1 }, ta ? { ta } : {});
+      }),
     rem: (Array.isArray(b.rem) ? b.rem : []).filter((r) => r.t > now && r.t < now + 120 * 864e5).slice(0, 400)
       .map((r) => ({ t: +r.t, title: str(r.title, 140), body: str(r.body, 200), url: str(r.url, 80), k: str(r.k, 20) })),
     updated: now,
@@ -163,10 +176,11 @@ async function tick(env) {
   for (const [key, r] of recs) {
     const msgs = r.rem.filter((x) => x.t > from && x.t <= now).map((x) => ({ m: { title: x.title, body: x.body, url: x.url, tag: `rem-${x.t}` }, u: 'high' }));
     if (r.prefs.files) for (const c of r.courses) {
-      const fresh = newBy[`${r.semkez}/${c.n}`];
-      if (!fresh) continue;
+      const fresh = (newBy[`${r.semkez}/${c.n}`] || []).filter((f) => wantFile(c, f));
+      if (!fresh.length) continue;
       const names = fresh.slice(0, 3).map((f) => f.title).join(' · ') + (fresh.length > 3 ? ' …' : '');
-      msgs.push({ m: { title: `${c.t}: ${TXT[r.lang].files(fresh.length)}`, body: names, url: `#/course/${c.id}`, tag: `files-${c.n}` }, u: 'normal' });
+      const onlyTA = fresh.every((f) => f.cat === 'ta');
+      msgs.push({ m: { title: `${c.t}: ${TXT[r.lang][onlyTA ? 'taFiles' : 'files'](fresh.length)}`, body: names, url: `#/course/${c.id}`, tag: `files-${c.n}` }, u: 'normal' });
     }
     for (const { m, u } of msgs) {
       const status = await sendPush(r.sub, m, env, u).catch(() => 0);

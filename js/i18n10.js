@@ -48,3 +48,28 @@ Object.assign(window.HUB.STRINGS.en, {
 Object.assign(window.HUB.STRINGS.it, { 'pl.intro': 'Spunta «Fatto» per i corsi superati e «Piano» per quelli che vuoi seguire. «Piano» comprende anche i corsi fatti. Tocca il nome di un corso per aprirlo nel VVZ.' });
 Object.assign(window.HUB.STRINGS.de, { 'pl.intro': 'Hake «Erledigt» für bestandene Kurse und «Plan» für Kurse an, die du belegen willst. «Plan» enthält auch die erledigten Kurse. Tippe auf einen Kursnamen, um ihn im VVZ zu öffnen.' });
 Object.assign(window.HUB.STRINGS.en, { 'pl.intro': 'Tick «Done» for courses you have passed and «Plan» for those you intend to take. «Plan» includes the courses you have done. Tap a course name to open it in the VVZ.' });
+/* 0.9.14: notifiche per corso e solo dal proprio TA. */
+Object.assign(window.HUB.STRINGS.it, {
+  'push.pc.title': 'Scegli per ogni corso', 'push.pc.course': 'Notifiche di questo corso',
+  'push.pc.hint': 'Tocca per accendere o spegnere. Il materiale dei TA arriva solo dal TA del tuo gruppo di esercitazione.',
+  'push.pc.due': 'Scadenze', 'push.pc.mat': 'Materiale del corso', 'push.pc.ta': 'Il mio TA', 'push.pc.exam': 'Esame',
+  'push.pc.all': 'Tutte', 'push.pc.none': 'Nessuna', 'push.pc.noGroup1': '«Il mio TA»: scegli il tuo gruppo',
+  'push.pc.noGroup': 'Per gli avvisi del tuo TA scegli qui sopra il tuo gruppo di esercitazione, con il link alla sua cartella.',
+  'push.privacy': 'Il server delle notifiche riceve solo i corsi che segui, il link della cartella del tuo TA e i promemoria da inviare (titolo e ora). Niente chiave Moodle, voti o backup.',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'push.pc.title': 'Für jedes Fach wählen', 'push.pc.course': 'Mitteilungen für dieses Fach',
+  'push.pc.hint': 'Tippe zum Ein- oder Ausschalten. Material von Assistierenden kommt nur von der Person deiner Übungsgruppe.',
+  'push.pc.due': 'Abgaben', 'push.pc.mat': 'Kursmaterial', 'push.pc.ta': 'Meine Übungsleitung', 'push.pc.exam': 'Prüfung',
+  'push.pc.all': 'Alle', 'push.pc.none': 'Keine', 'push.pc.noGroup1': '«Meine Übungsleitung»: Übungsgruppe wählen',
+  'push.pc.noGroup': 'Für Mitteilungen deiner Übungsleitung wähle oben deine Übungsgruppe, mit dem Link zu ihrem Ordner.',
+  'push.privacy': 'Der Mitteilungs-Server erhält nur die Kurse, denen du folgst, den Ordner-Link deiner Übungsleitung und die zu sendenden Erinnerungen (Titel und Zeit). Keinen Moodle-Schlüssel, keine Noten, kein Backup.',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'push.pc.title': 'Choose for each course', 'push.pc.course': 'Notifications for this course',
+  'push.pc.hint': 'Tap to turn on or off. TA material only comes from the TA of your exercise group.',
+  'push.pc.due': 'Deadlines', 'push.pc.mat': 'Course material', 'push.pc.ta': 'My TA', 'push.pc.exam': 'Exam',
+  'push.pc.all': 'All', 'push.pc.none': 'None', 'push.pc.noGroup1': '«My TA»: pick your exercise group',
+  'push.pc.noGroup': 'To get your TA\'s uploads, pick your exercise group above, with the link to their folder.',
+  'push.privacy': 'The notification server only receives the courses you follow, your TA\'s folder link and the reminders to send (title and time). No Moodle key, grades or backup.',
+});
