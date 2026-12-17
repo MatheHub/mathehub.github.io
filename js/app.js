@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.15';
+  const VERSION = '0.9.16';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -331,9 +331,25 @@
 
   /* ---------- Übungsstunde: il gruppo di esercitazione scelto ---------- */
   const gLabel = (g) => `${t('day.' + g.day)} ${g.from}–${g.to}${g.room ? ' · ' + g.room : ''}${g.ta ? ' · ' + g.ta : ''}`;
-  // File del proprio TA: quelli che stanno nella stessa cartella Polybox o pagina del link del gruppo.
+  // Il TA di un file: il primo pezzo della sua cartella ("Y. Huang / Notes") confrontato con il nome del TA del gruppo.
+  const taWords = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-_]/g, ' ').replace(/[^a-z. ]/g, ' ').split(/\s+/).filter((w) => w && w !== '.');
+  function taNameMatch(folder, name) {
+    const fw = taWords(String(folder || '').split('/')[0]), nw = taWords(name).map((w) => w.replace(/\./g, ''));
+    if (!fw.length || !nw.length) return false;
+    let full = 0;
+    for (const w0 of fw) {
+      const w = w0.replace(/\./g, ''); if (!w) continue;
+      if (w0.endsWith('.') || w.length === 1) { if (!nw.some((x) => x[0] === w[0])) return false; }
+      else if (nw.includes(w)) full++;
+      else return false;
+    }
+    return full > 0;
+  }
+  // File del proprio TA: quelli che stanno nella stessa cartella Polybox o pagina del link del gruppo,
+  // oppure, senza link, quelli nella cartella con il nome del TA.
   function taFiles(id, list) {
-    const g = custom(id).group; if (!g || !g.link) return [];
+    const g = custom(id).group; if (!g) return [];
+    if (!g.link) return g.ta ? list.filter((f) => f.url && f.cat === 'ta' && taNameMatch(f.folder, g.ta)) : [];
     const tok = (g.link.match(/polybox\.ethz\.ch\/index\.php\/s\/([A-Za-z0-9]+)/) || [])[1];
     const dir = g.link.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
     return list.filter((f) => f.url && (tok ? f.url.includes('/s/' + tok) : f.url.startsWith(dir) && f.url !== g.link));
@@ -693,7 +709,8 @@
   const pushC = (id) => Object.assign({ due: true, mat: true, ta: true, exam: true }, (S.pushC || {})[id]);
   // Dove carica il proprio TA: il token della cartella Polybox o la pagina del link del gruppo (come taFiles).
   function taSpec(id) {
-    const g = custom(id).group; if (!g || !g.link) return null;
+    const g = custom(id).group; if (!g) return null;
+    if (!g.link) return g.ta && taWords(g.ta).length ? { name: String(g.ta).slice(0, 80) } : null;
     const tok = (g.link.match(/polybox\.ethz\.ch\/index\.php\/s\/([A-Za-z0-9]+)/) || [])[1];
     return tok ? { tok } : { dir: g.link.replace(/[?#].*$/, '').replace(/[^/]*$/, '') };
   }

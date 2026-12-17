@@ -27,15 +27,30 @@ async function subKey(endpoint) {
 }
 const str = (s, n) => String(s ?? '').slice(0, n);
 // Cartella del proprio TA (token Polybox o pagina del gruppo): solo i file del TA scelto danno un avviso.
+// Il TA di un file: il primo pezzo della sua cartella ("Y. Huang / Notes") confrontato con il nome del TA del gruppo.
+const taWords = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-_]/g, ' ').replace(/[^a-z. ]/g, ' ').split(/\s+/).filter((w) => w && w !== '.');
+function taNameMatch(folder, name) {
+  const fw = taWords(String(folder || '').split('/')[0]), nw = taWords(name).map((w) => w.replace(/\./g, ''));
+  if (!fw.length || !nw.length) return false;
+  let full = 0;
+  for (const w0 of fw) {
+    const w = w0.replace(/\./g, ''); if (!w) continue;
+    if (w0.endsWith('.') || w.length === 1) { if (!nw.some((x) => x[0] === w[0])) return false; }
+    else if (nw.includes(w)) full++;
+    else return false;
+  }
+  return full > 0;
+}
 function cleanTA(x) {
   if (!x) return null;
+  if (typeof x.name === 'string' && taWords(x.name).length) return { name: str(x.name, 80) };
   if (/^[A-Za-z0-9]{5,40}$/.test(x.tok || '')) return { tok: x.tok };
   try { const u = new URL(x.dir); if (u.protocol === 'https:' && /(^|\.)ethz\.ch$/.test(u.hostname)) return { dir: str(u.href, 300) }; } catch (e) { /* non valido */ }
   return null;
 }
-const taMatch = (ta, url) => !!ta && (ta.tok ? url.includes('/s/' + ta.tok) : url.startsWith(ta.dir));
+const taMatch = (ta, f) => !!ta && (ta.name ? taNameMatch(f.folder, ta.name) : ta.tok ? f.url.includes('/s/' + ta.tok) : f.url.startsWith(ta.dir));
 // Per ogni corso: il materiale del corso se c.f (vecchie app: sempre), quello dei TA solo dal proprio TA.
-const wantFile = (c, f) => (f.cat === 'ta' ? taMatch(c.ta, f.url) : c.f !== 0);
+const wantFile = (c, f) => (f.cat === 'ta' ? taMatch(c.ta, f) : c.f !== 0);
 
 // Controlla e ripulisce quello che arriva dall'app: niente altro viene salvato.
 function cleanSub(b) {
