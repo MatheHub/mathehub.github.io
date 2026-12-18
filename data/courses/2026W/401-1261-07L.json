@@ -2443,6 +2443,16 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "ÜS 13 Mittwoch",
+      "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+13+Mittwoch.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Janis Wiederkehr",
+      "modified": "2026-12-18T09:00:04Z",
+      "login": false,
+      "firstSeen": "2026-12-18T09:36:05Z"
+    },
+    {
       "title": "ÜS 13 Pruefung HS24",
       "url": "https://polybox.ethz.ch/index.php/s/n8ipZMLsRjeKmbP/download?path=%2F&files=%C3%9CS+13+Pruefung+HS24.pptx",
       "cat": "ta",
@@ -3310,7 +3320,7 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-17T13:04:37Z",
+  "checked": "2026-12-18T09:36:05Z",
   "groups": [
     {
       "day": "tue",

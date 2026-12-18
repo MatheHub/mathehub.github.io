@@ -276,6 +276,22 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Lect 26",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect26.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-18T09:36:05Z"
+    },
+    {
+      "title": "Lect 26",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/CA2026-Lect27.pdf",
+      "cat": "notes",
+      "section": "Summary of the lectures",
+      "login": false,
+      "firstSeen": "2026-12-18T09:36:05Z"
+    },
+    {
       "title": "Notes 1",
       "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/sc/notes_wang.pdf",
       "cat": "notes",
@@ -484,12 +500,12 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
-      "title": "Dec 11",
-      "url": "https://sam-up.math.ethz.ch/?lecture=401-2303-00&serie=s11",
-      "cat": "submit",
+      "title": "Set 11 solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol11-26.pdf",
+      "cat": "solutions",
       "section": "Exercises",
       "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
+      "firstSeen": "2026-12-18T09:36:05Z"
     },
     {
       "title": "Set 12",
@@ -1649,7 +1665,8 @@
       "n": 11,
       "label": "Set 11",
       "due": "2026-12-11T14:00",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex11-26.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/ex11-26.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-2303-00L/ex/Sol11-26.pdf"
     },
     {
       "n": 12,
@@ -1662,7 +1679,7 @@
     "Problem sets will be uploaded on Wednesdays after the week's lectures and will be due the Friday (2.00pm) of the following week. Upload your solutions before the corresponding deadline using the SAM-up tool (please ensure your solutions are uploaded into the correct file). In each problem set there will be two starred exercises, each of which can provide up to 1 point. Points will be awarded by the TAs in case of correct solutions or of significant work. At the end of the semester, students who gained a sufficient amount of points (8+) will be eligible for a bonus on the final grade of the exam, up to 0.25. Please ensure your submitted work is legible!"
   ],
   "ok": true,
-  "checked": "2026-12-16T17:14:27Z",
+  "checked": "2026-12-18T09:36:05Z",
   "groups": [
     {
       "day": "tue",

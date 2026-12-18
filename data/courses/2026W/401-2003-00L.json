@@ -172,6 +172,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Rings are Geometric Objects",
+      "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F18.12&files=Rings+are+Geometric+Objects.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Andres Lopez / 18.12",
+      "modified": "2026-12-18T07:44:56Z",
+      "login": false,
+      "firstSeen": "2026-12-18T09:36:05Z"
+    },
+    {
       "title": "Notes 21.10",
       "url": "https://polybox.ethz.ch/index.php/s/rtCpjAEra5YB29E/download?path=%2F21.10+%26+sheet+5&files=Notes+21.10.pdf",
       "cat": "ta",
@@ -1369,7 +1379,7 @@
     "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
   ],
   "ok": true,
-  "checked": "2026-12-17T13:04:37Z",
+  "checked": "2026-12-18T09:36:05Z",
   "groups": [
     {
       "day": "wed",
