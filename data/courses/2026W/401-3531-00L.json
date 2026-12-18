@@ -196,6 +196,30 @@
       "firstSeen": "2026-12-13T14:15:01Z"
     },
     {
+      "title": "Solution sheet 12",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Sol12.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-18T21:59:03Z"
+    },
+    {
+      "title": "Exercise sheet 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Ex13.pdf",
+      "cat": "series",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-18T21:59:03Z"
+    },
+    {
+      "title": "Solution sheet 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Sol13.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-18T21:59:03Z"
+    },
+    {
       "title": "Prof. Lang's website",
       "url": "https://people.math.ethz.ch/~lang/DG1_9Jan2025.pdf",
       "cat": "other",
@@ -286,14 +310,22 @@
       "n": 12,
       "label": "Exercise sheet 12",
       "due": "2026-12-15T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Ex12.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Ex12.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Sol12.pdf"
+    },
+    {
+      "n": 13,
+      "label": "Exercise sheet 13",
+      "due": "2026-12-19T23:59",
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Ex13.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3531-00L/ex/Sol13.pdf"
     }
   ],
   "bonusText": [
 
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-18T21:59:03Z",
   "groups": [
     {
       "day": "thu",
