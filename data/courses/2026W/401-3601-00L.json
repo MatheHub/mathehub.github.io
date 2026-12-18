@@ -220,6 +220,14 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Solutions",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/ex/sol13.pdf",
+      "cat": "solutions",
+      "section": "Exercise sheets",
+      "login": false,
+      "firstSeen": "2026-12-18T17:43:23Z"
+    },
+    {
       "title": "Roman Lemonde · Lösung",
       "url": "https://polybox.ethz.ch/index.php/s/JHonGBTmBE4fL5K",
       "cat": "solutions",
@@ -254,7 +262,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-17T19:45:05Z",
+  "checked": "2026-12-18T17:43:23Z",
   "groups": [
     {
       "day": "tue",
