@@ -842,6 +842,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Kahoot_Solutions",
+      "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2F&files=Kahoot_Solutions.pdf",
+      "cat": "ta",
+      "section": "Weekly material and assignments",
+      "folder": "Kyran Stoecklin",
+      "modified": "2026-12-19T23:35:58Z",
+      "login": false,
+      "firstSeen": "2026-12-20T04:59:45Z"
+    },
+    {
       "title": "Sylow bingo v3",
       "url": "https://polybox.ethz.ch/index.php/s/geGP5xsmj2iC36s/download?path=%2F&files=Sylow+bingo+v3.pdf",
       "cat": "ta",
@@ -1379,7 +1389,7 @@
     "Information about quizzes: For 10 or more passed quizzes, there is a grade bonus of 0.25 grade points. For fewer passed quizzes, the bonus is proportional. The bonus is added to the unrounded grade from the exam; the result is rounded to the final grade."
   ],
   "ok": true,
-  "checked": "2026-12-18T09:36:05Z",
+  "checked": "2026-12-20T04:59:45Z",
   "groups": [
     {
       "day": "wed",
