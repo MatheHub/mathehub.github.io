@@ -550,6 +550,16 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
+      "title": "Exercise - RMP",
+      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni&files=Exercise+-+RMP.pdf",
+      "cat": "ta",
+      "section": "Exercises",
+      "folder": "A. Compagnoni",
+      "modified": "2026-12-20T23:43:43Z",
+      "login": false,
+      "firstSeen": "2026-12-21T05:40:33Z"
+    },
+    {
       "title": "Geometry - T. Ilmanen",
       "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FA.+Compagnoni&files=Geometry+-+T.+Ilmanen.pdf",
       "cat": "ta",
@@ -1330,126 +1340,6 @@
       "firstSeen": "2026-12-12T09:38:19Z"
     },
     {
-      "title": "1. Einleitung, Holomorphie und Cauchy–Riemann-Gleichungen",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=1.+Einleitung%2C+Holomorphie+und+Cauchy%E2%80%93Riemann-Gleichungen.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-09-23T07:17:15Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "10. Prinzip vom Argument, Rouché, Offenheitssatz, Maximumsprinzip",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=10.+Prinzip+vom+Argument%2C+Rouch%C3%A9%2C+Offenheitssatz%2C+Maximumsprinzip.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-11-25T08:02:48Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "11. Aufgaben zum Offenheitssatz und Maximumsprinzip, Homotopien",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=11.+Aufgaben+zum+Offenheitssatz+und+Maximumsprinzip%2C+Homotopien.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-12-01T15:19:14Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "12. Der Logarithmus, Integral mit Verzweigungsschnitt, Windungszahlen",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=12.+Der+Logarithmus%2C+Integral+mit+Verzweigungsschnitt%2C+Windungszahlen.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-12-08T16:29:26Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "2. Kurvenintegrale",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=2.+Kurvenintegrale.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-09-29T16:47:35Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "3. Stammfunktionen, Goursat und Cauchy zum Ersten",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=3.+Stammfunktionen%2C+Goursat+und+Cauchy+zum+Ersten.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-10-06T18:44:52Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "4. Die Integralformel von Cauchy und der Satz von Liouville",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=4.+Die+Integralformel+von+Cauchy+und+der+Satz+von+Liouville.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-10-13T14:27:57Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "5. Ordnung von Nullstellen, Identitätssatz",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=5.+Ordnung+von+Nullstellen%2C+Identit%C3%A4tssatz.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-10-20T15:23:41Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "6. Identitätssatz (zum Zweiten), Holomorphe Funktionen durch Folgen und Integrale",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=6.+Identit%C3%A4tssatz+%28zum+Zweiten%29%2C+Holomorphe+Funktionen+durch+Folgen+und+Integrale.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-10-27T15:29:57Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "7. Singularitäten und Residuen",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=7.+Singularit%C3%A4ten+und+Residuen.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-11-03T17:46:49Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "8. Nachbesprechung Probeprüfung",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=8.+Nachbesprechung+Probepr%C3%BCfung.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-11-10T19:10:47Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
-      "title": "9. Reelle Integrale, Wesentliche Singularitäten, Meromorphe Funktionen",
-      "url": "https://polybox.ethz.ch/index.php/s/5ixCMDzP6p5jqcP/download?path=%2FC.+Tulej%2FNotizen&files=9.+Reelle+Integrale%2C+Wesentliche+Singularit%C3%A4ten%2C+Meromorphe+Funktionen.pdf",
-      "cat": "ta",
-      "section": "Exercises",
-      "folder": "C. Tulej/Notizen",
-      "modified": "2026-11-17T15:24:00Z",
-      "login": false,
-      "firstSeen": "2026-12-12T09:38:19Z"
-    },
-    {
       "title": "Complex functions visualization Mathematica",
       "url": "https://polybox.ethz.ch/index.php/s/LMo3Jpebp29mzSX/download?path=%2F&files=Complex+functions+visualization+Mathematica.nb",
       "cat": "ta",
@@ -1679,7 +1569,7 @@
     "Problem sets will be uploaded on Wednesdays after the week's lectures and will be due the Friday (2.00pm) of the following week. Upload your solutions before the corresponding deadline using the SAM-up tool (please ensure your solutions are uploaded into the correct file). In each problem set there will be two starred exercises, each of which can provide up to 1 point. Points will be awarded by the TAs in case of correct solutions or of significant work. At the end of the semester, students who gained a sufficient amount of points (8+) will be eligible for a bonus on the final grade of the exam, up to 0.25. Please ensure your submitted work is legible!"
   ],
   "ok": true,
-  "checked": "2026-12-18T09:36:05Z",
+  "checked": "2026-12-21T05:40:33Z",
   "groups": [
     {
       "day": "tue",
