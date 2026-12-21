@@ -186,6 +186,14 @@
       "section": "Exercises",
       "login": false,
       "firstSeen": "2026-12-13T10:17:02Z"
+    },
+    {
+      "title": "Solutions 13",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3461-00L/ex/ExSheet13Sol.pdf",
+      "cat": "solutions",
+      "section": "Exercises",
+      "login": false,
+      "firstSeen": "2026-12-21T15:20:43Z"
     }
   ],
   "series": [
@@ -274,7 +282,8 @@
       "n": 13,
       "label": "Exercise sheet 13",
       "due": "2026-12-18T23:59",
-      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3461-00L/ex/ExSheet13.pdf"
+      "file": "https://metaphor.ethz.ch/x/2026/hs/401-3461-00L/ex/ExSheet13.pdf",
+      "sol": "https://metaphor.ethz.ch/x/2026/hs/401-3461-00L/ex/ExSheet13Sol.pdf"
     }
   ],
   "bonusText": [
@@ -282,7 +291,7 @@
     "The exam will be written and will last 3 hours. You will not have the possibility of using written notes, books, printed material and electronic devices, but approximately 30% of the total points distribution will be multiple choices, while the remaining 70% will be exercises. The exercise sheets posted in this page will not influece your final mark at the exam (no bonus points)."
   ],
   "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "checked": "2026-12-21T15:20:43Z",
   "groups": [
     {
       "day": "mon",
