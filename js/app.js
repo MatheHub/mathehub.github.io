@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.17';
+  const VERSION = '0.9.18';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -98,8 +98,10 @@
         }
       }
       const ed = cu.exam && parseD(cu.exam.date);
-      if (ed && (opts.past || ed >= now)) out.push({ type: 'exam', date: ed, time: true, title: t('ex.event', { c: c.title }), course: id, room: cu.exam.room || '' });
+      if (ed && (opts.past || ed >= now)) out.push({ type: 'exam', date: ed, time: true, title: t('ex.event', { c: examTitle(id) }), course: id, room: cu.exam.room || '' });
     }
+    // Esami rimasti da un semestre archiviato (se si danno con la seconda parte del corso, ci sono già sopra).
+    for (const x of pendList()) if (x.d && !x.mate) out.push({ type: 'exam', date: x.d, time: true, title: t('ex.event', { c: x.c.title }), course: x.id, href: x.href, color: x.c.color, room: x.ex.room || '' });
     if (opts.admin !== false) for (const a of H.ADMIN) {
       if (a.kind === 'holiday' && !opts.holidays) continue;
       const d = parseD(a.date), e = parseD(a.end || a.date);
@@ -115,7 +117,7 @@
     const tag = x.s ? `<span class="tag st-${x.s.status}">${t((x.type === 'quiz' ? 'qst.' : 'st.') + x.s.status)}</span>` : '';
     const inner = `<span class="ico">${icon}</span><span class="grow"><span class="lbl">${esc(x.title)}</span>
       <span class="sub">${when}${x.room ? ' · ' + esc(x.room) : ''}${rel ? ' · <b>' + rel + '</b>' : ''}</span></span>${tag}`;
-    return x.course ? `<a class="row cc ${x.type === 'exam' ? 'imp' : ''}" style="--cc:${ccol(x.course)}" href="#/course/${x.course}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
+    return x.course ? `<a class="row cc ${x.type === 'exam' ? 'imp' : ''}" style="--cc:${esc(x.color || ccol(x.course))}" href="${esc(x.href || '#/course/' + x.course)}">${inner}</a>` : `<div class="row ${x.a.important ? 'imp' : ''}">${inner}</div>`;
   }
 
   function linkRow(label, url, sub, icon) {
@@ -742,10 +744,10 @@
     const P = pushPrefs(), now = Date.now(), lim = now + 60 * 864e5, out = [];
     const add = (t, title, body, url, k) => { if (t > now && t < lim) out.push({ t, title, body, url, k }); };
     for (const x of deadlines({ admin: true, holidays: false })) {
-      const url = x.course ? `#/course/${x.course}` : '#/deadlines';
+      const url = x.course ? `#/course/${x.course}` : '#/deadlines', eurl = x.href || url + '#exam';
       if (x.type === 'exam') {
         if (!P.exams || (x.course && !pushC(x.course).exam)) continue;
-        [7 * 864e5, 864e5].forEach((o) => add(x.date - o, `🎯 ${x.title}`, `${fmtDate(x.date, true)}${x.room ? ' · ' + x.room : ''}`, url + '#exam', 'exam'));
+        [7 * 864e5, 864e5].forEach((o) => add(x.date - o, `🎯 ${x.title}`, `${fmtDate(x.date, true)}${x.room ? ' · ' + x.room : ''}`, eurl, 'exam'));
       } else if (x.type === 'admin') {
         if (!P.exams || !(x.a.important || x.a.kind === 'exam' || x.a.kind === 'enrol')) continue;
         const d = new Date(x.date); d.setDate(d.getDate() - 1); d.setHours(9, 0, 0, 0);
@@ -1465,6 +1467,7 @@
       const p = S.plan[id] || (S.plan[id] = {});
       if (!p.done) { p.planned = true; p.sem = S.semesterNo; }
     }
+    for (const x of pendList()) if (x.mate && x.ex.date && !(custom(x.mate).exam || {}).date) custom(x.mate).exam = Object.assign({}, x.ex);
     S.onboarded = true; pick = null; save();
   }
 
@@ -1501,6 +1504,8 @@
           <span class="meta">${c.number ? esc(c.number) + ' · ' : ''}${c.ects ? c.ects + ' ' + t('common.ects') : ''}${c.block ? ' · ' + t('c.block', { n: c.block }) : ''}</span>
           ${c.lecturers ? `<span class="meta">${esc(c.lecturers)}</span>` : ''}${newFileCount(c.id) ? `<span class="tag new">${t('f.newFiles', { n: newFileCount(c.id) })}</span>` : ''}</a>`).join('')}</div>`
         : `<p class="card muted">${t('courses.empty')}</p>`}
+      ${pendList().length ? `<section class="card" id="pend"><h3>🎯 ${t('ar.pendT')}</h3>${pendList().map((x) => `<a class="row cc" style="--cc:${esc(x.c.color)}" href="${x.href}"><span class="grow"><span class="lbl">${esc(x.c.title)}</span>
+        <span class="sub">${[tName(x.sk), x.mate ? t('ar.with', { c: esc(course(x.mate).title) }) : '', x.d ? fmtDate(x.d, true) : ''].filter(Boolean).join(' · ')}</span></span><span class="chev">›</span></a>`).join('')}</section>` : ''}
       <a class="btn ghost" href="#/pick">${t('courses.edit')}</a>`, { tab: 'courses' });
   }
 
@@ -1569,7 +1574,7 @@
       <label class="field">${t('b.notes')}<textarea data-change="bonus" data-id="${id}" data-f="info" rows="2" placeholder="${t('c.bonusInfoPh')}">${esc(b.info)}</textarea></label>`;
 
     // Esame
-    const ex = cu.exam || {}, ixe = ix && ix.exam;
+    const ex = cu.exam || {}, ixe = ix && ix.exam, jw = jointWith(id);
     const kinds = ['polyDoc', 'polyTA', 'exams', 'material', 'submit', 'other'];
     // Prossima scadenza del corso (serie non ancora consegnate)
     // Schede: Panoramica, Serie, Materiale, Link. Un link con #series, #bonus o #exam apre la scheda giusta.
@@ -1616,7 +1621,9 @@
       <section class="card" data-pane="mat"><h3>${t('c.polybox')}</h3>${fileGroup(id, 'ta', files('ta').filter((f) => !mineSet.has(f.url)), since)}${mine('polyDoc')}${mine('polyTA')}
         ${files('ta').length || cu.links.some((l) => l.kind.startsWith('poly')) ? '' : `<p class="muted small">${t('c.polyboxHint')}</p>`}</section>
       <section class="card" data-pane="ov" id="exam"><h3>🎯 ${t('ex.title')}</h3>
-        ${ixe && ixe.mode ? `<p class="muted small">VVZ: ${esc(ixe.mode)}</p>` : ''}
+        ${H.JOINT[id] && term().kind === 'HS' ? `<p>${t('ex.jointInfo', { c: esc(planById(H.JOINT[id]).title) })}</p>` : ''}
+        ${jw ? `<p>${t('ex.jointWith', { c: esc(jw.c.title) })}${jw.c.bonus ? ' ' + t('ex.jointBonus', { b: num(jw.c.bonus).toLocaleString(LOCALE(), { maximumFractionDigits: 3 }) }) : ''} <a href="${jw.href}">${t('ex.jointGo')} ›</a></p>` : ''}
+        ${ixe && ixe.mode && !(H.JOINT[id] && term().kind === 'HS') ? `<p class="muted small">VVZ: ${esc(ixe.mode)}</p>` : ''}
         <div class="two2"><label class="field">${t('ex.date')}<input type="datetime-local" value="${esc(ex.date || '')}" data-change="exam" data-id="${id}" data-f="date"></label>
         <label class="field">${t('ex.room')}<input value="${esc(ex.room || '')}" data-change="exam" data-id="${id}" data-f="room" placeholder="HG …"></label></div>
         <p class="muted small">${t('ex.hint')}</p>
@@ -1872,10 +1879,11 @@
     });
     const fresh = icsItems().filter((x) => !(S.calDone || []).includes(x.uid)).length;
     const exams = S.active.map(course).filter(Boolean).map((c) => {
-      const e = custom(c.id).exam || {}, d = parseD(e.date);
-      return `<a class="row" href="#/course/${c.id}#exam"><span class="ico">🎯</span><span class="grow"><span class="lbl">${esc(c.title)}</span>
-        <span class="sub">${d ? fmtDate(d, true) + (e.room ? ' · ' + esc(e.room) : '') + (d >= startOfDay(new Date()) ? ' · <b>' + relDay(d) + '</b>' : '') : t('ex.missing')}</span></span><span class="chev">›</span></a>`;
-    }).join('');
+      const e = custom(c.id).exam || {}, d = parseD(e.date), later = !d && H.JOINT[c.id] && term().kind === 'HS';
+      return `<a class="row" href="#/course/${c.id}#exam"><span class="ico">🎯</span><span class="grow"><span class="lbl">${esc(examTitle(c.id))}</span>
+        <span class="sub">${later ? t('ex.joint1', { c: esc(planById(H.JOINT[c.id]).title) }) : d ? fmtDate(d, true) + (e.room ? ' · ' + esc(e.room) : '') + (d >= startOfDay(new Date()) ? ' · <b>' + relDay(d) + '</b>' : '') : t('ex.missing')}</span></span><span class="chev">›</span></a>`;
+    }).join('') + pendList().filter((x) => !x.mate).map((x) => `<a class="row" href="${x.href}"><span class="ico">🎯</span><span class="grow"><span class="lbl">${esc(x.c.title)}</span>
+        <span class="sub">${x.d ? fmtDate(x.d, true) + (x.ex.room ? ' · ' + esc(x.ex.room) : '') + ' · <b>' + relDay(x.d) + '</b>' : t('ex.missing')}</span></span><span class="chev">›</span></a>`).join('');
     const cal = S.dlView === 'cal';
     layout(t('dl.title'), `
       <div class="seg" style="--cc:var(--eth)"><button class="${cal ? '' : 'on'}" data-action="dl-view" data-v="list">📋 ${t('cal.list')}</button><button class="${cal ? 'on' : ''}" data-action="dl-view" data-v="cal">📅 ${t('cal.cal')}</button></div>
@@ -1984,6 +1992,38 @@
     } else S.semesterNo = n;
     pick = null; save(); wrapCount(); loadIndex(); if (S.active.length) moodleSync(true);
   }
+  /* Esami ancora da fare di un semestre archiviato: le prime parti dei corsi annuali (H.JOINT), gli esami con una data
+     futura e quelli segnati a mano (S.pend['semkez/id'] = true/false). Restano in Corsi e Scadenze fino all'esame. */
+  const jointFirst = (id) => Object.keys(H.JOINT).find((k) => H.JOINT[k] === id) || null;
+  const pendOf = (sk, id) => {
+    const a = (S.arch || {})[sk], c = a && a.courses.find((x) => x.id === id), m = (S.pend || {})[sk + '/' + id];
+    if (!c || (S.plan[id] || {}).done || m === false || S.active.includes(id)) return null;
+    const cu = a.custom[id] || {}, ex = cu.exam || {}, own = parseD(ex.date), today = startOfDay(new Date());
+    // L'esame si dà insieme alla seconda parte, se la si segue: vale la sua data.
+    const mate = H.JOINT[id] && S.active.includes(H.JOINT[id]) ? H.JOINT[id] : null;
+    const d = mate ? parseD((custom(mate).exam || {}).date) : own;
+    if (d && d < today) return null;
+    if (!m && !(H.JOINT[id] && /W$/.test(sk) && S.term === nextTerm(sk)) && !d) return null;
+    return { sk, id, c, d, ex, mate, href: `#/archive/${sk}#ar-${id}` };
+  };
+  const pendList = () => archList().flatMap((sk) => S.arch[sk].courses.map((c) => pendOf(sk, c.id))).filter(Boolean);
+  const jointWith = (id) => { const f = jointFirst(id); return (f && pendList().find((x) => x.id === f)) || null; };
+  const inArch = (id) => (S.active.includes(id) ? null : archList().find((sk) => S.arch[sk].active.includes(id)) || null);
+  // Titolo dell'esame: «Analysis III (Measure Theory) + Analysis IV (…)» se le due parti si danno insieme.
+  const examTitle = (id) => { const j = jointWith(id), c = course(id); return (j ? j.c.title.replace(/\s*\(.*\)$/, '') + ' + ' : '') + (c ? j ? c.title.replace(/\s*\(.*\)$/, '') : c.title : id); };
+  // Materiale di un corso archiviato: l'indice dei file resta pubblicato, si scarica solo se serve.
+  async function archFiles(sk, id) {
+    const a = S.arch[sk], c = a && a.courses.find((x) => x.id === id), k = sk + '/' + id; if (!c || !c.number) return;
+    H.AF = H.AF || {}; H.AF[k] = 'load'; keep(render);
+    const d = await getJSON(`data/courses/${sk}/${c.number}.json`); H.AF[k] = d && d.files ? d.files : []; keep(render);
+  }
+  function archFilesHtml(sk, c) {
+    const f = (H.AF || {})[sk + '/' + c.id]; if (!c.number) return '';
+    if (!f) return `<button class="btn small" data-action="arch-files" data-sk="${sk}" data-id="${esc(c.id)}">${t('ar.files')}</button>`;
+    if (f === 'load') return `<p class="muted small">${t('f.loading')}</p>`;
+    const g = (k) => fileGroup(sk + '-' + c.id, k, f.filter((x) => x.cat === k).map((x) => Object.assign({ cid: c.id }, x)), '');
+    return `<h4>${t('c.material')}</h4>` + (['notes', 'series', 'solutions', 'exams', 'other', 'ta'].map(g).join('') || `<p class="muted small">${t('f.none')}</p>`);
+  }
   const archList = () => Object.keys(S.arch || {}).sort().reverse();
   function viewArchive(sk) {
     const a = (S.arch || {})[sk];
@@ -1996,17 +2036,20 @@
     const q = a.sum, tile = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`, dec = (x) => num(x).toLocaleString(LOCALE(), { maximumFractionDigits: 3 });
     const items = (arr, pre) => arr.map((x) => `<div class="arow"><span class="grow">${esc(x.name)}</span>${filled(x) ? `<span class="muted small">${esc(x.got)}${num(x.max) ? ' / ' + esc(x.max) : ''}</span>` : ''}<span class="tag st-${esc(x.status)}">${t(pre + x.status)}</span></div>`).join('');
     const card = (c) => {
-      const cu = a.custom[c.id] || {}, se = cu.series || [], qz = cu.quiz || [], ex = cu.exam && parseD(cu.exam.date), g = cu.group, inPlan = !!planById(c.id), ok = (S.plan[c.id] || {}).done;
+      const cu = a.custom[c.id] || {}, se = cu.series || [], qz = cu.quiz || [], ex = cu.exam && parseD(cu.exam.date), g = cu.group, inPlan = !!planById(c.id), ok = (S.plan[c.id] || {}).done, pd = pendOf(sk, c.id);
       const done = se.filter((x) => ['done', 'submitted', 'corrected'].includes(x.status) || filled(x)).length;
       return `<details class="card acourse" id="ar-${esc(c.id)}" style="--cc:${esc(c.color)}"><summary><span class="mono">${esc(mono(c.title))}</span><span class="grow"><b>${esc(c.title)}</b>
-          <span class="sub">${[c.ects ? c.ects + ' ' + t('common.ects') : '', se.length ? t('ar.series', { a: done, b: se.length }) : '', c.bonus ? t('ar.bonus', { b: dec(c.bonus) }) : ''].filter(Boolean).join(' · ')}</span></span>${ok ? `<span class="tag st-corrected">${t('ar.passed')}</span>` : ''}</summary>
+          <span class="sub">${[c.ects ? c.ects + ' ' + t('common.ects') : '', se.length ? t('ar.series', { a: done, b: se.length }) : '', c.bonus ? t('ar.bonus', { b: dec(c.bonus) }) : ''].filter(Boolean).join(' · ')}</span></span>${ok ? `<span class="tag st-corrected">${t('ar.passed')}</span>` : pd ? `<span class="tag">${t('ar.pendTag')}</span>` : ''}</summary>
         ${inPlan ? `<label class="check"><input type="checkbox" ${ok ? 'checked' : ''} data-action="arch-pass" data-id="${esc(c.id)}"> ${t('ar.pass')}</label>` : ''}
+        ${ok ? '' : `<label class="check"><input type="checkbox" ${pd ? 'checked' : ''} data-action="arch-pend" data-sk="${sk}" data-id="${esc(c.id)}"> ${t('ar.pend')}</label>`}
+        ${pd && pd.mate ? `<p class="small">${t('ar.mate', { c: esc(course(pd.mate).title) })} <a href="#/course/${pd.mate}#exam">${t('ar.mateGo')} ›</a></p>` : pd ? `<div class="two2"><label class="field">${t('ex.date')}<input type="datetime-local" value="${esc(pd.ex.date || '')}" data-change="arch-exam" data-sk="${sk}" data-id="${esc(c.id)}" data-f="date"></label>
+        <label class="field">${t('ex.room')}<input value="${esc(pd.ex.room || '')}" data-change="arch-exam" data-sk="${sk}" data-id="${esc(c.id)}" data-f="room" placeholder="HG …"></label></div>` : ''}
         <dl class="kv">${c.number ? `<dt>${t('c.number')}</dt><dd>${esc(c.number)}</dd>` : ''}${c.lecturers ? `<dt>${t('c.lecturers')}</dt><dd>${esc(c.lecturers)}</dd>` : ''}
           ${c.M ? `<dt>${t('ar.points')}</dt><dd>${dec(c.P)} / ${dec(c.M)}</dd>` : ''}${c.max ? `<dt>${t('c.bonus')}</dt><dd>+${dec(c.bonus)} (max ${dec(c.max)})</dd>` : ''}
-          ${ex ? `<dt>${t('ex.title')}</dt><dd>${fmtDate(ex, true)}</dd>` : ''}${g && g.ta ? `<dt>TA</dt><dd>${esc(g.ta)}</dd>` : ''}</dl>
+          ${ex && !(pd && pd.mate) ? `<dt>${t('ex.title')}</dt><dd>${fmtDate(ex, true)}</dd>` : ''}${g && g.ta ? `<dt>TA</dt><dd>${esc(g.ta)}</dd>` : ''}</dl>
         ${se.length ? `<h4>${t('series.title')}</h4>${items(se, 'st.')}` : ''}${qz.length ? `<h4>${t('quiz.title')}</h4>${items(qz, 'qst.')}` : ''}
         ${cu.bonus && cu.bonus.info ? `<h4>${t('b.notes')}</h4><p class="small pre">${esc(cu.bonus.info)}</p>` : ''}
-        ${linkRow(t('c.site'), c.site, '', '🌐')}${linkRow(t('c.moodle'), c.moodle, '', '🎓')}${linkRow('VVZ', c.vvz, '', 'ℹ️')}${(cu.links || []).map((l) => linkRow(l.label, l.url, '', '★')).join('')}</details>`;
+        ${archFilesHtml(sk, c)}${linkRow(t('c.site'), c.site, '', '🌐')}${linkRow(t('c.moodle'), c.moodle, '', '🎓')}${linkRow('VVZ', c.vvz, '', 'ℹ️')}${(cu.links || []).map((l) => linkRow(l.label, l.url, '', '★')).join('')}</details>`;
     };
     layout(tName(sk), `<p class="muted small">${t('ar.closed', { d: parseD(a.closed).toLocaleDateString(LOCALE(), { day: 'numeric', month: 'long', year: 'numeric' }), n: a.semesterNo })}</p>
       <section class="card tiles">${tile(a.courses.length, t(a.courses.length === 1 ? 'wr.s1.l1' : 'wr.s1.l'))}${tile(fmt(q.ects), t('common.ects'))}${q.tot ? tile(`${q.solved}/${q.tot}`, t('ar.tSeries')) : ''}${q.got ? tile(dec(q.got), t('ar.tPoints')) : ''}${q.quiz ? tile(q.quiz, t('ar.tQuiz')) : ''}${q.hours ? tile(q.hours, t('ar.tHours')) : ''}</section>
@@ -2056,7 +2099,7 @@
     const best = per.sort((a, b) => b.pct - a.pct)[0]; if (best && per.length > 1) st.best = { c: course(best.id), pct: Math.round(best.pct * 100) };
     st.bonus = S.active.map((id) => ({ c: course(id), b: bonusCalc(id).bonus })).filter((x) => x.c && x.b > 0);
     // Crediti: quelli fatti e quelli dopo gli esami di questo semestre
-    const r = calc(), now2 = r.items.filter((c) => c.planned && !c.done && c.sem === S.semesterNo).reduce((s, c) => s + c.ects, 0);
+    const r = calc(), now2 = r.items.filter((c) => c.planned && !c.done && (c.sem === S.semesterNo ? !(H.JOINT[c.id] && term().kind === 'HS') : pendList().some((x) => x.id === c.id))).reduce((s, c) => s + c.ects, 0);
     st.cr = { done: r.total.done, after: r.total.done + now2, total: H.TOTAL_MIN };
     // Uso dell'app (contato da questa versione in poi)
     const w = S.wrc && S.wrc.term === S.term ? S.wrc : null;
@@ -2554,6 +2597,8 @@
         const sk = el.dataset.sk; if (!(S.arch || {})[sk] || !confirm(t('ar.openQ', { term: tName(sk), now: termLabel() }))) return;
         switchTerm(sk); location.hash = '#/courses'; break;
       }
+      case 'arch-files': archFiles(el.dataset.sk, id); break;
+      case 'arch-pend': S.pend = Object.assign({}, S.pend, { [el.dataset.sk + '/' + id]: !pendOf(el.dataset.sk, id) }); save(); keep(render); break;
       case 'arch-pass': { const pl = S.plan[id] || (S.plan[id] = {}); pl.done = !pl.done; if (pl.done) pl.planned = true; save(); keep(render); break; }
       case 'dl-view': S.dlView = el.dataset.v; save(); keep(render); break;
       case 'cal-f': S.calF = calF(); S.calF[el.dataset.k] = !S.calF[el.dataset.k]; save(); keep(render); break;
@@ -2641,6 +2686,8 @@
       case 'sitem': custom(id)[el.dataset.list || 'series'][+el.dataset.i][f] = el.value; break;
       case 'brule': { const r = bonusRule(id), b = custom(id).bonus;
         b.rule = { source: r.source, type: r.type, rate: r.rate, cap: r.cap, need: r.need, value: r.value, pct: r.pct, [f]: el.value }; break; }
+      case 'arch-exam': { const cu = S.arch[el.dataset.sk].custom[id] || (S.arch[el.dataset.sk].custom[id] = {}); cu.exam = Object.assign(cu.exam || {}, { [f]: el.value });
+        if (el.value) S.pend = Object.assign({}, S.pend, { [el.dataset.sk + '/' + id]: true }); break; }
       case 'exam': { const cu = custom(id); cu.exam = Object.assign(cu.exam || {}, { [f]: el.value }); break; }
       case 'push-pref': S.push = Object.assign(pushPrefs(), { [f]: el.type === 'checkbox' ? el.checked : el.value }); break;
       case 'moodle-course': custom(id).moodleId = el.value; save(); moodleSync(true); return;
@@ -2679,7 +2726,7 @@
   const OPEN = new Set();
   document.addEventListener('toggle', (e) => { const d = e.target; if (d.id) { if (d.open) OPEN.add(d.id); else OPEN.delete(d.id); } }, true);
   function keep(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
-  function visitFromHash() { const [, r, a] = (location.hash || '').split('/'); if (r === 'course' && a) markVisit(decodeURIComponent(a.split('#')[0])); }
+  function visitFromHash() { const [, r, a] = (location.hash || '').split('/'); const c = r === 'course' && a && decodeURIComponent(a.split('#')[0]); if (c && !inArch(c)) markVisit(c); }
   function render() {
     renderView();
     OPEN.forEach((k) => { const d = document.getElementById(k); if (d) d.open = true; });
@@ -2692,13 +2739,14 @@
     switch (route) {
       case 'wrapped': viewCourses(); return openWrapped();
       case 'welcome': return viewWelcome(arg);
-      case 'course': return viewCourse(decodeURIComponent((arg || '').split('#')[0]));
+      case 'course': { const cid = decodeURIComponent((arg || '').split('#')[0]), sk = inArch(cid); // un corso archiviato si apre nell'archivio
+        if (sk) { location.replace(`#/archive/${sk}#ar-${cid}`); return; } return viewCourse(cid); }
       case 'pick': return viewPick();
       case 'planner': return viewPlanner();
       case 'timetable': return viewTimetable();
       case 'deadlines': return viewDeadlines();
       case 'more': return viewMore();
-      case 'archive': return viewArchive(arg || '');
+      case 'archive': { const [sk, an] = (arg || '').split('#'); viewArchive(sk); const d = an && document.getElementById(an); if (d && H.AOPEN !== location.hash) { d.open = true; } H.AOPEN = location.hash; return; }
       case 'links': return viewLinks();
       case 'campus': return viewCampus(decodeURIComponent(arg || ''));
       case 'guide': return viewGuide();

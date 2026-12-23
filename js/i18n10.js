@@ -79,7 +79,7 @@ Object.assign(window.HUB.STRINGS.it, {
   'tt.next': '{term}: si ricomincia il {d}.', 'tt.old': 'Vedi l\'orario del semestre finito', 'tt.holiday': 'Niente lezioni',
   'ns.banner': 'La sessione d\'esami è finita: puoi passare al nuovo semestre ({term}). Scegli i corsi nuovi; i tuoi progressi restano nell\'archivio.',
   'ns.confirm': 'Passare al nuovo semestre ({term}, semestre {n})? Corsi, serie, punti e bonus di adesso vanno nell\'archivio (Altro → Semestri passati) e puoi sempre riaprirli.',
-  'ns.confirmEarly': 'La sessione d\'esami non è ancora finita. Se passi adesso al nuovo semestre ({term}, semestre {n}), i corsi di ora vanno nell\'archivio e spariscono da Corsi e Scadenze, esami compresi. Puoi sempre riaprirli. Continuare?',
+  'ns.confirmEarly': 'La sessione d\'esami non è ancora finita. Se passi adesso al nuovo semestre ({term}, semestre {n}), i corsi di ora vanno nell\'archivio e spariscono da Corsi. Gli esami di cui hai già inserito la data restano nelle scadenze. Puoi sempre riaprirli. Continuare?',
   'ns.early': 'Potrai passare al nuovo semestre quando finiscono le lezioni ({d}).', 'ns.hint': 'I corsi e i progressi di adesso vanno nell\'archivio. Conviene farlo dopo gli esami.',
   'set.newSemText': 'Scegli i corsi che segui in questo semestre.',
   'ar.title': 'Semestri passati', 'ar.empty': 'Qui trovi i corsi e i progressi dei semestri finiti, quando passi a un nuovo semestre.',
@@ -93,7 +93,7 @@ Object.assign(window.HUB.STRINGS.de, {
   'tt.next': '{term}: Weiter geht es am {d}.', 'tt.old': 'Stundenplan des vergangenen Semesters ansehen', 'tt.holiday': 'Keine Vorlesungen',
   'ns.banner': 'Die Prüfungssession ist vorbei: Du kannst ins neue Semester wechseln ({term}). Wähle deine neuen Kurse; dein Fortschritt bleibt im Archiv.',
   'ns.confirm': 'Ins neue Semester wechseln ({term}, Semester {n})? Die jetzigen Kurse, Serien, Punkte und Boni kommen ins Archiv (Mehr → Vergangene Semester) und lassen sich jederzeit wieder öffnen.',
-  'ns.confirmEarly': 'Die Prüfungssession ist noch nicht vorbei. Wenn du jetzt ins neue Semester wechselst ({term}, Semester {n}), kommen die jetzigen Kurse ins Archiv und verschwinden aus Kursen und Terminen, samt Prüfungen. Du kannst sie jederzeit wieder öffnen. Weiter?',
+  'ns.confirmEarly': 'Die Prüfungssession ist noch nicht vorbei. Wenn du jetzt ins neue Semester wechselst ({term}, Semester {n}), kommen die jetzigen Kurse ins Archiv und verschwinden aus den Kursen. Prüfungen, deren Datum du eingetragen hast, bleiben in den Terminen. Du kannst sie jederzeit wieder öffnen. Weiter?',
   'ns.early': 'Du kannst ins neue Semester wechseln, sobald die Vorlesungen zu Ende sind ({d}).', 'ns.hint': 'Die jetzigen Kurse und dein Fortschritt kommen ins Archiv. Am besten nach den Prüfungen.',
   'set.newSemText': 'Wähle die Kurse, die du in diesem Semester besuchst.',
   'ar.title': 'Vergangene Semester', 'ar.empty': 'Hier findest du Kurse und Fortschritt vergangener Semester, sobald du ins neue Semester wechselst.',
@@ -107,7 +107,7 @@ Object.assign(window.HUB.STRINGS.en, {
   'tt.next': '{term}: lectures start on {d}.', 'tt.old': 'See the timetable of the past semester', 'tt.holiday': 'No lectures',
   'ns.banner': 'The exam session is over: you can move to the new semester ({term}). Pick your new courses; your progress stays in the archive.',
   'ns.confirm': 'Move to the new semester ({term}, semester {n})? Your current courses, sheets, points and bonuses go to the archive (More → Past semesters) and you can reopen them any time.',
-  'ns.confirmEarly': 'The exam session is not over yet. If you move to the new semester now ({term}, semester {n}), your current courses go to the archive and leave Courses and Deadlines, exams included. You can reopen them any time. Continue?',
+  'ns.confirmEarly': 'The exam session is not over yet. If you move to the new semester now ({term}, semester {n}), your current courses go to the archive and leave Courses. Exams with a date you entered stay in Deadlines. You can reopen them any time. Continue?',
   'ns.early': 'You can move to the new semester once lectures end ({d}).', 'ns.hint': 'Your current courses and progress go to the archive. Best done after your exams.',
   'set.newSemText': 'Choose the courses you are taking this semester.',
   'ar.title': 'Past semesters', 'ar.empty': 'Courses and progress from past semesters appear here once you move to a new semester.',
@@ -115,4 +115,23 @@ Object.assign(window.HUB.STRINGS.en, {
   'ar.points': 'Bonus points', 'ar.closed': 'Semester {n} · archived {d}', 'ar.tSeries': 'sheets done', 'ar.tPoints': 'points', 'ar.tQuiz': 'quizzes passed', 'ar.tHours': 'timetable hours',
   'ar.open': 'Reopen this semester', 'ar.openHint': 'Its courses come back; the current ones go to the archive.',
   'ar.openQ': 'Reopen this semester ({term})? Your current courses ({now}) go to the archive and you can come back any time.',
+});
+/* 0.9.18: esami insieme alla seconda parte del corso (Analysis III + IV) ed esami ancora da fare. */
+Object.assign(window.HUB.STRINGS.it, {
+  'ex.joint1': 'In estate, insieme con {c}', 'ex.jointInfo': 'L\'esame è nella sessione estiva, insieme con <b>{c}</b>: qui non serve una data per l\'inverno.',
+  'ex.jointWith': 'L\'esame comprende anche <b>{c}</b>.', 'ex.jointBonus': 'Bonus già raccolto: +{b}.', 'ex.jointGo': 'Serie e materiale',
+  'ar.pendT': 'Esami ancora da fare', 'ar.pendTag': 'Esame da fare', 'ar.pend': 'Esame ancora da fare', 'ar.with': 'insieme con {c}',
+  'ar.mate': 'L\'esame è insieme con {c}: data e aula si inseriscono lì.', 'ar.mateGo': 'Apri', 'ar.files': 'Mostra il materiale del corso',
+});
+Object.assign(window.HUB.STRINGS.de, {
+  'ex.joint1': 'Im Sommer, zusammen mit {c}', 'ex.jointInfo': 'Die Prüfung ist in der Sommersession, zusammen mit <b>{c}</b>: Für den Winter brauchst du hier kein Datum.',
+  'ex.jointWith': 'Die Prüfung umfasst auch <b>{c}</b>.', 'ex.jointBonus': 'Schon gesammelter Bonus: +{b}.', 'ex.jointGo': 'Serien und Material',
+  'ar.pendT': 'Noch offene Prüfungen', 'ar.pendTag': 'Prüfung offen', 'ar.pend': 'Prüfung steht noch aus', 'ar.with': 'zusammen mit {c}',
+  'ar.mate': 'Die Prüfung ist zusammen mit {c}: Datum und Raum trägst du dort ein.', 'ar.mateGo': 'Öffnen', 'ar.files': 'Kursmaterial anzeigen',
+});
+Object.assign(window.HUB.STRINGS.en, {
+  'ex.joint1': 'In summer, together with {c}', 'ex.jointInfo': 'The exam is in the summer session, together with <b>{c}</b>: no winter date is needed here.',
+  'ex.jointWith': 'The exam also covers <b>{c}</b>.', 'ex.jointBonus': 'Bonus already collected: +{b}.', 'ex.jointGo': 'Sheets and material',
+  'ar.pendT': 'Exams still to take', 'ar.pendTag': 'Exam to take', 'ar.pend': 'Exam still to take', 'ar.with': 'together with {c}',
+  'ar.mate': 'The exam is together with {c}: enter date and room there.', 'ar.mateGo': 'Open', 'ar.files': 'Show the course material',
 });

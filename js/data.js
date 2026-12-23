@@ -229,4 +229,6 @@ HUB.LIBS = [
 HUB.LIB_HOURS = 'https://library.ethz.ch/en/about-us-and-locations/locations-and-opening-hours/special-opening-hours.html';
 
 /* Periodo delle lezioni per semestre (per mostrare le lezioni nel calendario). */
+// Corsi annuali con un esame unico dopo la seconda parte (sessione estiva): parte autunnale → parte primaverile.
+HUB.JOINT = { ana3: 'ana4', la1: 'la2' };
 HUB.LECTURES = { '2026W': ['2026-09-14', '2026-12-18'], '2027S': ['2027-02-22', '2027-06-04'] };
