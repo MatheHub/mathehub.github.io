@@ -3,7 +3,7 @@
   'use strict';
   if (window.HUB_MOVING) return; // trasloco in corso (js/move.js)
   const H = window.HUB, t = (k, v) => H.t(k, v);
-  const VERSION = '0.9.16';
+  const VERSION = '0.9.17';
   const KEY = 'mathehub.v1';
   const $main = () => document.getElementById('main');
 
@@ -142,6 +142,7 @@
     ['number', 'vvzId', 'lecturers', 'site', 'moodle'].forEach((f) => { if (k[f]) kv[f] = k[f]; });
     if (kv.site && /moodle/.test(kv.site)) delete kv.site;
     if (k.schedule && k.schedule.length) kv.schedule = k.schedule;
+    const fx = H.FILES && H.FILES[term().semkez + '/' + (cc.number || k.number || d.number)]; if (fx && fx.site) kv.site = fx.site;
     return Object.assign({ id, title: base.title, ects: base.ects, cat: base.cat }, d, kv,
       cc.number ? { number: cc.number } : {}, cc.site ? { site: cc.site } : {});
   }
@@ -191,6 +192,7 @@
     try { localStorage.setItem(FKEY, JSON.stringify(H.FILES)); } catch (e) { /* spazio pieno */ }
     H.LOADED = true;
     loading = false;
+    if (sk !== term().semkez) { loadIndex(); return; }
     const synced = S.active.map(syncSeries).some(Boolean);
     if (synced) save();
     const ae = document.activeElement;
@@ -1482,16 +1484,16 @@
   function viewCourses() {
     const list = S.active.map(course).filter(Boolean);
     const dayKey = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date().getDay()];
-    const today = weekSlots().filter((x) => x.day === dayKey);
+    const today = slotsOn(new Date()), hol = lecState() === 'on' ? holidayOn(new Date()) : null, note = lecNote();
     const next = deadlines({ holidays: false }).filter((x) => x.date - new Date() < 8 * 864e5).slice(0, 5);
     const banner = (!isStandalone() && !S.installDismissed && (isIPhone || isIPad || isAndroid)) ?
       `<div class="card banner"><span>📲 ${t('install.banner')}</span><a href="#/guide">${t('install.how')}</a><button class="x" data-action="dismiss-install" aria-label="close">×</button></div>` : '';
-    const cur = H.currentTerm(), nsCard = cur.semkez > S.term && S.onboarded ? `<section class="card moved"><p>${t('ns.banner', { term: t('term.' + cur.kind, { y: cur.year }) })}</p>
+    const nsCard = nsReady() ? `<section class="card moved"><p>${t('ns.banner', { term: tName(nextTerm(S.term)), old: termLabel() })}</p>
       <button class="btn small" data-action="new-sem">${t('set.newSem')}</button></section>` : '';
     layout(t('courses.title'), `${movedCard()}${wrapCard()}${nsCard}${banner}
       <div class="hello"><b class="cap">${new Date().toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="muted small">${termLabel()} · ${t('sem.n', { n: S.semesterNo })}</span></div>
       ${['sat', 'sun'].includes(dayKey) ? '' : `<section class="card"><h3>${t('courses.today')} · ${t('day.' + dayKey)}</h3>
-        ${today.length ? today.map(slotRow).join('') : `<p class="muted">${t('courses.noLectures')}</p>`}</section>`}
+        ${today.length ? today.map(slotRow).join('') : `<p class="muted">${note || (hol ? esc(t('adm.' + hol.id)) + ' · ' + t('tt.holiday') : t('courses.noLectures'))}</p>`}</section>`}
       ${next.length ? `<section class="card"><div class="rowhead"><h3>${t('dl.next')}</h3><a class="small" href="#/deadlines">${t('dl.all')} ›</a></div>${next.map(dlRow).join('')}</section>` : ''}
       ${list.length ? `<div class="cards">${list.map((c) => `<a class="card course" style="--cc:${ccol(c.id)}" href="#/course/${c.id}">
           <span class="mono">${esc(mono(c.title))}</span>
@@ -1766,20 +1768,50 @@
     S.slots.forEach((s) => { const c = s.course ? course(s.course) : null; out.push(Object.assign({}, s, { title: s.title || (c ? c.title : '') })); });
     return out.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || a.start.localeCompare(b.start));
   }
+  // Periodo delle lezioni del semestre che segui: 'before' | 'on' | 'after' ('on' se le date non si conoscono).
+  function lecState(d = new Date()) {
+    const p = lecPeriod(), k = ymd(d);
+    return !p ? 'on' : k < p[0] ? 'before' : k > p[1] ? 'after' : 'on';
+  }
+  const holidayOn = (d) => { const k = ymd(d); return H.ADMIN.find((h) => h.kind === 'holiday' && k >= h.date && k <= (h.end || h.date)) || null; };
+  // Impegni personali aggiunti a mano: valgono anche fuori dalle lezioni e passano al semestre dopo.
+  const personal = (x) => !x.auto && !x.imported && !x.course && x.kind === 'other';
+  const slotsOn = (d) => weekSlots().filter((x) => x.day === dayKeyOf(d) && (personal(x) || (lecState(d) === 'on' && !holidayOn(d))));
+  // La sessione d'esami dopo le lezioni del semestre che segui, e l'inizio del semestre dopo.
+  const sessOf = () => { const p = lecPeriod(); return (p && H.ADMIN.find((a) => /^session\d*$/.test(a.id) && a.date > p[1])) || null; };
+  const dLong = (k) => parseD(k).toLocaleDateString(LOCALE(), { day: 'numeric', month: 'long' });
+  // Si può passare al semestre dopo a lezioni finite; l'app lo propone solo a sessione finita.
+  const nsCan = () => S.onboarded && (lecState() === 'after' || H.currentTerm().semkez > S.term);
+  const nsReady = () => { const x = sessOf(); return nsCan() && (x ? ymd(new Date()) > x.end : H.currentTerm().semkez > S.term); };
+  const tName = (sk) => t('term.' + termOf(sk).kind, { y: termOf(sk).year });
+  function lecNote() {
+    const st = lecState(), p = lecPeriod(); if (st === 'on') return '';
+    if (st === 'before') return t('tt.before', { term: termLabel(), d: dLong(p[0]) });
+    const x = sessOf(), n = (H.LECTURES || {})[nextTerm(S.term)], today = ymd(new Date());
+    return [t('tt.after', { term: termLabel(), d: dLong(p[1]) }), x && today <= x.end ? t('tt.sess', { a: dLong(x.date), b: dLong(x.end) }) : '',
+      n && today < n[0] ? t('tt.next', { term: tName(nextTerm(S.term)), d: dLong(n[0]) }) : ''].filter(Boolean).join(' ');
+  }
   function slotRow(x, del) {
     const now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
-    const live = x.day === dayKeyOf(now) && x.start <= hm && hm < x.end;
+    const live = (personal(x) || (lecState(now) === 'on' && !holidayOn(now))) && x.day === dayKeyOf(now) && x.start <= hm && hm < x.end;
     const inner = `<b>${esc(x.start)}–${esc(x.end)}</b><span class="grow">${esc(x.title)} <span class="muted small">· ${t('tt.kind.' + (x.kind || 'other'))}${x.ta ? ' · ' + esc(x.ta) : ''}</span>${live ? ` <span class="tag live">${t('tt.now')}</span>` : ''}</span>
       ${x.room ? `<span class="tag">${esc(x.room)}</span>` : ''}${del && !x.auto ? `<button class="x" data-action="slot-del" data-sid="${x.id}" aria-label="${t('common.delete')}">×</button>` : ''}`;
     return x.course ? `<a class="lesson cc" style="--cc:${ccol(x.course)}" href="#/course/${x.course}">${inner}</a>` : `<div class="lesson">${inner}</div>`;
   }
   function viewTimetable() {
-    const slots = weekSlots(), today = dayKeyOf(new Date());
+    const slots = weekSlots(), now = new Date(), today = dayKeyOf(now), st = lecState();
+    // Lunedì della settimana mostrata (nel fine settimana, quella dopo): serve per segnare i giorni di vacanza.
+    const wd = now.getDay(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (wd === 0 ? 1 : wd === 6 ? 2 : 1 - wd));
+    const week = (list, live) => DAYS.map((d, i) => { const day = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i), hol = live && st === 'on' ? holidayOn(day) : null;
+      const l = list.filter((s) => s.day === d && (!hol || personal(s)));
+      return `<section class="card ${live && d === today ? 'today' : ''}">
+        <h3>${t('day.' + d)}${hol ? ` · ${esc(t('adm.' + hol.id))}` : ''}</h3>${l.length ? l.map((x) => slotRow(x, true)).join('') : `<p class="muted small">${hol ? t('tt.holiday') : '—'}</p>`}</section>`; }).join('');
+    const own = slots.filter(personal), note = lecNote();
     const timeSel = (name, def) => `<input type="time" name="${name}" value="${def}" step="900" required>`;
     const imported = S.slots.filter((s) => s.imported).length;
     layout(t('tt.title'), `
-      ${DAYS.map((d) => { const list = slots.filter((s) => s.day === d); return `<section class="card ${d === today ? 'today' : ''}">
-        <h3>${t('day.' + d)}</h3>${list.length ? list.map((x) => slotRow(x, true)).join('') : '<p class="muted small">—</p>'}</section>`; }).join('')}
+      ${note ? `<section class="card moved" id="ttnote"><p>${note}</p>${nsReady() ? `<button class="btn small" data-action="new-sem">${t('set.newSem')}</button>` : ''}</section>` : ''}
+      ${st === 'after' ? `${own.length ? week(own, true) : ''}<details class="ttold" id="ttold"><summary>${t('tt.old', { term: termLabel() })}</summary>${week(slots.filter((x) => !personal(x)), false)}</details>` : week(slots, st === 'on')}
       <label class="check card"><input type="checkbox" ${S.autoLectures ? 'checked' : ''} data-change="auto-lectures"> ${t('tt.lectures')}</label>
       <details class="card"><summary>+ ${t('tt.addSlot')}</summary>
         <form id="slotform" class="stack" onsubmit="return false">
@@ -1910,6 +1942,7 @@
   function viewMore() {
     layout(t('more.title'), `<section class="card">
       ${wrapOpen() ? `<a class="row" href="#/wrapped"><span class="ico">🎉</span><span class="grow lbl">${t('wr.more')} · ${esc(term().kind + ' ' + term().year)}</span><span class="chev">›</span></a>` : ''}
+      ${archList().length ? `<a class="row" href="#/archive"><span class="ico">🗂️</span><span class="grow lbl">${t('ar.title')}</span><span class="chev">›</span></a>` : ''}
       <a class="row" href="#/campus"><span class="ico">🧭</span><span class="grow lbl">${t('cam.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/search"><span class="ico">🔎</span><span class="grow lbl">${t('s.title')}</span><span class="chev">›</span></a>
       <a class="row" href="#/offline"><span class="ico">📥</span><span class="grow lbl">${t('o.title')}</span><span class="chev">›</span></a>
@@ -1919,6 +1952,66 @@
       <a class="row" href="#/guide"><span class="ico">❓</span><span class="grow lbl">${t('nav.guide')}</span><span class="chev">›</span></a>
       <a class="row" href="#/settings"><span class="ico">⚙️</span><span class="grow lbl">${t('set.title')}</span><span class="chev">›</span></a></section>
       <p class="muted small center">${t('app.name')} · ${t('set.version', { v: VERSION })}<br>${t('app.by')}</p><p class="muted small center disc">${t('app.disc')}</p>`, { tab: 'more' });
+  }
+
+  /* ---------- Archivio dei semestri passati ----------
+     S.arch[semkez]: tutto quello che riguarda un semestre (corsi, serie, punti, bonus, orario, gruppi) più un riassunto
+     già calcolato, così resta leggibile anche quando cataloghi e siti dei corsi sono cambiati. */
+  function packTerm() {
+    const st = wrapStats(), a = { term: S.term, semesterNo: S.semesterNo, closed: ymd(new Date()), active: S.active.slice(), custom: {}, pushC: {},
+      slots: S.slots, wrc: S.wrc && S.wrc.term === S.term ? S.wrc : null,
+      sum: { hours: st.hours, tot: st.tot, solved: st.solved, got: st.got, quiz: st.quiz, ects: st.ects }, courses: [] };
+    S.active.forEach((id) => {
+      const c = course(id); if (!c) return;
+      const bc = bonusCalc(id), none = custom(id).bonus.none;
+      a.courses.push({ id, title: c.title, number: c.number || '', ects: c.ects || 0, lecturers: c.lecturers || '', site: c.site || '', moodle: c.moodle || '', vvz: vvzUrl(c), color: ccol(id),
+        P: bc.P, M: bc.M, bonus: none ? null : bc.bonus, max: none ? null : bc.max });
+    });
+    S.active.forEach((id) => { if (S.custom[id]) a.custom[id] = S.custom[id]; if ((S.pushC || {})[id]) a.pushC[id] = S.pushC[id]; });
+    return a;
+  }
+  function switchTerm(sk, n) {
+    S.arch = S.arch || {};
+    const back = S.arch[sk];
+    if (S.active.length) {
+      const a = S.arch[S.term] = packTerm();
+      a.active.forEach((id) => { delete S.custom[id]; if (S.pushC) delete S.pushC[id]; });
+    }
+    S.slots = S.slots.filter(personal); S.term = sk; S.active = []; S.wrc = null; H.CATNEXT = undefined; H.CTAB = {};
+    if (back) {
+      S.semesterNo = back.semesterNo; S.active = back.active; Object.assign(S.custom, back.custom); S.pushC = Object.assign({}, S.pushC, back.pushC);
+      S.slots = S.slots.filter((x) => !back.slots.some((y) => y.id === x.id)).concat(back.slots); S.wrc = back.wrc; delete S.arch[sk];
+    } else S.semesterNo = n;
+    pick = null; save(); wrapCount(); loadIndex(); if (S.active.length) moodleSync(true);
+  }
+  const archList = () => Object.keys(S.arch || {}).sort().reverse();
+  function viewArchive(sk) {
+    const a = (S.arch || {})[sk];
+    if (!a) {
+      const l = archList();
+      return layout(t('ar.title'), l.length ? `<section class="card">${l.map((k) => { const x = S.arch[k]; return `<a class="row" href="#/archive/${k}"><span class="ico">🗂️</span><span class="grow"><span class="lbl">${tName(k)}</span>
+        <span class="sub">${t('sem.n', { n: x.semesterNo })} · ${t(x.courses.length === 1 ? 'ar.nCourse' : 'ar.nCourses', { n: x.courses.length })} · ${fmt(x.sum.ects)} ${t('common.ects')}</span></span><span class="chev">›</span></a>`; }).join('')}</section>`
+        : `<p class="card muted">${t('ar.empty')}</p>`, { back: '#/more', tab: 'more' });
+    }
+    const q = a.sum, tile = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`, dec = (x) => num(x).toLocaleString(LOCALE(), { maximumFractionDigits: 3 });
+    const items = (arr, pre) => arr.map((x) => `<div class="arow"><span class="grow">${esc(x.name)}</span>${filled(x) ? `<span class="muted small">${esc(x.got)}${num(x.max) ? ' / ' + esc(x.max) : ''}</span>` : ''}<span class="tag st-${esc(x.status)}">${t(pre + x.status)}</span></div>`).join('');
+    const card = (c) => {
+      const cu = a.custom[c.id] || {}, se = cu.series || [], qz = cu.quiz || [], ex = cu.exam && parseD(cu.exam.date), g = cu.group, inPlan = !!planById(c.id), ok = (S.plan[c.id] || {}).done;
+      const done = se.filter((x) => ['done', 'submitted', 'corrected'].includes(x.status) || filled(x)).length;
+      return `<details class="card acourse" id="ar-${esc(c.id)}" style="--cc:${esc(c.color)}"><summary><span class="mono">${esc(mono(c.title))}</span><span class="grow"><b>${esc(c.title)}</b>
+          <span class="sub">${[c.ects ? c.ects + ' ' + t('common.ects') : '', se.length ? t('ar.series', { a: done, b: se.length }) : '', c.bonus ? t('ar.bonus', { b: dec(c.bonus) }) : ''].filter(Boolean).join(' · ')}</span></span>${ok ? `<span class="tag st-corrected">${t('ar.passed')}</span>` : ''}</summary>
+        ${inPlan ? `<label class="check"><input type="checkbox" ${ok ? 'checked' : ''} data-action="arch-pass" data-id="${esc(c.id)}"> ${t('ar.pass')}</label>` : ''}
+        <dl class="kv">${c.number ? `<dt>${t('c.number')}</dt><dd>${esc(c.number)}</dd>` : ''}${c.lecturers ? `<dt>${t('c.lecturers')}</dt><dd>${esc(c.lecturers)}</dd>` : ''}
+          ${c.M ? `<dt>${t('ar.points')}</dt><dd>${dec(c.P)} / ${dec(c.M)}</dd>` : ''}${c.max ? `<dt>${t('c.bonus')}</dt><dd>+${dec(c.bonus)} (max ${dec(c.max)})</dd>` : ''}
+          ${ex ? `<dt>${t('ex.title')}</dt><dd>${fmtDate(ex, true)}</dd>` : ''}${g && g.ta ? `<dt>TA</dt><dd>${esc(g.ta)}</dd>` : ''}</dl>
+        ${se.length ? `<h4>${t('series.title')}</h4>${items(se, 'st.')}` : ''}${qz.length ? `<h4>${t('quiz.title')}</h4>${items(qz, 'qst.')}` : ''}
+        ${cu.bonus && cu.bonus.info ? `<h4>${t('b.notes')}</h4><p class="small pre">${esc(cu.bonus.info)}</p>` : ''}
+        ${linkRow(t('c.site'), c.site, '', '🌐')}${linkRow(t('c.moodle'), c.moodle, '', '🎓')}${linkRow('VVZ', c.vvz, '', 'ℹ️')}${(cu.links || []).map((l) => linkRow(l.label, l.url, '', '★')).join('')}</details>`;
+    };
+    layout(tName(sk), `<p class="muted small">${t('ar.closed', { d: parseD(a.closed).toLocaleDateString(LOCALE(), { day: 'numeric', month: 'long', year: 'numeric' }), n: a.semesterNo })}</p>
+      <section class="card tiles">${tile(a.courses.length, t(a.courses.length === 1 ? 'wr.s1.l1' : 'wr.s1.l'))}${tile(fmt(q.ects), t('common.ects'))}${q.tot ? tile(`${q.solved}/${q.tot}`, t('ar.tSeries')) : ''}${q.got ? tile(dec(q.got), t('ar.tPoints')) : ''}${q.quiz ? tile(q.quiz, t('ar.tQuiz')) : ''}${q.hours ? tile(q.hours, t('ar.tHours')) : ''}</section>
+      ${a.courses.map(card).join('')}
+      <button class="btn ghost" data-action="arch-open" data-sk="${sk}">${t('ar.open')}</button><p class="muted small">${t('ar.openHint')}</p>`, { back: '#/archive', tab: 'more' });
   }
 
   /* ---------- Semester Wrapped: il semestre in numeri, dall'ultimo giorno di lezione ----------
@@ -2350,7 +2443,8 @@
       ${accountCard()}
       <section class="card"><label class="field">${t('set.lang')}${langSelect()}</label>
         <label class="field">${t('set.sem')}<select data-change="semester">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${S.semesterNo === n ? 'selected' : ''}>${t('sem.n', { n })}</option>`).join('')}</select></label>
-        <button class="btn" data-action="new-sem">${t('set.newSem')}</button></section>
+        ${nsCan() ? `<button class="btn" data-action="new-sem">${t('set.newSem')}</button>` : ''}<p class="muted small">${nsCan() ? t('ns.hint') : lecPeriod() ? t('ns.early', { d: dLong(lecPeriod()[1]) }) : ''}</p>
+        ${archList().length ? `<a class="small" href="#/archive">${t('ar.title')} ›</a>` : ''}</section>
       <section class="card"><h3>${t('set.backup')}</h3><p class="muted small">${t('set.backupText')}</p>
         <button class="btn" data-action="export">⬆︎ ${t('set.export')}</button>
         <label class="btn ghost file">⬇︎ ${t('set.import')}<input type="file" accept="application/json,.json" data-change="import"></label></section>
@@ -2450,11 +2544,17 @@
         S.sip.push({ id: uid(), title: d.title.trim(), ects: num(d.ects), planned: true, done: false }); save(); render(); break; }
       case 'sip-del': S.sip = S.sip.filter((c) => c.id !== id); save(); render(); break;
       case 'new-sem': {
-        const nt = nextTerm(S.term), wantEven = /S$/.test(nt);
-        const n = Math.min(6, S.semesterNo + ((S.semesterNo % 2 === 0) === wantEven ? 0 : 1));
-        if (!confirm(t('ns.confirm', { term: t('term.' + termOf(nt).kind, { y: termOf(nt).year }), n }))) return;
-        S.term = nt; S.semesterNo = n; S.active = []; pick = null; save(); location.hash = '#/pick'; loadIndex(); break;
+        if (!nsCan()) { alert(t('ns.early', { d: lecPeriod() ? dLong(lecPeriod()[1]) : '' })); return; }
+        const nt = nextTerm(S.term), wantEven = /S$/.test(nt), back = (S.arch || {})[nt];
+        let n = S.semesterNo + ((S.semesterNo % 2 === 0) === wantEven ? 0 : 1); if (n > 6) n = wantEven ? 6 : 5;
+        if (!confirm(t(nsReady() ? 'ns.confirm' : 'ns.confirmEarly', { term: tName(nt), old: termLabel(), n: back ? back.semesterNo : n }))) return;
+        switchTerm(nt, n); location.hash = back ? '#/courses' : '#/pick'; break;
       }
+      case 'arch-open': {
+        const sk = el.dataset.sk; if (!(S.arch || {})[sk] || !confirm(t('ar.openQ', { term: tName(sk), now: termLabel() }))) return;
+        switchTerm(sk); location.hash = '#/courses'; break;
+      }
+      case 'arch-pass': { const pl = S.plan[id] || (S.plan[id] = {}); pl.done = !pl.done; if (pl.done) pl.planned = true; save(); keep(render); break; }
       case 'dl-view': S.dlView = el.dataset.v; save(); keep(render); break;
       case 'cal-f': S.calF = calF(); S.calF[el.dataset.k] = !S.calF[el.dataset.k]; save(); keep(render); break;
       case 'cal-move': { const [y, m] = (H.CALM || ymd(new Date()).slice(0, 7)).split('-').map(Number), d = new Date(y, m - 1 + +el.dataset.n, 1);
@@ -2598,6 +2698,7 @@
       case 'timetable': return viewTimetable();
       case 'deadlines': return viewDeadlines();
       case 'more': return viewMore();
+      case 'archive': return viewArchive(arg || '');
       case 'links': return viewLinks();
       case 'campus': return viewCampus(decodeURIComponent(arg || ''));
       case 'guide': return viewGuide();

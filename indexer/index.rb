@@ -336,7 +336,12 @@ end
 # esistono e dove sono i loro siti. Per ognuno scrive data/courses/<semkez>/<numero>.json.
 CATALOG_FILE = catalog_file
 now = Time.now
-FUTURE = File.basename(CATALOG_FILE, '.json') > (now.month >= 8 ? "#{now.year}W" : now.month == 1 ? "#{now.year - 1}W" : "#{now.year}S")
+# Futuro = le lezioni non sono ancora iniziate (date in js/data.js); se la data manca, ci si basa sul mese.
+START = File.read(File.join(ROOT, 'js', 'data.js'), encoding: 'UTF-8')[/'#{File.basename(CATALOG_FILE, '.json')}': \['(\d{4}-\d\d-\d\d)'/, 1]
+FUTURE = if START then now.strftime('%Y-%m-%d') < START
+         else File.basename(CATALOG_FILE, '.json') > (now.month >= 8 ? "#{now.year}W" : now.month == 1 ? "#{now.year - 1}W" : "#{now.year}S") end
+# Due mesi dopo l'inizio, un corso che linka ancora la cartella vecchia la usa davvero.
+LATE = START && now > Time.parse(START) + 60 * 86_400
 CATALOG = JSON.parse(File.read(CATALOG_FILE))
 SEMKEZ = CATALOG['semkez']
 OUTDIR = File.join(ROOT, 'data', 'courses', SEMKEZ)
@@ -351,15 +356,25 @@ CATALOG['courses'].each do |c|
   next unless ONLY.empty? || ONLY.include?(c['number'])
   pages = c['pages'] || [c['site']].compact.reject { |u| u =~ /moodle|vvz\.ethz/ }
   # Semestre non ancora iniziato e sito dell'anno prima: si prova quello giusto (Metaphor), altrimenti si aspetta che esca.
-  # A semestre iniziato si legge il sito che c'è (alcuni corsi tengono davvero l'indirizzo vecchio).
+  # A semestre iniziato si legge il sito che c'è (alcuni corsi tengono davvero l'indirizzo vecchio), ma non una
+  # cartella Metaphor di un altro semestre (vedi LATE): ogni semestre ha la sua, e quella vecchia ha serie e scadenze di un anno fa.
   waiting = false
+  site = nil
+  cur = "https://metaphor.ethz.ch/x/#{SEMKEZ.to_i}/#{SEMKEZ.end_with?('W') ? 'hs' : 'fs'}/#{c['number']}/"
+  own = %r{metaphor\.ethz\.ch/x/#{SEMKEZ.to_i}/#{SEMKEZ.end_with?('W') ? 'hs' : 'fs'}/}
+  fresh = lambda do
+    code, body = (http(cur) rescue [0, ''])
+    code == 200 && body.size > 2000
+  end
+  # Corso D-MATH senza sito nel VVZ: si prova il suo indirizzo Metaphor.
+  if pages.empty? && !c['site'] && !c['pages'] && c['number'].start_with?('401-') && fresh.call
+    site = cur
+    pages = [cur]
+  end
   pages = pages.map do |u|
-    next u unless FUTURE && stale_url?(u, SEMKEZ, c['number'])
-    cur = "https://metaphor.ethz.ch/x/#{SEMKEZ.to_i}/#{SEMKEZ.end_with?('W') ? 'hs' : 'fs'}/#{c['number']}/"
-    if u =~ /metaphor\.ethz\.ch/
-      code, body = (http(cur) rescue [0, ''])
-      next cur if code == 200 && body.size > 2000
-    end
+    meta = u =~ %r{metaphor\.ethz\.ch/x/\d{4}/}
+    next u if meta ? (u =~ own || LATE) : !(FUTURE && stale_url?(u, SEMKEZ, c['number']))
+    next(site = cur) if meta && fresh.call
     waiting = true
     nil
   end.compact
@@ -369,6 +384,7 @@ CATALOG['courses'].each do |c|
   r = index_course(c['number'], cfg, prev)
   r[:number] = c['number']
   r[:waiting] = true if waiting && pages.empty?
+  r[:site] = site if site # il sito giusto del semestre, se il catalogo ha ancora quello vecchio o nessuno
   warn "#{c['number']} #{c['title'][0, 40]}: #{r[:files].size} file, #{r[:series].size} serie#{r[:ok] == false ? ' (ERRORE)' : ''}"
   next if !prev.empty? && strip.call(prev) == strip.call(r)
   File.write(file, JSON.pretty_generate(r) + "\n")

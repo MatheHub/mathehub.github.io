@@ -436,3 +436,14 @@ p.ok { color: var(--ok); }
 .pcchips { margin-bottom: 4px; }
 .pcchips .chip:disabled { opacity: .4; cursor: default; }
 .pcchips .chip.ghost { border-style: dashed; color: var(--muted); }
+/* 0.9.17 orario fuori dalle lezioni e archivio */
+.ttold > summary { font-weight: 600; cursor: pointer; padding: 10px 12px; color: var(--eth); background: var(--tint); border-radius: 10px; margin-bottom: 12px; }
+.ttold .card { opacity: .75; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; text-align: center; }
+.tiles b { display: block; font-size: 21px; } .tiles span { color: var(--muted); font-size: 13px; }
+.acourse > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+.acourse > summary::-webkit-details-marker { display: none; }
+.acourse > summary .grow { min-width: 0; } .acourse > summary { color: var(--text); } .acourse > summary .sub { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.acourse[open] > summary { margin-bottom: 10px; }
+.arow { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.pre { white-space: pre-line; }
