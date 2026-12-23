@@ -11,8 +11,8 @@
   "bonusText": [
 
   ],
-  "ok": true,
-  "checked": "2026-12-22T00:36:27Z",
+  "ok": false,
+  "checked": "2026-12-23T18:59:44Z",
   "groups": [
 
   ],
@@ -22,5 +22,6 @@
     "extra": null
   },
   "bonusGuess": null,
-  "number": "401-5990-00L"
+  "number": "401-5990-00L",
+  "error": "Failed to open TCP connection to www.math.uzh.ch:443 (execution expired)"
 }

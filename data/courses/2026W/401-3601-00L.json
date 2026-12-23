@@ -5,11 +5,11 @@
   "files": [
     {
       "title": "Lecture notes",
-      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/sc/week13.pdf",
+      "url": "https://metaphor.ethz.ch/x/2026/hs/401-3601-00L/sc/final.pdf",
       "cat": "notes",
       "section": "Lectures",
       "login": false,
-      "firstSeen": "2026-12-14T17:00:38Z"
+      "firstSeen": "2026-12-23T18:59:44Z"
     },
     {
       "title": "Information sheet",
@@ -262,7 +262,7 @@
 
   ],
   "ok": true,
-  "checked": "2026-12-18T17:43:23Z",
+  "checked": "2026-12-23T18:59:44Z",
   "groups": [
     {
       "day": "tue",
