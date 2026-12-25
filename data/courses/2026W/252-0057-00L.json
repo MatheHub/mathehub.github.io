@@ -11,8 +11,8 @@
   "bonusText": [
 
   ],
-  "ok": true,
-  "checked": "2026-12-13T16:57:46Z",
+  "ok": false,
+  "checked": "2026-12-25T10:31:48Z",
   "groups": [
 
   ],
@@ -23,5 +23,6 @@
     "extra": "Es finden zwei freiwillige Zwischenklausuren statt. Um zu den Zwischenklausuren zugelassen zu werden, werden jeweils 50 Prozent der Punkte aus den Übungen benötigt bis zu dem jeweiligen Klausurtermin. Aus den beiden Zwischenklausuren wird eine Durchschnittsnote ermittelt (ggf. Rundung auf nächstbessere Viertelnote). Am Ende des Semesters wählt jeder Teilnehmer eine von zwei Möglichkeiten aus: Entweder Übernahme der Note aus den Zwischenklausuren oder Teilnahme an der Sessionsprüfung."
   },
   "bonusGuess": null,
-  "number": "252-0057-00L"
+  "number": "252-0057-00L",
+  "error": "Net::ReadTimeout with #<TCPSocket:(closed)>"
 }
