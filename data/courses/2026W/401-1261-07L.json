@@ -1773,6 +1773,56 @@
       "firstSeen": "2026-12-13T10:17:02Z"
     },
     {
+      "title": "Uebungsstunde-Woche12",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde-Woche12.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-12-27T11:56:24Z",
+      "login": false,
+      "firstSeen": "2026-12-27T13:16:27Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche10",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche10.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-12-27T11:54:33Z",
+      "login": false,
+      "firstSeen": "2026-12-27T13:16:27Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche11",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche11.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-12-27T11:55:13Z",
+      "login": false,
+      "firstSeen": "2026-12-27T13:16:27Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche13",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche13.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-12-27T11:55:31Z",
+      "login": false,
+      "firstSeen": "2026-12-27T13:16:27Z"
+    },
+    {
+      "title": "Uebungsstunde_Woche14",
+      "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche14.pdf",
+      "cat": "ta",
+      "section": "Übungsgruppen",
+      "folder": "Fabian Fong Schmid",
+      "modified": "2026-12-27T11:55:50Z",
+      "login": false,
+      "firstSeen": "2026-12-27T13:16:27Z"
+    },
+    {
       "title": "Uebungsstunde_Woche2_Di",
       "url": "https://polybox.ethz.ch/index.php/s/gJfnGN4C2sinfKW/download?path=%2F&files=Uebungsstunde_Woche2_Di.pdf",
       "cat": "ta",
@@ -3320,7 +3370,7 @@
     "Sie können einen Bonus von bis zu 0,25 erhalten, der vor der Rundung zur Endnote hinzugerechnet wird. Der Bonus richtet sich nach der Teilnahme an den Übungsstunden und hängt genauer gesagt linear von den erzielten Punkten ab. Der maximale Bonus von 0,25 entspricht 6 erzielten Punkten."
   ],
   "ok": true,
-  "checked": "2026-12-19T17:04:49Z",
+  "checked": "2026-12-27T13:16:27Z",
   "groups": [
     {
       "day": "tue",
